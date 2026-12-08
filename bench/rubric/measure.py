@@ -221,10 +221,23 @@ def _fill_rgb(it: Item, theme: Theme):
     return _solid(_sppr(it.sh), theme)
 
 
-def _backdrop(items: list[Item], below: int, x: float, y: float, bg: tuple[int, int, int], theme: Theme):
-    """The colour under point (x, y) of the shape at z ``below``: the nearest solid fill under it, else the slide."""
+def _backdrop(
+    items: list[Item],
+    below: int,
+    x: float,
+    y: float,
+    bg: tuple[int, int, int],
+    theme: Theme,
+    whole: Item | None = None,
+):
+    """The colour under point (x, y) of the shape at z ``below``: the nearest solid fill under it, else the slide.
+
+    ``whole``: only a shape that holds that item's whole box counts (a mark: a dot on a thin timeline track is
+    seen against the slide around it, not against the track under its centre)."""
     for it in reversed(items[:below]):
         if not (it.x <= x <= it.x + it.w and it.y <= y <= it.y + it.h) or it.w * it.h <= 0:
+            continue
+        if whole is not None and not it.contains(whole):
             continue
         if (
             it.sh.shape_type == MSO_SHAPE_TYPE.LINE
@@ -235,7 +248,7 @@ def _backdrop(items: list[Item], below: int, x: float, y: float, bg: tuple[int, 
         f = _fill_rgb(it, theme)
         if f is None or f[1] <= 0.02:
             continue
-        under = _backdrop(items, it.z, x, y, bg, theme) if f[1] < 1 else bg
+        under = _backdrop(items, it.z, x, y, bg, theme, whole) if f[1] < 1 else bg
         return _blend(f[0], f[1], under)
     return bg
 
@@ -615,14 +628,14 @@ def measure_slide(
                 )
                 if glyph is not None and f:
                     g = _fill_rgb(glyph, theme)
-                    disc = _blend(f[0], f[1], _backdrop(items, it.z, it.cx, it.cy, bg, theme))
+                    disc = _blend(f[0], f[1], _backdrop(items, it.z, it.cx, it.cy, bg, theme, it))
                     if g:
                         nontext.append(
                             (_ratio(_hex(_blend(g[0], g[1], disc)), _hex(disc)), f"icon on '{it.name}'")
                         )
                 continue
             c, _wd = _line_of(sh, theme)
-            back = _backdrop(items, it.z, it.cx, it.cy, bg, theme)
+            back = _backdrop(items, it.z, it.cx, it.cy, bg, theme, it)
             best = 0.0
             for col in (f, c):
                 if col and col[1] > 0.02:

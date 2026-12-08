@@ -96,7 +96,7 @@ def test_default_token_values():
     from slidemark.theme import LayoutTokens
 
     lt = LayoutTokens()
-    assert 0 < lt.card_min_content <= 1 and lt.foot_clear == "0.12in"
+    assert lt.card_min_content == 0 and lt.foot_clear == "0.12in"  # hugging is opt-in (judge 2026-12-08)
 
 
 def test_body_ends_above_the_footer(tmp_path):
