@@ -67,20 +67,22 @@ short of a form, one emphasis (or `@noemph`), values (or `@defaults`). Advisory.
 
 **Every slide carries a visual element**: a chart, a table, icons, a diagram or shaped blocks. A slide of only
 text is a defect, not a style. Forms that give a slide its shape (see "Composition forms"):
-- Two columns, text beside a figure: a box + chart/table/image, or `@split`.
-- Icon rows: `@iconlist cols=2` (icon, bold title, text), or `## Title {icon=bolt}` cards.
+- Two columns, text beside a figure: a box + chart/table/image, or `@split`; the text says why or so what,
+  never the figure's numbers again.
+- Icon rows: `@iconlist cols=2` (icon, bold title, text), or `## Title {icon=bolt}` cards (2+ lines each;
+  one-line facts: `@iconlist`, a table, `@kpi`).
 - Grids: `@2x2` / `@3` cards with icons; `@kpi` for numbers; `@matrix` for two axes.
 - A picture bleeding over half the slide with content on top: `@split bleed=on`.
 - Numbers: `@statement` (one 60–72pt figure + a small label) or `{.kpi .hero}`; before/after and pros/cons
-  as `@vs` / `@proscons`; a sequence as `@timeline`, `@steps`, `@flow disc` or `@cycle` with arrows; levels
+  as `@vs` / `@proscons`; a sequence as `@timeline`, `@steps`, `@flow disc` or `@cycle` with arrows (never plain cards); levels
   as `@stairs`; layers as `@nested`.
-- Finish: an icon beside each heading; mark the ONE key card, step or node `{.focal}` (accent tint, line, icon
-  disc), the key row or bar `hl=`, the key figure `==x==`. Equal items with no focal read as a list.
+- Finish: an icon beside each heading; mark the ONE item the title names: card, step or node `{.focal}`, row
+  or bar `hl=`, figure `==x==`. The title names none: `@noemph`.
 
 **Type and spacing** (set once in `sizes:` and `style:`, then leave them):
 slide title 36–44pt bold · box headings 20–24pt bold · body 14–16pt · captions 10–12pt in `muted` · slide
 margin ≥ 0.5in (`margin=0.6in`) · one gap between blocks, kept throughout. Safe fonts: Arial, Calibri,
-Cambria, Georgia, Times New Roman, Courier New; a serif heading over a sans body gives contrast.
+Cambria, Georgia, Courier New; a serif heading over a sans body gives contrast.
 Japanese: Meiryo or Yu Gothic.
 
 **Never**: a rule under the slide title (`title.rule`, `heading.rule`) and decorative bars or stripes
@@ -92,9 +94,8 @@ Both read as machine-made. Borders, not shadows: lift a card with a hairline lin
 **Avoid**: the same form on consecutive slides; a full stop at the end of a title; titles that move, change
 font or size between slides of one kind; centred paragraphs (centre titles only); titles under 36pt or body
 under 14pt (pin floors: `sizes: title=36! body=14!`, then cut text, widen the block or split the slide
-instead of letting text shrink); low contrast of text or icons on their fill; blue or cream/beige by default
-when nothing asks for them (white or the brand colour); text spilling out of its block; one decorated slide
-and the rest plain.
+instead of letting text shrink); blue or cream/beige by default when nothing asks for them (white or the
+brand colour); one decorated slide and the rest plain.
 
 **Check before handing back** (the visual pass catches the most):
 1. Content: every fact of the brief is on a slide, no typos, the order follows the argument.
