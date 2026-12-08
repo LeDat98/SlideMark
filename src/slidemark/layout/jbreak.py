@@ -68,14 +68,14 @@ def _flatten(texts: list[str], gap_em: float) -> _Flat:
     return flat
 
 
-def _can_cut(flat: _Flat, e: int) -> bool:
-    """May a viewer-model line end before flat[e]?"""
+def _can_cut(flat: _Flat, e: int, kana_cut: bool = False) -> bool:
+    """May a line end before flat[e]? ``kana_cut``: the viewer model (LibreOffice breaks inside katakana)."""
     a, b = flat[e - 1][0], flat[e][0]
     if a in NO_END or b in NO_START or WJ in (a, b) or " " in (a, b) and a != " ":
         return False
     if a == " ":
         return True
-    if measure.is_katakana(a) and measure.is_katakana(b):
+    if measure.is_katakana(a) and measure.is_katakana(b) and not kana_cut:
         return False
     return measure.is_cjk(a) or measure.is_cjk(b) or b == VIEWER_GAP
 
@@ -109,7 +109,7 @@ class _Measure:
 
 def _natural_starts(m: _Measure, width: float, sp: float) -> list[int] | None:
     n = len(m.flat)
-    cands = [e for e in range(1, n) if _can_cut(m.flat, e)] + [n]
+    cands = [e for e in range(1, n) if _can_cut(m.flat, e, True)] + [n]
     starts, s = [], 0
     while s < n:
         e = m.end(s, width, sp, cands)
@@ -218,11 +218,15 @@ def plan_breaks(
     if tk.cjk_phrase_lines:  # the layout reserved the lines whole phrases need: packing may use them
         reserved = max(reserved, packed_lines(p, style, width_pt, size_pt, mono=mono))
 
+    def short_tail(starts: list[int], w: float, sp: float) -> bool:
+        """The last line (from ``starts[-1]``) is shorter than ``cjk_phrase_tail`` of the width: a stub."""
+        return bool(starts) and tk.cjk_phrase_tail > 0 and m.fits(starts[-1], n, w * tk.cjk_phrase_tail, sp)
+
     def clean(sp: float) -> bool:
         """The viewer (also with a little more room) breaks only between phrases at spacing ``sp``."""
         for w in (width_pt, width_pt * (1.0 + tk.cjk_phrase_slack)):
             nat = _natural_starts(m, w, sp)
-            if nat is None or any(e not in bounds for e in nat):
+            if nat is None or any(e not in bounds for e in nat) or short_tail(nat, w, sp):
                 return nat is None
         return True
 
@@ -241,6 +245,12 @@ def plan_breaks(
                 break
             cuts.append(e)
             s = e
+        if ok and cuts and short_tail(cuts, width, sp):  # a stub of a last line: move the cut earlier
+            prev = cuts[-2] if len(cuts) > 1 else 0
+            for c in sorted((b for b in cands if prev < b < cuts[-1]), reverse=True):
+                if not m.fits(c, n, width * max(tk.cjk_phrase_tail, 0.4), sp):  # the tail is a fair share now
+                    cuts[-1] = c
+                    break
         if ok and len(cuts) + 1 <= reserved:
             out: dict[int, list[int]] = {}
             for e in cuts:

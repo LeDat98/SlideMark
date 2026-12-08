@@ -21,7 +21,7 @@ A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 
 @pytest.fixture(autouse=True)
 def _tokens():
-    measure.set_tokens(LayoutTokens())
+    measure.set_tokens(LayoutTokens(cjk_squeeze_max=0.15))  # the mechanism, at its old strength
     measure.set_default_font(None)
     yield
     measure.set_tokens(LayoutTokens())
@@ -42,7 +42,7 @@ def test_squeeze_pulls_orphan_onto_previous_line():
     p = _p()
     sq = measure.paragraph_squeeze(p, Style(), W, SIZE)
     assert sq < 0
-    assert abs(sq) <= LayoutTokens().cjk_squeeze_max * SIZE + 1e-9
+    assert abs(sq) <= measure.tokens().cjk_squeeze_max * SIZE + 1e-9
     segs = measure.para_segments(p)
     assert measure.count_lines(segs, W, SIZE, None, 0.0) == 2
     assert measure.count_lines(segs, W * 0.99, SIZE, None, sq) == 1  # fits with the safety margin
@@ -87,8 +87,8 @@ def test_nearly_full_line_is_squeezed_before_the_viewer_wraps_it():
     assert measure.count_lines(segs, w, SIZE, None, 0.0) == 1
     sq = measure.paragraph_squeeze(p, Style(), w, SIZE)
     assert sq < 0
-    assert abs(sq) <= LayoutTokens().cjk_squeeze_max * SIZE + 1e-9
-    narrow = w * LayoutTokens().cjk_squeeze_fill
+    assert abs(sq) <= measure.tokens().cjk_squeeze_max * SIZE + 1e-9
+    narrow = w * measure.tokens().cjk_squeeze_fill
     assert measure.count_lines(segs, narrow, SIZE, None, sq) == 1
 
 
@@ -127,7 +127,7 @@ def _spc_by_paragraph(path, slide=1):
 def test_render_writes_spc_on_squeezed_paragraphs_only(tmp_path):
     src = EXAMPLE.read_text(encoding="utf-8")
     out = tmp_path / "a.pptx"
-    build(src, out)
+    build("style: layout.cjk_squeeze_max=0.15\n" + src, out)  # the old strength; the default is 0.04 em
     spc = _spc_by_paragraph(out)  # slide 2: "42店を統廃合・小型化・業態転換" wraps with one character left
     (orphan,) = [t for t in spc if "統廃合" in t]
     assert len(spc[orphan]) == 1 and int(next(iter(spc[orphan]))) < 0  # the same value on every run

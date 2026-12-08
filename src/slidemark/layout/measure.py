@@ -604,6 +604,7 @@ def _squeeze_for(
     near = tk.cjk_squeeze_fill > 0 and tk.cjk_squeeze_tail > 0
     fill = width_pt * tk.cjk_squeeze_fill
     widths: list[float] = []  # the line widths the squeezed paragraph must keep ``goal`` lines at
+    top = tk.cjk_squeeze_max  # a certain orphan is pulled back by at most this much (em) ...
     goal = lines
     if 2 <= lines and 0 < tail <= tk.cjk_orphan_chars + 1e-6:  # an orphan at the model width: save a line
         goal = lines - 1
@@ -614,8 +615,11 @@ def _squeeze_for(
         lines_n, tail_n = _lines_tail(segments, fill, size_pt, font, 0.0)
         if lines_n > lines and 0 < tail_n <= tk.cjk_squeeze_tail + 1e-6:
             widths = [fill]
+            top = max(
+                top, tk.cjk_squeeze_near_max
+            )  # ... a viewer that only might wrap a nearly full line: a bit more
     for narrow in widths:  # the safest width first; fall back to a thinner margin
-        for k in range(1, int(tk.cjk_squeeze_max / 0.01 + 1e-9) + 1):
+        for k in range(1, int(top / 0.01 + 1e-9) + 1):
             sp = -round(k * 0.01 * size_pt, 2)
             if sp != 0 and _lines_tail(segments, narrow, size_pt, font, sp)[0] <= goal:
                 return sp
@@ -652,6 +656,7 @@ def paragraph_squeeze(
     font = style.font
     key = (tuple(segments), width_pt, size_pt, font, _default_font, tk.cjk_orphan_chars)
     key += (tk.cjk_squeeze_max, tk.cjk_squeeze_margin, tk.cjk_squeeze_fill, tk.cjk_squeeze_tail)
+    key += (tk.cjk_squeeze_near_max,)
     key += (tk.cjk_latin_gap,)
     hit = _SQUEEZE_CACHE.get(key)
     if hit is None:

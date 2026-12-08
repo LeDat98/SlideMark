@@ -115,7 +115,10 @@ class LayoutTokens(BaseModel):
     math_grow: float = 1.6  # an equation alone in its cell is this much larger than body text
     cjk_orphan_chars: int = 2  # a CJK paragraph whose last line holds at most this many characters ...
     cjk_squeeze_max: float = (
-        0.15  # ... gets up to this much negative letter spacing (em) to pull it back; 0 = off
+        0.04  # ... gets up to this much negative letter spacing (em) to pull it back; 0 = off
+    )
+    cjk_squeeze_near_max: float = (
+        0.08  # ... a nearly full line (the viewer may wrap a short tail) may be squeezed this much (em)
     )
     cjk_squeeze_margin: float = 0.01  # ... and the pulled-back line must fit this much narrower
     cjk_squeeze_fill: float = (
@@ -129,6 +132,9 @@ class LayoutTokens(BaseModel):
     )
     cjk_phrase_break: bool = True  # CJK paragraphs wrap at phrase boundaries (soft breaks, render only)
     cjk_phrase_margin: float = 0.02  # ... and every phrase line must fit this much narrower
+    cjk_phrase_tail: float = (
+        0.3  # ... a last line narrower than this share of the line is a stub: the cut moves earlier (0 = off)
+    )
     cjk_phrase_lines: bool = False  # ... the layout reserves the lines that phrase packing needs (maybe +1)
     bind_margin: float = 0.12  # a no-break binding wider than a line minus this share is undone (render)
     cjk_phrase_slack: float = 0.07  # ... also when a viewer with this much more room would break inside one
@@ -593,6 +599,21 @@ class LayoutTokens(BaseModel):
     band_max: float = 0.25  # ... only when more than this share of the body stays empty below the block
     band_shift_max: float = 0.15  # ... and it never moves down by more than this share of the body
     # --- sparse slides use the body (design wave 2): a short list, a few cards, a lone chevron / table
+    grid_last_row: Literal["span", "centre", "left"] = (
+        "span"  # a card grid whose last row is short: its cards span the full row / sit centred / stay left
+    )
+    grid_one_row_max: int = 5  # an automatic grid of at most this many `.kpi` cards is one row ...
+    grid_one_row_pt: float = 24  # ... when the numbers stay at least this big (pt) in the narrower cards
+    beside_text: bool = (
+        True  # free text (a short list) beside a chart / table / image grows and is centred on it
+    )
+    beside_text_max_pt: float = 28  # ... its text grows up to this size (pt), also under `grow_max`
+    beside_text_fill: float = 0.8  # ... while the text block stays within this share of the figure's height
+    beside_text_wrap: bool = True  # ... a line may wrap (never into a stub) when that is the only way to grow
+    beside_text_min_gain: float = 0.1  # ... that second try runs when the no-wrap growth is under this share
+    beside_text_valign: Literal["middle", "top"] = (
+        "middle"  # ... and sits centred on the figure (or at its top)
+    )
     list_fill: bool = True  # lead + a short bullet list: the list grows with the free height (False = off)
     list_fill_free: float = 0.3  # ... when more than this share of the body stays empty
     list_text_max_pt: float = 28  # ... its text grows up to this size (pt), never onto a new wrapped line
