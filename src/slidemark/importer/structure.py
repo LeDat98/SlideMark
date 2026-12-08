@@ -909,6 +909,20 @@ def stretch_visuals(blocks: list[Block]) -> None:
             ):
                 v.y, v.h = s.y, s.h
                 break
+    for t in blocks:  # a short text centred on a taller figure beside it (`layout.beside_text`) is in its row
+        if t.kind != "text":
+            continue
+        for v in blocks:
+            if (
+                v is not t
+                and v.kind in ("fence", "image", "chart", "table")
+                and (t.x + t.w <= v.x or v.x + v.w <= t.x)
+                and v.y <= t.y
+                and v.y + v.h >= t.y + t.h
+                and v.h > 1.3 * t.h
+            ):
+                t.y, t.h = v.y, v.h
+                break
 
 
 def _reading_order(a: Block, b: Block) -> int:

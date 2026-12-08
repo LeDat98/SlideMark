@@ -631,6 +631,26 @@ table with `{size=22}` stays at 22pt. A dense slide counts from the theme's role
 `grow_max` x that). A slide that stays empty after growth is named by its fit line and a `sparse` info (below):
 change its form, not its type size.
 
+**A short list beside a chart or table (`layout.beside_text`, default on; nothing to write).** `chart fence` +
+`- a`, `- b`, `- c`: the text grows (up to `layout.beside_text_max_pt` 28 and `grow_max` x its role size, never
+onto a new wrapped line when a no-wrap size exists, else wrapping with no stub last line, while it fills at most
+`layout.beside_text_fill` 0.8 of the figure's height) and the block is centred on the figure
+(`layout.beside_text_valign=middle`; `top` keeps it at the figure's top). Pinned text (`{size=}`, a class, a
+box) is left alone; `beside_text=off` restores the full-height top-anchored column. A picture is not centred
+(it is drawn at the top of its cell).
+
+**A short last row of cards (`layout.grid_last_row`, default `span`).** Five cards in a 3-column grid (automatic
+or `@3`) used to leave a dead corner: the two cards of the last row now widen to span the full row width
+(`centre`: they keep the column width and sit in the middle; `left`: the old geometry). An automatic grid of
+4-5 `.kpi` cards is one row when the numbers stay at least `layout.grid_one_row_pt` (24) big across
+(`layout.grid_one_row_max` 5 cards). Grids with areas (`@aab/aac`) and non-card blocks are not touched.
+
+**CJK squeeze and wraps.** `layout.cjk_squeeze_max` (0.04 em, was 0.15: 0.15 was visible as cramped glyphs) is the
+most negative letter spacing that pulls a 1-2 character last line back; a nearly full line the viewer may wrap
+(`cjk_squeeze_near_max`, 0.08 em) may take a bit more. What the squeeze cannot save wraps at a phrase boundary
+(BudouX), never inside a katakana word, and a last line shorter than `layout.cjk_phrase_tail` (0.3) of the line
+moves the cut earlier for a balanced two-line break. Bold (highlighted) table rows are measured bold.
+
 **Place a KPI row yourself.** `h=` `y=` `w=` on the `.kpi` cards of one row size and place the row, not the card
 (an `x=` still makes a card absolute): the row is as tall as the largest `h=` (a share of the body), starts at `y=`
 (from the top of the body), and a card with `w=` takes that width, the others share the rest. The cards keep
