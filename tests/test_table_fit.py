@@ -63,7 +63,7 @@ def test_full_width_table_reaches_footnote(tmp_path):
     foot = [p for p in items if getattr(p.element, "role", "") == "footnote"]
     assert foot
     assert tab.y + tab.h <= foot[0].y
-    assert foot[0].y - (tab.y + tab.h) < 0.6 * 914400  # within about a gutter plus padding
+    assert foot[0].y - (tab.y + tab.h) < 0.7 * 914400  # about a gutter plus padding, plus foot_clear
 
 
 def test_fit_is_safe_on_odd_tables(tmp_path):

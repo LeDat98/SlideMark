@@ -34,7 +34,7 @@ from ..template import footer_top
 from ..theme import DEFAULT_SIZES, LayoutTokens, Theme, _base_classes
 from ..units import EMU_PER_INCH, EMU_PER_PT, slide_size, to_emu
 from . import boxpin, cardlook, coverart, css, forms2, headfit, icondisc, kpirow, measure, stepspin, vocab
-from .balance import balance
+from .balance import HOLLOW_FORMS, balance, hollow
 from .chartnote import expand_notes, scale_warning
 from .diagram import fill_tree
 from .gantt import expand_gantt
@@ -4267,6 +4267,15 @@ def html_footer_items(slide: Slide, deck: Deck, theme: Theme, index: int, W: int
     return out
 
 
+def _fixed_frame(slide: Slide) -> bool:
+    """A diagram form (`@swimlane` `@arch` ...) or an html / mermaid block fits its frame to the body with a
+    1-2% tolerance: it keeps the old body edge (`layout.foot_clear` is for cards, lists, bars, steps)."""
+    if any(isinstance(e, Raw) for e in slide.elements):
+        return True
+    form = forms.form_of(slide)
+    return bool(form) and form not in HOLLOW_FORMS
+
+
 def layout_slide(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
     """Return every visible item of ``slide`` (title included) in z-order, with final boxes and merged styles.
 
@@ -5221,6 +5230,7 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
 
     # bottom stack (cover/blank get no footer row)
     bottom = H - My
+    foot_clear = 0 if _fixed_frame(slide) else _emu(ctx.lt.foot_clear)  # air above the footer / footnote
     show_row = kind not in ("cover", "blank") and bool(deck.footer or deck.slide_number)
     if show_row:
         fh = round(0.26 * EMU_PER_INCH)
@@ -5240,9 +5250,10 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
                 Rect(W - Mx - round(0.9 * EMU_PER_INCH), fy, round(0.9 * EMU_PER_INCH), fh),
                 cst.merged(fast_style(align="right", valign="middle")),
             )
-        bottom = fy - sg // 2
+        clear = max(sg // 2, foot_clear)  # `layout.foot_clear`: air above the footer row
+        bottom = fy - clear
         if (ft := footer_top(theme)) is not None:  # template: its own footer zone replaces the built-in row
-            bottom = min(ft - sg // 2, H - My)
+            bottom = min(ft - clear, H - My)
     elif kind not in ("cover", "section"):
         bottom = H - My
 
@@ -5286,13 +5297,14 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
                 put(tail, f, Rect(Mx, fy0, inner_w, h), st, e)
                 fy0 += h
             foot_air = max(sg // 2, _emu(ctx.lt.footnote_gap)) if _has_chart(slide.elements) else sg // 2
+            foot_air = max(foot_air, foot_clear)
             if slide.conclusion is not None and slide.conclusion.paragraphs:
                 foot_air = max(foot_air, _emu(ctx.lt.conclusion_foot_gap), round(gap * ctx.lt.conclusion_gap))
             bottom = bottom - sum(hs) - foot_air
         if slide.conclusion is not None and slide.conclusion.paragraphs:
             c = slide.conclusion
             if show_row and not notes:  # no footnote between them: one card gutter above the footer line
-                bottom -= max(0, max(sg, round(gap * ctx.lt.conclusion_gap)) - sg // 2)
+                bottom -= max(0, max(sg, round(gap * ctx.lt.conclusion_gap)) - clear)
             st = _styled(ctx, c, _role_style(ctx, "conclusion"))
             st = _conclusion_style(ctx, slide, st, index)
             h = max(round(_text_need(ctx, c, st, inner_w, 1.0)), round(0.4 * EMU_PER_INCH))
@@ -5642,6 +5654,23 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
     ctx.diags += ctx.css.diagnostics()
     deck.diagnostics.extend(ctx.diags)
     if final_ctx:
+        if (
+            (
+                kind in ("content", *HOLLOW_FORMS)
+                or (kind == "vocab" and (vocab_info or {}).get("form") in HOLLOW_FORMS)
+            )
+            and not final_ctx.over
+            and final_ctx.out
+            and fit_body
+            and final_ctx.dense_k >= 1.0  # dense decks: their cards spread paragraphs on purpose (l3_fill)
+        ):
+            final_ctx.out = hollow(  # `layout.card_min_content`: no hollow card, on any slide
+                final_ctx.out,
+                fit_body,
+                ctx.lt,
+                lambda e: _explicit_size(final_ctx, e),
+                grow=not final_ctx.css.active,
+            )
         final_ctx.out = _valign_cards(final_ctx.out)
         final_ctx.out = _restore_pins(
             final_ctx.out

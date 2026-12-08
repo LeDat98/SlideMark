@@ -267,6 +267,10 @@ class LayoutTokens(BaseModel):
     card_min_fill: float = 0.72  # ... acts when a card's content ends before this share of its height ...
     card_group_min: float = 0.7  # ... or the group is shorter than this share of the body ...
     card_group_aim: float = 0.82  # ... the text grows while the hugged group stays within this share ...
+    card_min_content: float = (
+        0.85  # no text card is hollow: its content fills at least this share of the inner height (0 = off)
+    )
+    foot_clear: Length = "0.12in"  # body content ends at least this far above the footer / footnote (0 = off)
     card_balance_top: float = 0.45  # ... and the group sits with this share of the leftover above it
     card_balance_body_head: float = 1.1  # ... a body text stays at most this x the grown heading size
     # --- sparse step: a slide whose content fills less than sparse_fill of the body takes ONE step up

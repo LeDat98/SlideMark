@@ -175,6 +175,7 @@ def test_tree_boxes_hug_their_text_and_gaps_take_the_height():
     th = get_theme(deck.theme).model_copy(deep=True)
     pl = layout_slide(deck.slides[0], deck, th, 0)
     th.layout.tree_hug = False
+    th.layout.card_min_content = 0  # (the old boxes are compared before the hollow-card pass shrinks them)
     old = layout_slide(deck.slides[0], deck, th, 0)
     assert max(p.h for p in boxes(pl)) < max(p.h for p in boxes(old)) * 0.9
     for b in boxes(pl):
