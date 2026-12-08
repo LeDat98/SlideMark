@@ -265,6 +265,10 @@ class LayoutTokens(BaseModel):
     statement_pt: float = (
         54  # a slide with text this big and at most 3 blocks is a statement: never dead space
     )
+    hollow_cards: float = (
+        0.55  # `hollow-cards` warning: text cards whose content (icon, heading, text) fills less (0 = off)
+    )
+    hollow_number_pt: float = 28  # ... a card holding a run this big (pt) is a number card: exempt
     center_beside: bool = (
         False  # True: a card as tall as the chart / image beside it centers its content vertically
     )

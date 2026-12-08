@@ -309,22 +309,26 @@ def _role(it: Item, tf, diagram: bool = False, is_table: bool = False) -> str:
     return "body"
 
 
-def _frame_overflow(it: Item, tf) -> float:
-    """Estimated text height / available height of a text frame (0 when not measurable)."""
+def _frame_text(it: Item, tf) -> tuple[float, float, float] | None:
+    """(estimated text height, top + bottom insets, height available inside the insets), all in EMU, of a text
+    frame, or ``None`` when it is not measurable. The paragraph gap is the drawn ``spcBef`` of the second
+    paragraph (the renderer writes the layout's gap there), else the token default."""
     bp = tf._txBody.find(f"{{{A}}}bodyPr")
     if bp is None or it.w <= 0 or it.h <= 0:
-        return 0.0
+        return None
     if bp.find(f"{{{A}}}spAutoFit") is not None:
-        return 0.0
+        return None
     l_, t_, r_, b_ = (
         int(bp.get(k, d)) for k, d in (("lIns", 91440), ("tIns", 45720), ("rIns", 91440), ("bIns", 45720))
     )
     width, height = it.w - l_ - r_, it.h - t_ - b_
     if width <= 0 or height <= 0:
-        return 0.0
+        return None
     scale = _scale(tf)
     paras: list[Paragraph] = []
-    for p in tf.paragraphs:
+    gap: float | None = None
+    marl = 0
+    for k, p in enumerate(tf.paragraphs):
         runs, base = [], None
         for r in p.runs:
             rpr = r._r.find(f"{{{A}}}rPr")
@@ -333,6 +337,13 @@ def _frame_overflow(it: Item, tf) -> float:
                 base = base or sz
             txt = r.text.upper() if rpr is not None and rpr.get("cap") == "all" else r.text
             runs.append(Run(text=txt, bold=bool(r.font.bold), size=None))
+        ppr = p._p.find(f"{{{A}}}pPr")
+        if ppr is not None:
+            marl = max(marl, int(ppr.get("marL", "0")))
+        if k == 1 and ppr is not None:  # the drawn gap before the second paragraph, in em of its font size
+            pts = ppr.find(f"{{{A}}}spcBef/{{{A}}}spcPts")
+            if pts is not None and base:
+                gap = int(pts.get("val", "0")) / 100 / base
         if not runs:
             d = p._p.find(f"{{{A}}}endParaRPr")
             base = base or (int(d.get("sz")) / 100 if d is not None and d.get("sz") else None)
@@ -345,15 +356,55 @@ def _frame_overflow(it: Item, tf) -> float:
         st = Style(font_size=(base or 18) * scale, font=font, letter_spacing=spc or None)
         paras.append(Paragraph(runs=runs, style=st))
     if not paras:
-        return 0.0
+        return None
     if bp.get("wrap") == "none":
         width = 10**12
     first_font = next((r.font.name for p in tf.paragraphs for r in p.runs if r.font.name), None)
     base_size = next((r.font.size.pt for p in tf.paragraphs for r in p.runs if r.font.size), 18) * scale
     need = measure.paragraphs_height(
-        paras, width, Style(font_size=base_size, font=first_font), default_size=base_size
+        paras,
+        width - (marl if bp.get("wrap") != "none" else 0),
+        Style(font_size=base_size, font=first_font),
+        default_size=base_size,
+        gap=gap,
     )
-    return need / height
+    return need, t_ + b_, height
+
+
+def _frame_overflow(it: Item, tf) -> float:
+    """Estimated text height / available height of a text frame (0 when not measurable)."""
+    got = _frame_text(it, tf)
+    return got[0] / got[2] if got else 0.0
+
+
+def _is_plain(it: Item) -> bool:
+    """A text box with no fill and no border, anchored at the top: free text (a list, paragraphs, a lead)."""
+    sh = it.sh
+    if not (getattr(sh, "has_text_frame", False) and sh.has_text_frame and sh.text_frame.text.strip()):
+        return False
+    if getattr(sh, "has_chart", False) or getattr(sh, "has_table", False):
+        return False
+    sp = _sppr(sh)
+    if sp is not None:
+        if any(sp.find(f"{{{A}}}{t}") is not None for t in ("solidFill", "gradFill", "blipFill", "pattFill")):
+            return False
+        ln = sp.find(f"{{{A}}}ln")
+        if ln is not None and ln.find(f"{{{A}}}solidFill") is not None:
+            return False
+    bp = sh.text_frame._txBody.find(f"{{{A}}}bodyPr")
+    return bp is not None and bp.get("anchor", "t") == "t"
+
+
+def _text_box(it: Item, x0: float, y0: float, x1: float, y1: float) -> tuple[float, float, float, float]:
+    """The box a free text counts with: its frame width, the height of its text (never more than the frame).
+    A centred text, a card, a table cell and anything with a fill or a border keep their box."""
+    if not _is_plain(it):
+        return x0, y0, x1, y1
+    got = _frame_text(it, it.sh.text_frame)
+    if got is None:
+        return x0, y0, x1, y1
+    need, ins, _avail = got
+    return x0, y0, x1, min(y1, y0 + need + ins)
 
 
 # --------------------------------------------------------------------------- charts
@@ -435,6 +486,48 @@ EMPTY_WEAK, EMPTY_FAIL = (
     0.65,
 )  # G-05: share of the body with no content in a full-width / full-height band
 DECOR_NAME = re.compile(r"^(Eyebrow|Cover art|Background|band\b)", re.I)
+CARD_NAME = re.compile(r"^Card \d+$")
+CARD_DECOR = re.compile(r"^(Card \d+ (border|accent)|Rule|rule|Stripe|band)", re.I)
+HOLLOW_MIN = LayoutTokens().hollow_cards  # G-05: text cards whose content fills less of the card than this
+NUMBER_PT = LayoutTokens().hollow_number_pt  # ... a card holding a run this big is a number card: exempt
+
+
+def hollow_facts(items: list[Item]) -> tuple[float, int] | None:
+    """(mean fill, cards judged) of the text cards of a slide, else ``None``.
+
+    A card (``Card N``) is hollow when its content block (icon disc, heading, text: from the top edge of the
+    first to the bottom edge of the last, a text counted with the height of its lines) fills little of it.
+    A slide with a card holding a chart, table or picture is not judged (that card sets the height); cards
+    with a number (a run of ``NUMBER_PT`` or more) or text shrunk to fit (dense) are skipped; fewer than two
+    judged cards give ``None``."""
+    cards = [i for i in items if CARD_NAME.match(i.name) and i.w > 0 and i.h > 0]
+    cards = [c for c in cards if not any(o is not c and o.contains(c) for o in cards)]
+    fills: list[float] = []
+    for c in cards:
+        kids = [
+            k
+            for k in items
+            if k is not c and not CARD_NAME.match(k.name) and not CARD_DECOR.match(k.name) and c.contains(k)
+        ]
+        if any(
+            getattr(k.sh, "has_chart", False)
+            or getattr(k.sh, "has_table", False)
+            or k.sh.shape_type == MSO_SHAPE_TYPE.PICTURE
+            for k in kids
+        ):
+            return None
+        framed = [k for k in kids if getattr(k.sh, "has_text_frame", False) and k.sh.has_text_frame]
+        texts = [k for k in framed if k.sh.text_frame.text.strip()]
+        if not texts:
+            continue
+        if any(_scale(k.sh.text_frame) < 0.99 or _largest_pt(k) >= NUMBER_PT for k in texts):
+            continue
+        boxes = [_text_box(k, k.x, k.y, k.x + k.w, k.y + k.h) for k in kids]
+        top, bottom = min(b[1] for b in boxes), max(b[3] for b in boxes)
+        fills.append(min(max((bottom - top) / c.h, 0.0), 1.0))
+    if len(fills) < 2:
+        return None
+    return sum(fills) / len(fills), len(fills)
 
 
 BAND_MIN = 0.10  # a gap narrower than this share of the body is a gutter between blocks, not dead space
@@ -464,17 +557,14 @@ def _largest_pt(it: Item) -> float:
     return max(sizes, default=0.0) * _scale(tf)
 
 
-def _neighbour(boxes, items: list[Item], rect) -> str:
-    """The name of the content item closest to an empty rectangle (a cheap label for the fact), else ``''``."""
+def _neighbour(named: list[tuple[tuple[float, float, float, float], str]], rect) -> str:
+    """The name of the content box closest to an empty rectangle (a cheap label for the fact), else ``''``."""
     best, name = None, ""
-    for b in items:
-        c = (b.x, b.y, b.x + max(b.w, EMU_PT), b.y + max(b.h, EMU_PT))
-        if c not in boxes:
-            continue
+    for c, label in named:
         dx = max(rect[0] - c[2], c[0] - rect[2], 0)
         dy = max(rect[1] - c[3], c[1] - rect[3], 0)
         if best is None or dx + dy < best:
-            best, name = dx + dy, b.name
+            best, name = dx + dy, label
     return name if best is not None and len(name) <= 30 else ""
 
 
@@ -520,16 +610,17 @@ def space_facts(items: list[Item], sw: int, sh_: int) -> tuple[int, float, float
     left, right = title.x, title.x + title.w
     if bottom - top <= 0.15 * sh_ or right - left <= 0.3 * sw:
         return None
-    boxes, hero = [], False
+    boxes, hero, named = [], False, []
     for i in items:
         if i is title or i in feet or DECOR_NAME.match(i.name):
             continue
         if i.w >= 0.9 * sw and i.h >= 0.8 * sh_:
             continue  # a full-slide background
-        x0, y0, x1, y1 = i.x, i.y, i.x + max(i.w, EMU_PT), i.y + max(i.h, EMU_PT)
+        x0, y0, x1, y1 = _text_box(i, i.x, i.y, i.x + max(i.w, EMU_PT), i.y + max(i.h, EMU_PT))
         if x1 <= left or x0 >= right or y1 <= top or y0 >= bottom:
             continue
         boxes.append((x0, y0, x1, y1))
+        named.append(((x0, y0, x1, y1), i.name))
         hero = hero or _largest_pt(i) >= HERO_PT
     if hero and len(boxes) <= 3:
         return None  # a statement slide (one huge number or line and a caption) is sparse on purpose
@@ -542,7 +633,7 @@ def space_facts(items: list[Item], sw: int, sh_: int) -> tuple[int, float, float
     fact = f"empty body {share:.0%} (rows {rows:.0%}, columns {cols:.0%}; weak >= {EMPTY_WEAK:.0%})"
     region = (left, top, right, bottom)
     if level == 3 and (got := empty_rect(boxes, region, RECT_SIDE, RECT_SIDE)) and got[0] >= RECT_MIN - 1e-9:
-        near = _neighbour(boxes, items, got[1])
+        near = _neighbour(named, got[1])
         level = 2
         beside = f", next to '{near}'" if near else ""
         fact = f"empty block {got[0]:.0%} of the body ({where_rect(got[1], region)}{beside}; weak >= {RECT_MIN:.0%})"
@@ -739,6 +830,13 @@ def measure_slide(
             out["G-05"] = sp[
                 0
             ]  # only a failure is written: an even spread proves nothing about a cramped slide
+    if space and HOLLOW_MIN > 0 and (hc := hollow_facts(items)):
+        facts.append(
+            f"hollow cards: mean fill {hc[0]:.0%}"
+            + (f" (weak < {HOLLOW_MIN:.0%})" if hc[0] < HOLLOW_MIN else "")
+        )
+        if hc[0] < HOLLOW_MIN:
+            out["G-05"] = min(out.get("G-05", 3), 2)
     if heading_min is not None:
         facts.insert(0, f"title {heading_min:g} pt")
     return out, "; ".join(facts)
