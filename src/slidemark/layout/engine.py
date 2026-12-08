@@ -35,6 +35,7 @@ from ..theme import DEFAULT_SIZES, LayoutTokens, Theme, _base_classes
 from ..units import EMU_PER_INCH, EMU_PER_PT, slide_size, to_emu
 from . import boxpin, cardlook, coverart, css, forms2, headfit, icondisc, kpirow, measure, stepspin, vocab
 from .balance import HOLLOW_FORMS, balance, hollow
+from .beside import fill_beside_text
 from .chartnote import expand_notes, scale_warning
 from .diagram import fill_tree
 from .gantt import expand_gantt
@@ -2115,6 +2116,44 @@ def _box_nat0(ctx: _Ctx, c: Container, width: int, inherit: Style) -> int | None
     return total + sum(nat) + _gap(ctx, _cgap(ctx, c), inner_w, small=True) * (len(nat) - 1)
 
 
+def _is_card_grid(flow: list) -> bool:
+    return len(flow) > 1 and all(
+        isinstance(b, Container) and not ({"diagram", "flow", "chevron"} & set(b.classes)) for _, b in flow
+    )
+
+
+def _last_row(ctx: _Ctx, gs: GridSpec, flow: list, flags: set[str]) -> str:
+    """``layout.grid_last_row`` for a grid of cards (areas, chevrons or other blocks: ``left``)."""
+    if gs.areas is not None or "chevron" in flags or not _is_card_grid(flow):
+        return "left"
+    return ctx.lt.grid_last_row
+
+
+def _kpi_one_row(ctx: _Ctx, gs: GridSpec, flow: list, area: Rect, gap: int) -> None:
+    """An automatic grid of a few `.kpi` cards (5 would lay out 3 + 2) is one row when the numbers stay at
+    least ``layout.grid_one_row_pt`` big in the narrower cards (``layout.grid_one_row_max`` cards at most)."""
+    n = len(flow)
+    if (
+        n < 4
+        or n > ctx.lt.grid_one_row_max
+        or len(gs.rows) < 2
+        or gs.areas is not None
+        or gs.flags
+        or not all(isinstance(b, Container) and "kpi" in b.classes for _, b in flow)
+    ):
+        return
+    w = (area.w - gap * (n - 1)) / n
+    box = flow[0][1]
+    text = next((c for c in box.children if isinstance(c, Text) and c.paragraphs), None)
+    if text is None:
+        return
+    big = (ctx.theme.classes.get("kpi") or _base_classes()["kpi"]).merged(ctx.css.kpi_styles(box)[0])
+    ref = big.font_size or 36
+    em = _kpi_row_em(ctx, box, value_em(text.paragraphs[0], ref, ctx.theme.kpi_unit_size), ref)
+    if min(ref, w / EMU_PER_PT * 0.72 / max(em, 1e-6)) >= ctx.lt.grid_one_row_pt:
+        gs.cols, gs.rows = [1.0] * n, [1.0]
+
+
 def _hero_cols(ctx: _Ctx, gs: GridSpec, blocks: list) -> None:
     """A row of ``.kpi`` cards where some carry ``.hero`` (no ``@`` column token): hero columns weigh
     ``layout.kpi_hero_w`` times a normal one, so ``{.kpi .hero}`` reads like ``@2:1:1``."""
@@ -2809,6 +2848,7 @@ def _place_blocks(
             gs = GridSpec([1.0], [1.0] if first else [1.0] * len(flow), capacity=1 if first else None)
         else:
             gs = auto_spec(len(flow), text_visual=text_visual, short=short, wide_visual=wide)
+        _kpi_one_row(ctx, gs, flow, area, gap)
         if searchable and not ctx.arrange:
             ctx.alts = _search_tokens(flow, gs, classes, bool(tables), swapped)
     elif searchable and not ctx.arrange:
@@ -2831,7 +2871,8 @@ def _place_blocks(
     tail_area: Rect | None = None
     if extra:
         grid_area, tail_area = _split_grid_tail(ctx, area, gap, gs, flow, extra, inherit, flags)
-    cells = cell_rects(gs, len(flow), grid_area, gap, ctx.theme.columns)
+    last_row = _last_row(ctx, gs, flow, flags)
+    cells = cell_rects(gs, len(flow), grid_area, gap, ctx.theme.columns, last_row=last_row)
     if "chevron" not in flags:  # boxes of one row share the tallest heading (band) height
         _equalize_heads(ctx, [(blk, r.w, r.y) for (_i, blk), r in zip(flow, cells, strict=True)])
     if "chevron" not in flags and ctx.depth == 0:
@@ -2843,7 +2884,7 @@ def _place_blocks(
             ctx, gs, flow, cells, grid_area, area, gap, inherit, tail_area is not None, tree, tail_text
         )
         if row_h is not None:
-            cells = cell_rects(gs, len(flow), grid_area, gap, ctx.theme.columns, row_h)
+            cells = cell_rects(gs, len(flow), grid_area, gap, ctx.theme.columns, row_h, last_row=last_row)
             used = sum(row_h) + gap * (len(row_h) - 1)
             if tail_area is not None:  # the tail follows the (shortened) grid directly
                 tgap = tail_area.y - grid_area.bottom
@@ -5592,6 +5633,8 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
             final_ctx.out = (
                 scale_kpi_values(final_ctx.out, body_now, ctx.lt, fixed) if lone is final_ctx.out else lone
             )
+        if kind == "content" and not final_ctx.over and final_ctx.out and not slide.links:
+            final_ctx.out = fill_beside_text(final_ctx.out, body_now, ctx.lt)  # `layout.beside_text`
         if (
             kind == "content"
             and not final_ctx.over

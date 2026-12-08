@@ -197,6 +197,7 @@ def cell_rects(
     columns: int = 12,
     row_h: list[int] | None = None,
     snap_tol: float = 0.1,
+    last_row: str = "left",
 ) -> list[Rect]:
     """Rect for each of ``n`` blocks in source order (areas map letters, otherwise row-major).
 
@@ -240,6 +241,20 @@ def cell_rects(
             r0 = r1 = min(r0, nr - 1)
         x0, y0 = xs[c0][0], ys[r0][0]
         out.append(Rect(x0, y0, xs[c1][0] + xs[c1][1] - x0, ys[r1][0] + ys[r1][1] - y0))
+    short = n % nc if spec.areas is None and nr >= 2 and nc >= 2 and n > nc else 0
+    if short and last_row in ("span", "centre") and len(out) >= short:
+        last = out[-short:]  # a short last row: its cards span the full width, or sit centred
+        left, right = xs[0][0], xs[-1][0] + xs[-1][1]
+        if last_row == "span":
+            each = (right - left - gap * (short - 1)) / short
+            for k, r in enumerate(last):
+                x0 = left + round(k * (each + gap))
+                out[len(out) - short + k] = Rect(x0, r.y, round(left + (k + 1) * each + k * gap) - x0, r.h)
+        else:
+            used = sum(r.w for r in last) + gap * (short - 1)
+            shift = (right - left - used) // 2
+            for k, r in enumerate(last):
+                out[len(out) - short + k] = Rect(left + shift + (r.x - last[0].x), r.y, r.w, r.h)
     return out
 
 

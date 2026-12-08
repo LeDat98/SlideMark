@@ -74,7 +74,8 @@ def test_auto_column_counts():
     def xs(n):
         placed, _ = lay(Slide(title=T("t", "title"), elements=[box(str(i)) for i in range(n)]))
         cs = cards(placed)
-        return len({c.x for c in cs}), len({c.y for c in cs})
+        first = min(c.y for c in cs)
+        return len({c.x for c in cs if c.y == first}), len({c.y for c in cs})  # the last row may span
 
     assert xs(1) == (1, 1)
     assert xs(2) == (2, 1)
