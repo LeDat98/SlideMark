@@ -22,6 +22,7 @@ Rules (all warnings, cheap to read for an agent):
 
 from __future__ import annotations
 
+import colorsys
 import re
 
 from .budget import budget_diagnostic
@@ -440,22 +441,87 @@ def _chart_findings(p: Placed, theme: Theme, behind: list[RGB]) -> list[tuple[st
             hint += f" (passes {need:g}:1 on {', '.join(every)})"
         out.append((f"chart {label} have low contrast {got:.1f}:1 (needs {need:g}:1) on {backs[0]}", hint))
     need_g = rt.chart_series_contrast  # series fills / strokes are meaningful graphics (WCAG 1.4.11: 3:1)
-    if need_g > 0 and not pie:
-        for i in range(min(len(series), len(pal))):
-            got = min(_ratio("#" + pal[i], b) for b in back_hex)
-            if got < need_g:
-                new = nearest_passing("#" + pal[i], back_hex, need_g)
-                name = str(series[i].name or f"series {i + 1}")
-                out.append(
-                    (
-                        f"chart series '{name}' fill #{pal[i]} has low non-text contrast {got:.1f}:1 "
-                        f"(needs {need_g:g}:1) on {back_hex[0]}",
-                        f"add {{colors=...}} with {new} for it "
-                        f"(passes {need_g:g}:1 on {', '.join(back_hex)})",
-                    )
-                )
-                break
+    if (
+        need_g > 0
+        and kind not in ("scatter", "waterfall")
+        and (finding := _series_finding(ch, pal, back_hex, need_g))
+    ):
+        out.append(finding)
     return out
+
+
+def _spread(colors: list[str], fixed: set[int], back_hex: list[str], need: float) -> list[str]:
+    """Repaired colours (``fixed`` = their indices) must stay apart from every other colour of the list:
+    two within a small RGB distance step one further in the repair direction."""
+
+    def rgb(c: str) -> tuple[int, int, int]:
+        return tuple(int(c[i : i + 2], 16) for i in (1, 3, 5))  # type: ignore[return-value]
+
+    def dist(a: str, b: str) -> float:
+        return sum((x - y) ** 2 for x, y in zip(rgb(a), rgb(b), strict=True)) ** 0.5
+
+    out = list(colors)
+    for i in sorted(fixed):
+        for _ in range(12):
+            if all(dist(out[i], out[j]) >= 40 for j in range(len(out)) if j != i):
+                break
+            h, light, sat = colorsys.rgb_to_hls(*(v / 255 for v in rgb(out[i])))
+            mean_lum = sum(sum(rgb(b)) for b in back_hex) / (3 * 255 * len(back_hex))
+            step = -0.05 if mean_lum > 0.5 else 0.05
+            r, g, b = (round(v * 255) for v in colorsys.hls_to_rgb(h, min(max(light + step, 0), 1), sat))
+            nxt = f"#{r:02X}{g:02X}{b:02X}"
+            if min(_ratio(nxt, bk) for bk in back_hex) < need:
+                break
+            out[i] = nxt
+    return out
+
+
+def _series_finding(ch: Chart, pal: list[str], back_hex: list[str], need: float) -> tuple[str, str] | None:
+    """One warning per chart for series fills / strokes under ``need``:1 on the page. Pie / doughnut slices
+    are judged against the page only (a slice meets the page at its edge and the border between slices is
+    the page colour); a one-series bar chart with a colour per category is judged per bar; the ``hl=``
+    colour is not checked. The hint carries the whole repaired colour list: one rebuild fixes all."""
+    pie = ch.kind in ("pie", "doughnut")
+    opts = {str(k).lower().replace("-", "_"): v for k, v in ch.options.items()}
+    cl = opts.get("colors")
+    if isinstance(cl, str):
+        cl = [x.strip() for x in cl.replace(";", ",").split(",") if x.strip()]
+    ncat = max([len(ch.categories), *(len(s.values) for s in ch.series)], default=0)
+    if pie and len(ch.series) > 1 and len(ch.categories) <= 1 and all(len(s.values) == 1 for s in ch.series):
+        names = [str(s.name or f"slice {i + 1}") for i, s in enumerate(ch.series)]
+    else:
+        names = [str(c) for c in ch.categories] or [f"slice {i + 1}" for i in range(ncat)]
+    if pie:
+        what, label, names = "slice", "fill", names or [f"slice {i + 1}" for i in range(ncat)]
+    elif (
+        ch.kind in ("column", "bar")
+        and len(ch.series) == 1
+        and isinstance(cl, list)
+        and ncat > 1
+        and len(cl) == ncat
+    ):
+        what, label = "bar", "fill"
+    else:
+        what, label = "series", "fill"
+        names = [str(s.name or f"series {i + 1}") for i, s in enumerate(ch.series)]
+    n = len(names)
+    if n == 0 or not pal:
+        return None
+    colors = ["#" + pal[i % len(pal)] for i in range(n)]
+    gots = [min(_ratio(c, b) for b in back_hex) for c in colors]
+    bad = [i for i, g in enumerate(gots) if g < need]
+    if not bad:
+        return None
+    fixed = [nearest_passing(colors[i], back_hex, need) if i in bad else colors[i] for i in range(n)]
+    fixed = _spread(fixed, set(bad), back_hex, need)
+    first = bad[0]
+    more = f" (+{len(bad) - 1} more)" if len(bad) > 1 else ""
+    return (
+        f"chart {what} '{names[first]}' {label} {colors[first]} has low non-text contrast "
+        f"{gots[first]:.1f}:1 (needs {need:g}:1) on {back_hex[0]}{more}",
+        f"set {{colors={','.join(fixed)}}} on the chart fence "
+        f"(every colour passes {need:g}:1 on {', '.join(back_hex)})",
+    )
 
 
 def _label(p: Placed) -> str:

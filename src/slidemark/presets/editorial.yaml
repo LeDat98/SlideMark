@@ -56,7 +56,7 @@ icon_color: primary
 palette: [primary, "#5E7A9B", "#7C8F6F", "#B8915A", "#9C6B50", "#6E6479"]
 # chart bars are quiet slate (never heavy ink), every fill >= 3:1 on the paper (WCAG 1.4.11); the `hl=` bar is the
 # accent tint with an accent hairline (diagram fills keep the palette)
-chart_series: ["#56657F", "#7B8DA8", "#7A8D6C", "#A27B43", "#9C6B50", "#6E6479"]
+chart_series: ["#56657F", "#7789A5", "#7A8D6C", "#A27B43", "#9C6B50", "#6E6479"]
 # diagram kit (@arch @swimlane @sequence @venn): fixed type scale, hairline cards, mono capitals for tags,
 # arrow labels and captions; arrows slate / accent (primary) / link blue (HTTP) / dashed (return)
 diagram_name_size: 13
@@ -81,7 +81,6 @@ venn_line: secondary
 venn_line_w: 0.9pt
 venn_core: primary
 render:
-  chart_series_contrast: 3
   connector_color: secondary
   connector_width: 1
   line_width: 0.75
