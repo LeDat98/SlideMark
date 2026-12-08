@@ -71,6 +71,7 @@ LABEL_NAME = re.compile(
 FOOT_NAME = re.compile(r"foot|source|slide number|page|date", re.I)
 ARROW_NAME = re.compile(r"edge|arrow|connector|bone|link|flow", re.I)
 MARK_NAME = re.compile(r"swatch|dot|marker|icon", re.I)
+GLYPH_NAME = re.compile(r"^Quote mark\b", re.I)
 DIAGRAM_NAME = re.compile(
     r"(Arch|Seq|Step|Venn|Lane|Legend|Swimlane|Cycle|Funnel|Pyramid|Matrix|Gantt)\b", re.I
 )
@@ -664,6 +665,8 @@ def measure_slide(
                     )
                 )
         ov = _frame_overflow(it, tf)
+        if GLYPH_NAME.search(it.name):
+            ov = 0.0  # one decorative glyph (the opening mark of `@quote`): its frame is shorter than its line
         if re.fullmatch(
             r"Text \d+", it.name
         ):  # an html text run was measured by Chromium: only a gross miss counts
