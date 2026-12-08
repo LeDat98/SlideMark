@@ -1,0 +1,81 @@
+{
+ "slides": {
+  "1": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "2": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "3": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "4": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "5": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "6": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "7": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "8": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "9": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "10": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "11": {
+   "G-06": 3,
+   "G-09": 2
+  },
+  "12": {
+   "G-06": 3,
+   "G-09": 2
+  },
+  "13": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "14": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "15": {
+   "G-06": 3,
+   "G-09": 3
+  }
+ },
+ "facts": {
+  "1": "title 46.79 pt; min body 24 pt (floor 14); min text contrast 8.8:1 ('Subtitle' '北斗クラウド株式会社 取締役会資料 ')",
+  "2": "title 34 pt; min node 20.25 pt (floor 10); min footnote 12 pt (floor 8); min text contrast 5.5:1 ('Footer' '北斗クラウド株式会社 取締役会資料'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "3": "title 34 pt; min body 17.25 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 5.5:1 ('Footer' '北斗クラウド株式会社 取締役会資料'); min non-text contrast 5.1:1 (icon on 'Icon disc'); empty body 13% (rows 13%, columns 0%; weak >= 40%)",
+  "4": "title 34 pt; min body 15 pt (floor 14); min label 12 pt (floor 8); min footnote 12 pt (floor 8); min text contrast 4.9:1 ('Heading 1' '売上高'); empty body 36% (rows 36%, columns 0%; weak >= 40%)",
+  "5": "title 34 pt; min body 15 pt (floor 14); min footnote 12 pt (floor 8); min chart 14 pt (floor 8); min text contrast 5.5:1 ('Footer' '北斗クラウド株式会社 取締役会資料'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "6": "title 34 pt; min body 24.3 pt (floor 14); min node 13.77 pt (floor 10); min label 20.25 pt (floor 8); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Timeline 2 dot' '2'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "7": "title 34 pt; min body 20.3 pt (floor 14); min node 18 pt (floor 10); min footnote 12 pt (floor 8); min text contrast 5.5:1 ('Footer' '北斗クラウド株式会社 取締役会資料'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "8": "title 34 pt; min body 18 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 5.5:1 ('Footer' '北斗クラウド株式会社 取締役会資料'); min non-text contrast 5.1:1 (icon on 'Icon disc'); empty body 22% (rows 22%, columns 0%; weak >= 40%)",
+  "9": "title 34 pt; min node 22.5 pt (floor 10); min label 19.12 pt (floor 8); min footnote 12 pt (floor 8); min text contrast 5.5:1 ('Footer' '北斗クラウド株式会社 取締役会資料'); min non-text contrast 5.1:1 (icon on 'Icon disc'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "10": "title 34 pt; min body 20.3 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 5.5:1 ('Footer' '北斗クラウド株式会社 取締役会資料'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "11": "title 34 pt; min body 15 pt (floor 14); min footnote 12 pt (floor 8); min chart 14 pt (floor 8); min text contrast 5.5:1 ('Footer' '北斗クラウド株式会社 取締役会資料'); min non-text contrast 1.8:1 (chart series '億円'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "12": "title 34 pt; min body 15 pt (floor 14); min footnote 12 pt (floor 8); min chart 14 pt (floor 8); min text contrast 5.5:1 ('Footer' '北斗クラウド株式会社 取締役会資料'); min non-text contrast 1.8:1 (chart series '全体'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "13": "title 34 pt; min body 22 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 5.5:1 ('Footer' '北斗クラウド株式会社 取締役会資料')",
+  "14": "title 34 pt; min body 24.3 pt (floor 14); min node 13.77 pt (floor 10); min label 20.25 pt (floor 8); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Timeline 3 dot' '3'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "15": "title 34 pt; min node 25.7 pt (floor 10); min footnote 12 pt (floor 8); min text contrast 5.5:1 ('Footer' '北斗クラウド株式会社 取締役会資料')"
+ }
+}
