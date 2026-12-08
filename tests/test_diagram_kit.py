@@ -62,7 +62,13 @@ def one(slide, name: str):
 
 
 def real(deck):
-    return [d for d in deck.diagnostics if d.level == "warning" and not (d.rule or "").startswith("design")]
+    return [
+        d
+        for d in deck.diagnostics
+        if d.level == "warning"
+        and not (d.rule or "").startswith("design")
+        and d.rule != "dead-space"  # composition is tested in tests/test_dead_space.py
+    ]
 
 
 def txt(shp) -> str:

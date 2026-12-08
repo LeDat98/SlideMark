@@ -281,3 +281,39 @@ def test_framing_and_statement_slides_are_not_measured_for_space(tmp_path):
 def test_empty_bands_count_only_when_wide():
     assert M._empty([(0, 40), (45, 100)], 0, 100) == 0  # a 5% gutter is not dead space
     assert M._empty([(30, 60)], 0, 100) == pytest.approx(0.7)  # 30% above + 40% below
+
+
+CHART_CARD = """theme: editorial
+footer: F
+
+# Orders grew all year
+@3:2
+```column {title="Orders per quarter (k)"}
+,Q1,Q2,Q3,Q4
+Orders,120,150,240,260
+```
+## Reading
+- Growth came from repeat buyers
+- Refunds fell from 10% to 6.5%
+"""
+
+
+def test_a_dead_quadrant_beside_a_chart_is_measured_weak(tmp_path):
+    res = _space(tmp_path, CHART_CARD)
+    assert res["slides"]["1"]["G-05"] == 2
+    assert "empty block" in res["facts"]["1"] and "right" in res["facts"]["1"]
+
+
+def test_a_takeaway_bar_instead_of_the_card_leaves_no_dead_quadrant(tmp_path):
+    src = CHART_CARD.split("## Reading")[0].replace("@3:2", "@1") + "> Growth came from repeat buyers\n"
+    res = _space(tmp_path, src)
+    assert "G-05" not in res["slides"].get("1", {})
+
+
+def test_a_thin_strip_and_a_centred_column_are_not_a_quadrant():
+    from slidemark.fit import empty_rect
+
+    region = (0, 0, 100, 100)
+    assert M.RECT_MIN == 0.25 and M.RECT_SIDE == 0.25
+    assert empty_rect([(0, 0, 90, 100)], region, M.RECT_SIDE, M.RECT_SIDE) is None
+    assert empty_rect([(30, 0, 70, 100)], region, M.RECT_SIDE, M.RECT_SIDE) is None

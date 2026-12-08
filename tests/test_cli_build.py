@@ -13,7 +13,7 @@ from slidemark.preview import contact_sheet, have_soffice
 FACTS_DECK = """colors: primary=#2B6CB0
 fonts: heading=Georgia
 sizes: title=30
-style: radius=8 layout.dead_space=0
+style: radius=8 layout.dead_space=0 layout.dead_rect=0
 
 # Cover
 

@@ -55,7 +55,13 @@ def one(prs, name: str, i: int = 0):
 
 def real(deck):
     """Warnings of the build other than the deck-wide design feedback (``design-*``)."""
-    return [d for d in deck.diagnostics if d.level == "warning" and not (d.rule or "").startswith("design")]
+    return [
+        d
+        for d in deck.diagnostics
+        if d.level == "warning"
+        and not (d.rule or "").startswith("design")
+        and d.rule != "dead-space"  # composition is tested in tests/test_dead_space.py
+    ]
 
 
 def warns(deck, rule: str):

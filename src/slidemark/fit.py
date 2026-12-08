@@ -167,6 +167,105 @@ def dead_share(body: list[int] | None, items: list[Placed], theme: Theme) -> flo
     return max(rows, theme.layout.dead_side * cols)
 
 
+def empty_rect(
+    boxes: list[tuple[float, float, float, float]],
+    region: tuple[float, float, float, float],
+    min_w: float,
+    min_h: float,
+) -> tuple[float, tuple[float, float, float, float]] | None:
+    """The largest empty axis-aligned rectangle of ``region`` (x0, y0, x1, y1) that meets no box, exactly.
+
+    Only rectangles at least ``min_w`` of the region wide and ``min_h`` high count, and a rectangle spanning
+    the whole width or height, or lying wholly inside an empty full-height / full-width band, is a band
+    (``_bands`` handles those) and is skipped. Returns (area share of the
+    region, the rectangle) or ``None``. Coordinates are compressed to box edges, then the stack
+    stack runs over the rows of cells: O(rows x columns), fast for a slide's few dozen boxes."""
+    rx0, ry0, rx1, ry1 = region
+    rw, rh = rx1 - rx0, ry1 - ry0
+    if rw <= 0 or rh <= 0:
+        return None
+    cl = [
+        (max(a, rx0), max(b, ry0), min(c, rx1), min(d, ry1))
+        for a, b, c, d in boxes
+        if min(c, rx1) > max(a, rx0) and min(d, ry1) > max(b, ry0)
+    ]
+    xs = sorted({rx0, rx1, *(v for b in cl for v in (b[0], b[2]))})
+    ys = sorted({ry0, ry1, *(v for b in cl for v in (b[1], b[3]))})
+    xi = {v: i for i, v in enumerate(xs)}
+    yi = {v: i for i, v in enumerate(ys)}
+    nx, ny = len(xs) - 1, len(ys) - 1
+    taken = [[False] * nx for _ in range(ny)]
+    for a, b, c, d in cl:
+        for r in range(yi[b], yi[d]):
+            row = taken[r]
+            for k in range(xi[a], xi[c]):
+                row[k] = True
+    colfree = [0] * (nx + 1)  # prefix counts of columns empty over the whole height / rows over the width
+    for k in range(nx):
+        colfree[k + 1] = colfree[k] + (not any(taken[r][k] for r in range(ny)))
+    rowfree = [0] * (ny + 1)
+    for r in range(ny):
+        rowfree[r + 1] = rowfree[r] + (not any(taken[r]))
+    best: tuple[float, tuple[float, float, float, float]] | None = None
+    heights = [0.0] * nx  # empty extent above each column of the current row
+    for r in range(ny):
+        rh_r = ys[r + 1] - ys[r]
+        for k in range(nx):
+            heights[k] = 0.0 if taken[r][k] else heights[k] + rh_r
+        stack: list[tuple[int, float]] = []  # (start column, height), heights increasing
+        for k in range(nx + 1):
+            h = heights[k] if k < nx else 0.0
+            start = k
+            while stack and stack[-1][1] >= h:
+                s0, sh = stack.pop()
+                w = xs[k] - xs[s0]
+                if sh > 0 and w >= min_w * rw and sh >= min_h * rh and (best is None or w * sh > best[0]):
+                    top = yi[min(ys, key=lambda v: abs(v - (ys[r + 1] - sh)))]
+                    in_col_band = colfree[k] - colfree[s0] == k - s0  # part of a full-height band
+                    in_row_band = rowfree[r + 1] - rowfree[top] == r + 1 - top  # part of a full-width band
+                    if not (in_col_band or in_row_band):
+                        best = (w * sh, (xs[s0], ys[r + 1] - sh, xs[k], ys[r + 1]))
+                start = s0
+            if not stack or stack[-1][1] < h:
+                stack.append((start, h))
+    if best is None:
+        return None
+    return best[0] / (rw * rh), best[1]
+
+
+def dead_rect(body: list[int] | None, items: list[Placed], theme: Theme) -> tuple[float, str] | None:
+    """The `dead-space` empty block: (share of the body, where it is), else ``None``.
+
+    The largest empty rectangle (``empty_rect``) when it takes at least ``layout.dead_rect`` of the
+    body and is at least ``layout.dead_rect_side`` of it wide and high; full-width and full-height bands are
+    ``dead_share``'s. Same exemptions as ``dead_share``."""
+    need = theme.layout.dead_rect
+    if need <= 0 or not body or not items or body[2] <= 0 or body[3] <= 0:
+        return None
+    if len(items) <= 3 and any((_pt(p) or 0) >= theme.layout.statement_pt for p in items):
+        return None
+    bx, by, bw, bh = body
+    side = theme.layout.dead_rect_side
+    got = empty_rect(
+        [(p.x, p.y, p.x + max(p.w, 1), p.y + max(p.h, 1)) for p in items],
+        (bx, by, bx + bw, by + bh),
+        side,
+        side,
+    )
+    if got is None or got[0] < need - 1e-9:
+        return None
+    return got[0], where_rect(got[1], (bx, by, bx + bw, by + bh))
+
+
+def where_rect(rect: tuple[float, float, float, float], region: tuple[float, float, float, float]) -> str:
+    """left, right, top, bottom, top right ... or centre: where a rectangle sits in a region."""
+    cx = ((rect[0] + rect[2]) / 2 - region[0]) / (region[2] - region[0])
+    cy = ((rect[1] + rect[3]) / 2 - region[1]) / (region[3] - region[1])
+    h = "left" if cx < 0.4 else "right" if cx > 0.6 else ""
+    v = "top" if cy < 0.4 else "bottom" if cy > 0.6 else ""
+    return " ".join(w for w in (v, h) if w) or "centre"
+
+
 # the `dead-space` warning: (rule, message, hint)
 DEAD = (
     "dead-space",
@@ -174,6 +273,8 @@ DEAD = (
     "add a second block from the same content (chart of the table, KPI strip, takeaway `>` bar) "
     "or set blocks side by side; bigger sizes do not fix it",
 )
+
+DEAD_RECT_MSG = "{pct}% of the body is an empty block beside the content ({where})"
 
 # the `sparse` info: (rule, message, hint); the fit-line suffix and the diagnostic read one share
 SPARSE = (
@@ -378,7 +479,7 @@ def _set_ignored(slide, theme: Theme, index: int) -> list[str]:
 
 def _slide_line(
     deck: Deck, slide, items: list[Placed], theme: Theme, i: int
-) -> tuple[str, int | None, float | None]:
+) -> tuple[str, int | None, str | None]:
     """(the fit line, the percent of the body left free when the slide counts as sparse, else ``None``, the
     dead-space share, else ``None``)."""
     n = i + 1
@@ -492,7 +593,7 @@ def _slide_line(
             facts.append(f"bar {_size(bar_pt)}")
     if sparse is not None:  # the composition cue ends the line (it replaces the plain free-space fact)
         facts.append(f"sparse: {sparse}% free")
-    dead = None
+    dead: str | None = None
     if inner and kind not in ("free",) and word_of(slide.classes) != "quote":
         texts = [  # the lead, a conclusion bar or caption in the body are content for the reader
             p
@@ -503,7 +604,12 @@ def _slide_line(
             and p.y + p.h > body[1]
             and p.y < body[1] + body[3]
         ]
-        dead = dead_share(body, [*inner, *bar_in, *(t for t in texts if t not in inner)], theme)
+        content = [*inner, *bar_in, *(t for t in texts if t not in inner)]
+        share = dead_share(body, content, theme)
+        if share is not None and theme.layout.dead_space > 0 and share >= theme.layout.dead_space - 1e-9:
+            dead = DEAD[1].format(pct=round(share * 100))
+        elif (rect := dead_rect(body, content, theme)) is not None:
+            dead = DEAD_RECT_MSG.format(pct=round(rect[0] * 100), where=rect[1])
     return f"slide {n}: " + ", ".join([names, *facts]), sparse, dead
 
 
@@ -541,13 +647,12 @@ def fit_report(deck: Deck, placed: list[list[Placed]], theme: Theme) -> tuple[li
             out.append(f"slide {i + 1}: (no fit data)")
             continue
         out.append(line)
-        need = theme.layout.dead_space
-        if need > 0 and dead is not None and dead >= need - 1e-9:
-            d_rule, d_msg, d_hint = DEAD
+        if dead is not None:
+            d_rule, _, d_hint = DEAD
             diags.append(
                 Diagnostic(
                     level="warning",
-                    message=d_msg.format(n=i + 1, pct=round(dead * 100)),
+                    message=dead,
                     slide=i + 1,
                     rule=d_rule,
                     hint=d_hint,

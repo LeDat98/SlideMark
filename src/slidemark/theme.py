@@ -254,6 +254,8 @@ class LayoutTokens(BaseModel):
     )
     dead_band: float = 0.10  # ... an empty band counts when at least this share of the body high (wide)
     dead_side: float = 0.5  # ... empty side columns count this much (a tall figure centred on a wide slide)
+    dead_rect: float = 0.25  # ... or the largest empty rectangle (a dead quadrant) takes this share (0 = off)
+    dead_rect_side: float = 0.25  # ... and is at least this share of the body wide and high (no thin strips)
     statement_pt: float = (
         54  # a slide with text this big and at most 3 blocks is a statement: never dead space
     )

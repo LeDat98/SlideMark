@@ -515,7 +515,8 @@ def test_stairs_tokens(tmp_path):
 def test_stairs_with_two_and_six_cards_and_a_lead(tmp_path):
     two = "\n# T\n> Lead line\n@stairs\n## Một\na\n## Hai\nb\n"
     deck, prs = make(tmp_path, two)
-    assert not clean(deck) and shapes(prs, 0, "Lead")
+    # composition is tested in tests/test_dead_space.py
+    assert not [d for d in clean(deck) if d.rule != "dead-space"] and shapes(prs, 0, "Lead")
     assert one(prs, 0, "Stairs 2").height > one(prs, 0, "Stairs 1").height
     six = "\n# T\n@stairs\n" + "".join(f"## Bậc {k}\nnội dung {k}\n" for k in range(1, 7))
     deck, prs = make(tmp_path, six, name="six")
