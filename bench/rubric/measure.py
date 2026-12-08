@@ -666,7 +666,9 @@ def measure_slide(
                 )
         ov = _frame_overflow(it, tf)
         if GLYPH_NAME.search(it.name):
-            ov = 0.0  # one decorative glyph (the opening mark of `@quote`): its frame is shorter than its line
+            ov = (
+                0.0  # one decorative glyph (the opening mark of `@quote`): its frame is shorter than its line
+            )
         if re.fullmatch(
             r"Text \d+", it.name
         ):  # an html text run was measured by Chromium: only a gross miss counts

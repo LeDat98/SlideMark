@@ -929,3 +929,13 @@ identical, colour carries no meaning", "lower half of every card empty", "bars r
   SKILL.md "one focal per slide".
 - [ ] **Wave 2:** fresh-agent deck on t5 with the wave-1 build (1 Sonnet author, R = 3 Opus judges), report against T1.
 - [ ] **Wave 3:** the top losses of wave 2 (two lanes), re-judge; then the dense-JA brief (T2).
+- **Wave 2 result (2026-12-08, `bench/rubric/runs/2026-12-08/README.md`):** t5 64, t4 56; wave 1 did not move the
+  score. Found on the way: two measure bugs that capped good slides (mark backdrop, quote glyph), hugged cards judged
+  worse than stretched ones (`card_min_content` back to opt-in), and a preview artefact: LibreOffice adds a quarter
+  em between Japanese and Latin text that PowerPoint does not (`bench/rubric/judge_render.py` renders without it for
+  text shapes, with Noto Sans CJK bold). **Open product question:** `slidemark preview`, the goldens and the layout's
+  viewer model (`layout.cjk_latin_gap` 0.3 em, which drives the CJK squeeze) follow LibreOffice, not PowerPoint.
+- [ ] **Wave 3 (running):** D layout: text beside a figure grows and is centred, short last grid row spans, CJK
+  squeeze invisible + phrase breaks; E feedback: text extent in `dead-space`, `hollow-cards`, chart series contrast
+  on by default; orchestrator: SKILL.md wording (emphasis = what the title names, cards need 2+ lines), judge render.
+  Then re-author both decks and re-judge.
