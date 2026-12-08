@@ -46,6 +46,7 @@ from pptx.enum.shapes import MSO_SHAPE_TYPE, PP_PLACEHOLDER  # noqa: E402
 from pptx.oxml.ns import qn  # noqa: E402
 
 from slidemark.contrast import ratio as _ratio  # noqa: E402
+from slidemark.fit import empty_rect, where_rect  # noqa: E402
 from slidemark.ir import Paragraph, Run, Style  # noqa: E402
 from slidemark.layout import measure  # noqa: E402
 from slidemark.theme import LayoutTokens  # noqa: E402
@@ -424,6 +425,8 @@ DECOR_NAME = re.compile(r"^(Eyebrow|Cover art|Background|band\b)", re.I)
 
 BAND_MIN = 0.10  # a gap narrower than this share of the body is a gutter between blocks, not dead space
 HERO_PT = 54  # a slide whose largest non-title text is this big is a statement slide: sparse on purpose
+RECT_MIN = 0.25  # a dead quadrant: the largest empty rectangle takes this share of the body ...
+RECT_SIDE = 0.25  # ... and is at least this share of the body wide and high (never a thin strip)
 SIDE_WEIGHT = 0.5  # empty side columns count half: a tall figure centred on a wide slide is often the design
 
 
@@ -445,6 +448,20 @@ def _largest_pt(it: Item) -> float:
         return 0.0
     sizes = [r.font.size.pt for p in tf.paragraphs for r in p.runs if r.font.size and r.text.strip()]
     return max(sizes, default=0.0) * _scale(tf)
+
+
+def _neighbour(boxes, items: list[Item], rect) -> str:
+    """The name of the content item closest to an empty rectangle (a cheap label for the fact), else ``''``."""
+    best, name = None, ""
+    for b in items:
+        c = (b.x, b.y, b.x + max(b.w, EMU_PT), b.y + max(b.h, EMU_PT))
+        if c not in boxes:
+            continue
+        dx = max(rect[0] - c[2], c[0] - rect[2], 0)
+        dy = max(rect[1] - c[3], c[1] - rect[3], 0)
+        if best is None or dx + dy < best:
+            best, name = dx + dy, b.name
+    return name if best is not None and len(name) <= 30 else ""
 
 
 def space_facts(items: list[Item], sw: int, sh_: int) -> tuple[int, float, float, float, str] | None:
@@ -509,6 +526,12 @@ def space_facts(items: list[Item], sw: int, sh_: int) -> tuple[int, float, float
     share = max(rows, SIDE_WEIGHT * cols)
     level = 1 if share >= EMPTY_FAIL else 2 if share >= EMPTY_WEAK else 3
     fact = f"empty body {share:.0%} (rows {rows:.0%}, columns {cols:.0%}; weak >= {EMPTY_WEAK:.0%})"
+    region = (left, top, right, bottom)
+    if level == 3 and (got := empty_rect(boxes, region, RECT_SIDE, RECT_SIDE)) and got[0] >= RECT_MIN - 1e-9:
+        near = _neighbour(boxes, items, got[1])
+        level = 2
+        beside = f", next to '{near}'" if near else ""
+        fact = f"empty block {got[0]:.0%} of the body ({where_rect(got[1], region)}{beside}; weak >= {RECT_MIN:.0%})"
     return level, share, rows, cols, fact
 
 

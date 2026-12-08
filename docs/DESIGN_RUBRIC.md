@@ -110,7 +110,10 @@ two points of a weight-4 KPI, which let the worst slide of a deck score like the
 71, the timeline 71; a first cap of 69 changed nothing, because a slide the judge sees as dead space already scores
 64-68 raw). Unlike a gate it does not trigger the deck caps, and a measured pass never lifts it. Its measured check (`bench/rubric/measure.py`) is the empty body share: full-width or
 full-height bands of the body (under the title and eyebrow, above the footer, between the title's margins), each at
-least 10% of the body, that meet no content box; 40% or more writes G-05 = 2, 65% or more G-05 = 1. Framing slides
+least 10% of the body, that meet no content box; 40% or more writes G-05 = 2, 65% or more G-05 = 1. A second component finds the dead quadrant (run 2026-11-17: a chart on the left 60% with a small card at the top
+right, an empty block under it, scored 2 by all three judges while the band measure read 0%): the largest empty
+rectangle of the body, found exactly from the box edges, at 25% or more of the body and at least 25% of it wide and high
+(a band or a thin strip never counts; a tall figure centred with side space is a band and stays at half weight) writes G-05 = 2. Framing slides
 (judge topic `framing`) and statement slides (one text of 54 pt or more with at most a caption) are not measured. For
 a soft gate only a measured failure counts, and it never raises the judge's level (the measurement sees boxes, not
 the composition). The remedy the rubric rewards is content, not size: G-02 asks whether the content has a second face

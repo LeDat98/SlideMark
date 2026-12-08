@@ -54,8 +54,8 @@ E --> D
 - LTV ≈ ==$1,890==
 
 # API in one call
-@noemph
-{size=18}
+@noemph 1
+{size=20}
 ```python
 from ledgerai import Client
 
@@ -63,8 +63,10 @@ client = Client(api_key="...")
 entry = client.receipts.post("receipt.jpg")
 print(entry.account, entry.amount)
 ```
-- One endpoint, idempotent by receipt hash
-- Webhooks for review results
+```json
+{"account": "Travel", "amount": 42.5, "status": "posted"}
+```
+> One endpoint, idempotent by receipt hash; webhooks for review results
 
 # Product demo
 @defaults

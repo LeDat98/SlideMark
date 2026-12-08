@@ -35,15 +35,13 @@ flowchart LR
 @noemph defaults
 
 # Orders grew all year
-@3:2
+@1
 ```column {title="Orders per quarter (k)" labels=on hl=Q3 note="Q3 doubled Q1"}
 ,Q1,Q2,Q3,Q4
 Orders,120,150,240,260
 Refunds,12,14,18,17
 ```
-## Reading
-- Growth came from **repeat buyers**
-- Refunds fell from 10% to 6.5% of orders
+> Growth came from **repeat buyers**, and refunds fell from 10% to 6.5% of orders
 @noemph defaults
 
 # Gateway cost grew fastest, +12%
