@@ -27,6 +27,7 @@ from .grid import Rect
 from .l3fill import _body_items, _card_rows, _text_need, _text_pad
 from .vfill import _contains
 
+HOLLOW_FORMS = ("vs", "proscons")  # card forms the hollow pass also runs on (besides plain box grids)
 _SKIP_CLASSES = {"kpi", "steps-card", "diagram", "flow", "chevron", "tree"}
 _FIXED_CLASSES = {"num", "kpi", "caption", "note", "callout", "eyebrow"}
 
@@ -42,6 +43,21 @@ def balance(out: list[Placed], body: Rect, lt: LayoutTokens, explicit=None) -> l
     """``explicit(text)`` says the author sized that text (pinned token, CSS, ``{size=}``): it never grows."""
     try:
         return _balance(out, body, lt, explicit)
+    except Exception:
+        return out
+
+
+def hollow(out: list[Placed], body: Rect, lt: LayoutTokens, explicit=None, grow: bool = True) -> list[Placed]:
+    """``layout.card_min_content``: no text card stays hollow after the growth passes (any slide).
+
+    The content of the tallest card must fill at least that share of the card's inner height: the text grows
+    first (``grow=False`` on dense slides; never past ``grow_max``) while the cards keep their height, then
+    every card of the group shrinks to one shared height = the tallest content / the token. The group keeps
+    its top (no new placement); a small shape between the cards (a "vs" badge) follows their middle. A group
+    that is not a regular grid of text-and-shape cards (KPI, steps, image / chart cards, pinned ``box``) is
+    left alone. Never raises."""
+    try:
+        return _balance(out, body, lt, explicit, hollow_mode=True, grow=grow)
     except Exception:
         return out
 
@@ -141,13 +157,20 @@ def _need(plan: tuple, heights: list[int], s: float) -> int:
     return inset + sum(heights) + round(sum(gaps) * s) + inset
 
 
-def _balance(out: list[Placed], body: Rect, lt: LayoutTokens, explicit=None) -> list[Placed]:
-    if not lt.card_balance or body.h <= 0:
+def _balance(
+    out: list[Placed],
+    body: Rect,
+    lt: LayoutTokens,
+    explicit=None,
+    hollow_mode: bool = False,
+    grow: bool = True,
+) -> list[Placed]:
+    if body.h <= 0 or (lt.card_min_content <= 0 if hollow_mode else not lt.card_balance):
         return out
     items = _body_items(out, body)
     boxes = [p for p in items if isinstance(p.element, Container)]
     cards = [p for p in boxes if not any(q is not p and _contains(q, p) for q in boxes)]
-    if len(cards) < 2 or len(cards) > 12:
+    if len(cards) < (1 if hollow_mode else 2) or len(cards) > 12:
         return out
     if any((_SKIP_CLASSES & set(c.element.classes)) or getattr(c.element, "box", None) for c in cards):
         return out
@@ -163,7 +186,18 @@ def _balance(out: list[Placed], body: Rect, lt: LayoutTokens, explicit=None) -> 
             return out
         inner[id(c)] = inn
     owned = {id(p) for v in inner.values() for p in v} | {id(c) for c in cards}
-    if any(id(p) not in owned for p in items):
+    loose = [p for p in items if id(p) not in owned]
+    span0 = (min(c.y for c in cards), max(c.y + c.h for c in cards))
+    between: list[Placed] = []
+    if hollow_mode:  # a block above / below the cards stays; a small shape in their span follows their middle
+        for p in loose:
+            if p.y + p.h <= span0[0] + 2 or p.y >= span0[1] - 2:
+                continue
+            if isinstance(p.element, Shape) and p.h < 0.5 * (span0[1] - span0[0]):
+                between.append(p)
+            else:
+                return out
+    elif loose:
         return out  # a table, chart, arrow or loose text shares the body
     rows = _card_rows(cards)
     if any(max(c.y for c in r) - min(c.y for c in r) > tol for r in rows):
@@ -183,6 +217,8 @@ def _balance(out: list[Placed], body: Rect, lt: LayoutTokens, explicit=None) -> 
     group_h = max(c.y + c.h for c in cards) - top0
     h1 = _heights(plans, cards, 1.0, g)
     n1 = {id(c): _need(plans[id(c)], h1[id(c)], 1.0) for c in cards}
+    if hollow_mode:
+        return _hollow(out, lt, cards, rows, inner, plans, g, gap, between, grow)
     hollow = min(n1[id(c)] / max(c.h, 1) for c in cards) < lt.card_min_fill
     sparse = group_h < lt.card_group_min * body.h
     if not hollow and not sparse:
@@ -212,6 +248,11 @@ def _balance(out: list[Placed], body: Rect, lt: LayoutTokens, explicit=None) -> 
     top = body.y + round((body.h - total) * lt.card_balance_top)
     if best == 1.0 and abs(h - max(c.h for c in cards)) < 2 and abs(top - top0) < 2:
         return out
+    return _place(out, lt, cards, rows, inner, plans, g, hbest, best, h, gap, top, top0)
+
+
+def _place(out, lt, cards, rows, inner, plans, g, hbest, best, h, gap, top, top0, between=()):
+    """Lay the cards of ``rows`` out at ``top`` with the shared height ``h`` (content stacked as planned)."""
     res: dict[int, Placed] = {}
     for r, row in enumerate(rows):
         row_top = top + r * (h + gap)
@@ -229,7 +270,9 @@ def _balance(out: list[Placed], body: Rect, lt: LayoutTokens, explicit=None) -> 
                         res[id(p)] = p.model_copy(
                             update={
                                 "y": y,
-                                "h": bh if len(band.members) > 1 else _text_need(p, k, lt, False),
+                                "h": bh
+                                if len(band.members) > 1 or p.style.fill
+                                else _text_need(p, k, lt, False),
                                 "font_scale": round(p.font_scale * k, 4),
                             }
                         )
@@ -243,4 +286,75 @@ def _balance(out: list[Placed], body: Rect, lt: LayoutTokens, explicit=None) -> 
             q = res[id(p)]
             if q.y + q.h > card.y + card.h:
                 res[id(p)] = q.model_copy(update={"h": max(card.y + card.h - q.y, 1)})
+    if between:  # shapes between the cards keep their relative place in the span
+        old0, old1 = top0, max(c.y + c.h for c in cards)
+        new1 = top + len(rows) * h + gap * (len(rows) - 1)
+        for p in between:
+            mid = (p.y + p.h / 2 - old0) / max(old1 - old0, 1)
+            res[id(p)] = p.model_copy(update={"y": round(top + mid * (new1 - top) - p.h / 2)})
+    return [res.get(id(p), p) for p in out]
+
+
+def _hollow(out, lt, cards, rows, inner, plans, g, gap, between, grow):
+    """The ``hollow`` pass: text grows while the cards keep their height, then the cards shrink to it."""
+    tmin = lt.card_min_content
+    top0 = min(c.y for c in cards)
+    cur_h = max(c.h for c in cards)
+    inset = max(plans[id(c)][1] for c in cards)
+
+    def content(s: float):
+        hs: dict[int, list[int]] = {}
+        for row in rows:  # one band height per row (headings line up inside a row, not across rows)
+            hs |= _heights(plans, row, s, g)
+        cs = max(_need(plans[id(c)], hs[id(c)], s) - 2 * plans[id(c)][1] for c in cards)
+        return hs, cs
+
+    if cur_h - 2 * inset <= 0:
+        return out
+    hs1, c1 = content(1.0)
+    if c1 / (cur_h - 2 * inset) >= tmin:
+        return out  # nobody is hollow
+    s_top = (
+        max((g.of(p, 10.0) for c in cards for p in inner[id(c)] if isinstance(p.element, Text)), default=1.0)
+        if grow
+        else 1.0
+    )
+    step = max(lt.l3_grow_step, 0.01)
+    best, hbest, cbest = 1.0, hs1, c1
+    k = 1
+    while best + 1e-9 < s_top and cbest / (cur_h - 2 * inset) < tmin:
+        s = min(1.0 + k * step, s_top)
+        hs, cs = content(s)
+        if cs + 2 * inset > cur_h:
+            break  # the grown text would no longer fit the card
+        best, hbest, cbest, k = s, hs, cs, k + 1
+    if cbest / (cur_h - 2 * inset) >= tmin and best > 1.0:
+        h = cur_h
+    else:
+        h = min(cur_h, 2 * inset + round(cbest / tmin))
+    if best == 1.0 and h >= cur_h - 2:
+        return out
+    if best == 1.0:  # no growth: nothing is re-stacked, the rows only move up under the shorter cards
+        return _shrink(out, rows, inner, h, gap, top0, between)
+    return _place(out, lt, cards, rows, inner, plans, g, hbest, best, h, gap, top0, top0, between)
+
+
+def _shrink(out, rows, inner, h, gap, top0, between):
+    """Every card of ``rows`` gets height ``h``; a row moves (with its content) to follow the one above."""
+    res: dict[int, Placed] = {}
+    old0, old1 = top0, max(c.y + c.h for r in rows for c in r)
+    for i, row in enumerate(rows):
+        row_top = top0 + i * (h + gap)
+        for c in row:
+            dy = row_top - c.y
+            res[id(c)] = c.model_copy(update={"y": row_top, "h": h})
+            for p in inner[id(c)]:
+                q = p.model_copy(update={"y": p.y + dy})
+                if q.y + q.h > row_top + h:  # a text box that stayed taller than its lines ends in the card
+                    q = q.model_copy(update={"h": max(row_top + h - q.y, 1)})
+                res[id(p)] = q
+    new1 = top0 + len(rows) * h + gap * (len(rows) - 1)
+    for p in between:
+        mid = (p.y + p.h / 2 - old0) / max(old1 - old0, 1)
+        res[id(p)] = p.model_copy(update={"y": round(top0 + mid * (new1 - top0) - p.h / 2)})
     return [res.get(id(p), p) for p in out]
