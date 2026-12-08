@@ -1147,6 +1147,14 @@ in the body are content. Covers, sections, `@free`, `@quote` and `@html` slides,
 chart of its key column (`@3:2`), cards with the table of their numbers under `@end`, KPI cards with the trend chart,
 a `>` takeaway bar. The editorial preset keeps `sparse_note: 1` (no growth cue) but not this warning.
 
+**Empty block (dead quadrant).** The same rule also fires on a block of empty space BESIDE the content: `slide 4
+dead-space: 33% of the body is an empty block beside the content (bottom right)` (a chart on the left and a small card
+top right leave one). It is the largest empty rectangle of the body, computed exactly from the block edges, when it takes
+`layout.dead_rect` (0.25) of the body and is at least `layout.dead_rect_side` (0.25) of it wide and high; a full-width or
+full-height band (above) and a thin strip never count, so a figure centred with side space is fine. A text frame's box is
+its content (ragged line ends are not space). `layout.dead_rect=0` turns it off. Same remedy: give the empty place its
+own block from the same content (a `>` takeaway bar under a full-width chart, a KPI card or a table under the small card).
+
 ### `diagram-budget`
 
 An **info** (never a warning, not counted in "0 warnings"; one per slide, reasons combined) when a diagram is more
