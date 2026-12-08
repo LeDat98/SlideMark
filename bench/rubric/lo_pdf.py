@@ -7,8 +7,10 @@ PowerPoint does not, and DrawingML has no attribute for it. A plain `soffice --c
 gaps the real slide does not have, and the judges score them (campaign 2026-12-08, G-06: "stray spaces inside
 full-width brackets"). This script loads the deck over UNO, sets ``ParaIsCharacterDistance`` to false on every
 shape and table cell, and exports the PDF. It needs the ``uno`` module of the system python (python3-uno) and
-honours ``FONTCONFIG_FILE``. Used by ``judge_render.py``; exits 3 when UNO is not available. Known limit: table
-cells and chart labels keep LibreOffice's gaps (the cell property is accepted but the table layout ignores it).
+honours ``FONTCONFIG_FILE``. Used by ``judge_render.py``; exits 3 when UNO is not available.
+
+Known limit: table cells and chart labels keep LibreOffice's gaps (the cell property is accepted, the table
+layout ignores it).
 """
 
 from __future__ import annotations
