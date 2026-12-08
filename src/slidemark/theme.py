@@ -268,7 +268,7 @@ class LayoutTokens(BaseModel):
     card_group_min: float = 0.7  # ... or the group is shorter than this share of the body ...
     card_group_aim: float = 0.82  # ... the text grows while the hugged group stays within this share ...
     card_min_content: float = (
-        0.85  # no text card is hollow: its content fills at least this share of the inner height (0 = off)
+        0.0  # > 0 (e.g. 0.85): no text card is hollow, cards hug until content fills this share (0 = off)
     )
     foot_clear: Length = "0.12in"  # body content ends at least this far above the footer / footnote (0 = off)
     card_balance_top: float = 0.45  # ... and the group sits with this share of the leftover above it
