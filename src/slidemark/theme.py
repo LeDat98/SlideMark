@@ -1574,7 +1574,9 @@ def apply_tokens(theme: Theme, tokens: dict[str, str]) -> tuple[Theme, list[Diag
             continue
         data = trial
     if "palette" in tokens and "chart_series" not in tokens:
-        data["chart_series"] = []  # a deck palette must clear the preset's chart colours, not hide behind them
+        data[
+            "chart_series"
+        ] = []  # a deck palette must clear the preset's chart colours, not hide behind them
     _derive_kpi_size(data, tokens)
     _derive_muted(data, tokens)
     _derive_surface(data, tokens)

@@ -6,7 +6,7 @@ density: dense
 colors: success=#2E7D32 danger=#C00000 muted=#5B6573
 fonts: heading="Yu Gothic" body="Yu Gothic"
 sizes: title=24 body=11
-style: palette=primary,#7FA3C7,#BFC7D1 render.waterfall_up=success render.waterfall_down=danger
+style: palette=primary,#5E8BB8,#8896A9 render.waterfall_up=success render.waterfall_down=danger
 
 # 店舗網再編と収益構造改革
 2027–2029年度 中期計画　経営会議資料（2026年10月）

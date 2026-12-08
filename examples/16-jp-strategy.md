@@ -6,7 +6,7 @@ density: dense
 colors: primary=#1E3A5F accent=#C00000
 fonts: heading=Meiryo body=Meiryo ea=Meiryo
 sizes: title=24 body=11
-style: palette=#BFC7D1,#7FA3C7,primary
+style: palette=#6A7C93,#7098C0,primary
 
 # 中期経営計画 2027–2029
 サービス事業への転換と収益構造改革
