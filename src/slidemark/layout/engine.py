@@ -291,6 +291,12 @@ def _role_style0(ctx: _Ctx, role: str, cover: bool = False) -> Style:
     return st
 
 
+def _is_focal(el) -> bool:
+    """The one emphasised box of a group: ``{.focal}``, or ``{.hero}`` on a box that is not a KPI card."""
+    cls = getattr(el, "classes", None) or ()
+    return "focal" in cls or ("hero" in cls and "kpi" not in cls)
+
+
 def _class_styles(ctx: _Ctx, el, skip: tuple[str, ...] = ()) -> list[Style]:
     out: list[Style] = []
     for name in getattr(el, "classes", []):
@@ -302,6 +308,10 @@ def _class_styles(ctx: _Ctx, el, skip: tuple[str, ...] = ()) -> list[Style]:
             out.append(ctx.theme.classes.get("muted-box") or ctx.theme.classes["muted"])
         elif name in ctx.theme.classes:
             out.append(ctx.theme.classes[name])
+        elif name == "hero" and isinstance(el, Container) and _is_focal(el) and "focal" in ctx.theme.classes:
+            out.append(
+                ctx.theme.classes["focal"]
+            )  # `.hero` on a plain card is the focal card (KPI: the big one)
         elif name in ctx.theme.colors and name not in ("bg", "fg", "surface", "border"):
             if isinstance(el, Container):
                 out.append(fast_style(line=name))
@@ -1556,8 +1566,13 @@ def _icon_name(el) -> str | None:
 def _icon_disc(ctx: _Ctx, el, loud: bool = False) -> str | None:
     """The disc colour of the icon on ``el``: its own ``disc=``, else ``icon.disc`` (``None`` = a bare glyph).
 
-    ``loud`` reports an unusable ``disc=`` value (once, where the icon is drawn)."""
-    return icondisc.disc_color(ctx.theme, getattr(el, "attrs", {}), ctx.diag if loud else None)
+    ``loud`` reports an unusable ``disc=`` value (once, where the icon is drawn). The disc of the focal box
+    (``.focal`` / ``.hero``) takes ``focal.color`` (the accent), so colour marks the one key card."""
+    attrs = getattr(el, "attrs", {})
+    disc = icondisc.disc_color(ctx.theme, attrs, ctx.diag if loud else None)
+    if disc and ctx.theme.focal_color and _is_focal(el) and "disc" not in (attrs or {}):
+        return ctx.theme.focal_color
+    return disc
 
 
 def _icon_item(name: str, ctx: _Ctx | None = None, disc: str | None = None) -> Shape:
@@ -1919,6 +1934,13 @@ def _steps_parts(
                 color=(own.color if own is not None and own.color else None)
                 or theme.ink_on(fill, theme.title_band_color or "bg"),
             )
+        focal = theme is not None and bool(theme.focal_color) and _is_focal(b) and b.style is None
+        if (
+            focal
+        ):  # the key step: its arrow is solid `focal.color` with readable ink (the card keeps the tint)
+            a_style = Style(
+                fill=theme.focal_color, color=theme.ink_on(theme.focal_color, theme.title_band_color or "bg")
+            )
         a_title = b.title
         if head_card:  # the heading moves into the card: the arrow shows the number
             a_title = b.title.model_copy(update={"paragraphs": [Paragraph(runs=[Run(text=str(i + 1))])]})
@@ -1928,7 +1950,14 @@ def _steps_parts(
                 id=b.id,
                 line=b.line,
                 style=a_style,
-                classes=[*(k for k in b.classes if k not in ("kpi", "plain", "card")), "steps-arrow"],
+                classes=[
+                    *(
+                        k
+                        for k in b.classes
+                        if k not in ("kpi", "plain", "card", *(("focal", "hero") if focal else ()))
+                    ),
+                    "steps-arrow",
+                ],
                 attrs={**keep, "_css_src": src, "shape_name": f"Step {i + 1} arrow"},
             )
         )

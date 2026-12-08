@@ -61,7 +61,7 @@ NONE_STYLE_HINT = (
 GROUPS = ("form", "emphasis", "values")
 OPT_OUT = {"emphasis": "noemph", "values": "defaults"}  # `@noemph` / `@defaults`: the agent decided "none"
 SLIDE_HINT = (
-    "per slide state form (@N @steps table chart), one emphasis (.hero hl= ==x==) or @noemph, "
+    "per slide state form (@N @steps table chart), one emphasis (.focal hl= ==x==) or @noemph, "
     "a value (size= color= fill= x y w h) or @defaults"
 )
 MAX_SHOWN = 8

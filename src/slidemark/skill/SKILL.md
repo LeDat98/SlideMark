@@ -39,14 +39,13 @@ Settle these in your reasoning, then write them into the deck (`build` echoes th
 1. **Deck frame:** colours, fonts, type scale, chrome (title band, cards, rules), `footer:` / `num:`, a `css`
    fence for what tokens cannot say. A `theme:` preset alone does not count.
 2. **Each slide:** its form (list, cards, `@steps`, grid, table, chart kind, KPI row, `@html`), its one
-   emphasis (`.hero` `hl=` `==x==` `{.accent}`), an override where the default fails its message
+   emphasis (`{.focal}` `hl=` `==x==` `.hero`), an override where the default fails its message
    (`size=` `fill=` `color=` `align=` `x y w h`).
 3. **Each chart and table:** series colours, labels, legend, the takeaway (`hl=` + `note=`), `widths=` `align=`
    `.zebra`.
 4. **Expected fit:** per slide, what its fit line should say (form, size, how full); a line that differs is
-   the cue to change one thing. Text grows to fill a sparse slide only up to `layout.grow_max` (1.5 x; `grow.max=1` = never)
-   and the fit line / `sparse` info (`sparse: 42% free`) name slides that stay empty: decide their form (merge,
-   add a figure, `@rows` / `@items` / side by side) rather than raising `size=`.
+   the cue to change one thing. A slide that stays empty (`sparse`, `dead-space`) needs a second block from its
+   content (chart of the table, KPI strip, `>` takeaway) or another form, never a bigger `size=`.
 
 `design-none` names the missing header lines (a built-in `theme:` counts for colours, fonts, style; `sizes:` is
 yours); `design-slide` the slides
@@ -75,7 +74,8 @@ text is a defect, not a style. Forms that give a slide its shape (see "Compositi
 - Numbers: `@statement` (one 60–72pt figure + a small label) or `{.kpi .hero}`; before/after and pros/cons
   as `@vs` / `@proscons`; a sequence as `@timeline`, `@steps`, `@flow disc` or `@cycle` with arrows; levels
   as `@stairs`; layers as `@nested`.
-- Finish: an icon beside each heading, the one key figure or claim in the accent (`==x==`, `hl=`, `{.hero}`).
+- Finish: an icon beside each heading; mark the ONE key card, step or node `{.focal}` (accent tint, line, icon
+  disc), the key row or bar `hl=`, the key figure `==x==`. Equal items with no focal read as a list.
 
 **Type and spacing** (set once in `sizes:` and `style:`, then leave them):
 slide title 36–44pt bold · box headings 20–24pt bold · body 14–16pt · captions 10–12pt in `muted` · slide
