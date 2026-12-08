@@ -911,3 +911,21 @@ report), `bench/rubric/judge_prompt.md`, `tests/test_rubric.py` (the worked exam
   5; (3) G-02 signals for a lone component with room for its second face; (4) `dead-space` warning in `fit.py` (advisory
   in `bench/eval.py`), examples 01 05 09 17 18 21 27 given a second block. Re-judge of example 27 after the fix:
   `bench/rubric/runs/2026-11-17/`.
+
+## Run 2026-12-08: rubric target and fast waves (owner: "plan, raise quality to the target, speed up")
+
+**Target (rubric, `docs/DESIGN_RUBRIC.md`):** T1 a deck written by a fresh agent from SKILL.md alone (brief
+`bench/lengthbench/t5/brief.md`) scores **>= 75 (Good), slide mean >= 75, no capped slide**; baseline 69, slide mean
+65, 1 cap (2026-11-16). T2 a second brief in dense Japanese reaches the same (guards against fitting one brief).
+T3 examples 27-30: slide mean >= 75, no cap (now 63-72). Stretch: 85 (Excellent).
+
+Where the points are (t5 runs, general KPI means): G-03 hierarchy 3.4, G-08 colour 3.5, G-05 space 3.5, G-10
+emphasis 3.5; everything else is near 4. Judge lines behind them: "all nodes equal, no focal step", "icons
+identical, colour carries no meaning", "lower half of every card empty", "bars run into the footer zone".
+
+- [ ] **Wave 1 (three lanes in parallel):** A layout: no hollow cards (`layout.card_min_content`), footer clearance
+  (`layout.foot_clear`); B measure + lint: dead quadrant (largest empty rectangle) in `measure.py` and `dead-space`;
+  C (orchestrator): one focal box (`focal.color`: accent disc, solid `@steps` arrow, `.hero` on a plain card),
+  SKILL.md "one focal per slide".
+- [ ] **Wave 2:** fresh-agent deck on t5 with the wave-1 build (1 Sonnet author, R = 3 Opus judges), report against T1.
+- [ ] **Wave 3:** the top losses of wave 2 (two lanes), re-judge; then the dense-JA brief (T2).
