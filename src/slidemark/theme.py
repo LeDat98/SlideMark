@@ -1067,6 +1067,9 @@ class Theme(Forms6Tokens):  # Forms2/3/4Tokens: DL3b part 2, DL3d part 2, wave 2
         None  # ... its diameter (None = `layout.icon_disc_ratio` x the glyph side)
     )
     icon_disc_shape: str = "circle"  # ... `circle`, `rounded` or `square`
+    focal_color: str | None = (
+        "accent"  # `focal.color`: icon disc and `@steps` arrow of the `.focal` / `.hero` box (None = off)
+    )
     icon_color: str | None = (
         None  # ink of an icon glyph (None = readable on the disc, else the heading colour)
     )
