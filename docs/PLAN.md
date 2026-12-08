@@ -939,3 +939,10 @@ identical, colour carries no meaning", "lower half of every card empty", "bars r
   squeeze invisible + phrase breaks; E feedback: text extent in `dead-space`, `hollow-cards`, chart series contrast
   on by default; orchestrator: SKILL.md wording (emphasis = what the title names, cards need 2+ lines), judge render.
   Then re-author both decks and re-judge.
+- [ ] **Wave 4: comparison with ordinary pptx generation (owner, 2026-12-08: "measure token cost, speed and quality
+  against generating a pptx the usual way").** Briefs t5 (vi) and t4 (ja), two arms each with the prompts of
+  `docs/AGENT_COST.md` Appendix A: SlideMark (SKILL.md only) and python-pptx (agent writes `build.py`). Per run:
+  model calls, output tokens, cost units and cost above the common start (`bench/agent_cost.py` on the transcript,
+  read right after the run), wall time, builds, image looks; quality: rubric, blind, R = 3, both arms judged by the
+  same judges without the arm name, rendered with `bench/rubric/judge_render.py`. Report: one table per brief
+  (cost, time, score, capped slides) in `bench/rubric/runs/<date>/README.md` and the README gallery section.
