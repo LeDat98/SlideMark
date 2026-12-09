@@ -291,6 +291,14 @@ def _run(
             k.k = kk if h1 <= 1.6 * h0 + 1 else 1.0
             k.hh = _need(k.head, tw, k.head.font_scale * k.k)
         k.hs = [_need(b, tw, b.font_scale) for b in k.bodies]
+    if (
+        len({k.k for k in cards if k.head is not None}) > 1
+    ):  # one heading size for the group: the smallest growth
+        kmin = min(k.k for k in cards if k.head is not None)
+        for k in cards:
+            if k.head is not None:
+                k.k = kmin
+                k.hh = _need(k.head, k.c.w - 2 * mx, k.head.font_scale * kmin)
     hp = max((_pt_of(k.head) * k.k for k in cards if k.head is not None), default=18.0)
     gd = round(lt.light_cards_gap * hp * EMU_PER_PT)
     gt = round(lt.light_cards_text_gap * hp * EMU_PER_PT)
