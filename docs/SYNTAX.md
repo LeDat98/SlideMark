@@ -1170,7 +1170,7 @@ threshold (`0.99` silences it); the check lives in `src/slidemark/fit.py` (`SPAR
 
 ### `dead-space`
 
-A **warning**: one block floating in a large body, with empty bands above and below it (or on both sides). Example:
+An **info** (since 2026-12-09: composition advice must not cost a rebuild the author cannot win, see `hollow-cards`): one block floating in a large body, with empty bands above and below it (or on both sides). Example:
 `warning slide 5 dead-space: 55% of the body is empty bands around one block -> add a second block from the same
 content (chart of the table, KPI strip, takeaway \`>\` bar) or set blocks side by side; bigger sizes do not fix it`.
 The share is the rubric's G-05 measure (`bench/rubric/measure.py`, a soft gate that caps the slide at 59): full-width
@@ -1200,7 +1200,7 @@ its own size (`{size=22}`), sits beside a picture, or the token is `off`.
 
 ### `hollow-cards`
 
-A **warning**: a group of text cards that are mostly empty. Example: `warning slides 3,8 hollow-cards: slide 3: the
+An **info** (it was a warning for one day: an agent whose brief fixes the text rebuilt four times and still could not clear it, 56 s instead of 35 s): a group of text cards that are mostly empty. Example: `info slides 3,8 hollow-cards: slide 3: the
 cards are 47% full on average; slide 8: ... -> too little for cards: use a denser form (\`@iconlist\`, a table,
 \`@kpi\` / \`{.num}\` for a number) or merge with a neighbour slide; bigger sizes do not fix it`. A card is read the way
 a viewer reads it: its drawn lines wherever they sit in the frame (a centred text does not fill its frame), the icon

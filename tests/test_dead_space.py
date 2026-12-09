@@ -19,7 +19,7 @@ def _dead(src: str, tmp_path) -> list:
 
 def test_a_lone_small_table_in_the_editorial_body_warns_with_a_content_hint(tmp_path):
     got = _dead("theme: editorial\n\n# Gateway cost grew fastest\n@1\n" + TABLE, tmp_path)
-    assert len(got) == 1 and got[0].level == "warning" and "empty bands" in got[0].message
+    assert len(got) == 1 and got[0].level == "info" and "empty bands" in got[0].message
     assert "second block" in got[0].hint and "bigger sizes do not fix it" in got[0].hint
 
 
@@ -94,7 +94,7 @@ def test_empty_rect_skips_bands_and_thin_strips():
 
 def test_a_chart_with_a_small_card_beside_it_warns_about_the_empty_block(tmp_path):
     got = _dead(CHART_CARD, tmp_path)
-    assert len(got) == 1 and got[0].level == "warning"
+    assert len(got) == 1 and got[0].level == "info"
     assert "empty block beside the content" in got[0].message and "right" in got[0].message
     assert "second block" in got[0].hint
 

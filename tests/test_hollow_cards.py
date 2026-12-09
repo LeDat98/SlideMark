@@ -46,7 +46,7 @@ def _hollow(src: str, tmp_path):
 
 def test_thin_icon_cards_warn_with_the_share_and_a_one_line_hint(tmp_path):
     got = _hollow(THIN, tmp_path)
-    assert len(got) == 1 and got[0].level == "warning" and got[0].slide == 1
+    assert len(got) == 1 and got[0].level == "info" and got[0].slide == 1
     assert got[0].message.startswith("the cards are ") and got[0].message.endswith("% full on average")
     assert 0 < int(got[0].message.split()[3].rstrip("%")) < 55
     assert "\n" not in got[0].hint and len(got[0].hint) <= 160

@@ -841,13 +841,13 @@ def fit_report(deck: Deck, placed: list[list[Placed]], theme: Theme) -> tuple[li
         if hollow is not None:
             h_rule, _, h_hint = HOLLOW
             diags.append(
-                Diagnostic(level="warning", message=hollow, slide=i + 1, rule=h_rule, hint=h_hint.format())
+                Diagnostic(level="info", message=hollow, slide=i + 1, rule=h_rule, hint=h_hint.format())
             )
         if dead is not None:
             d_rule, _, d_hint = DEAD
             diags.append(
                 Diagnostic(
-                    level="warning",
+                    level="info",  # composition advice: it must not cost a rebuild the author cannot win
                     message=dead,
                     slide=i + 1,
                     rule=d_rule,
