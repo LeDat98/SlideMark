@@ -126,10 +126,22 @@ Kết luận lần đo này: token output bằng 46-53% và thời gian bằng 4
 ngang nhau (96-103%); chất lượng ngang nhau trong mức nhiễu của cách chấm (hơn 1-3 điểm), cả hai đều ở mức
 "Acceptable" và chưa đạt mục tiêu 75. Mỗi bên mới chạy một lần nên chưa biết độ dao động giữa các lần chạy.
 
+**Đo lại sau wave 6 (M2, 2026-12-09):** SlideMark chạy 3 lần mỗi đề, lấy trung vị; bên python-pptx giữ số ở bảng
+trên. Chi tiết: [bench/rubric/runs/2026-12-09-m2/README.md](bench/rubric/runs/2026-12-09-m2/README.md).
+
+| Đề | Lần gọi model | Token output (so với python-pptx) | Chi phí phần riêng (so với python-pptx) | Thời gian | Điểm rubric | Slide bị chặn điểm |
+|---|---|---|---|---|---|---|
+| t5 (vi) | 4 | 4,4k (37%) | 62% | 29 s (35%) | 64 | 3 / 15 |
+| t4 (ja) | 4 | 3,6k (44%) | 81% | 28 s (53%) | 57 | 4 / 15 |
+
+Chi phí và thời gian đã giảm rõ (4 trong 6 lần chạy chỉ build một lần, không phải sửa); chất lượng chưa tăng: vẫn
+ngang python-pptx (hơn 1 điểm) và chưa đạt mục tiêu 70 / 63. "Chi phí phần riêng" là chi phí tính từ sau phần
+khởi đầu chung của hai bên (`docs/TARGETS.md`, dòng PC1).
+
 ## Ảnh slide mẫu (cập nhật hằng ngày)
 
 <!-- gallery:start -->
-Cập nhật: 2026-12-09 · commit `805ac1e` · tạo tự động bởi `scripts/gallery.py`.
+Cập nhật: 2026-12-09 · commit `6aa61c9` · tạo tự động bởi `scripts/gallery.py`.
 
 ### Cơ bản: tiêu đề, danh sách, box, bảng, biểu đồ
 

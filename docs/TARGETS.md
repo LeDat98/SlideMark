@@ -71,6 +71,22 @@ move. What blocks each axis, from the judges' evidence and the transcripts:
   A run with no fix round is 3 calls and about 62k units (48% / 68% of python-pptx). Wall time is noisy between
   sessions (same calls, 38-44 s), so PL1 is judged on its share of python-pptx measured in the same session.
 
+**Measured 2026-12-09 after wave 6, M2** (`bench/rubric/runs/2026-12-09-m2/README.md`; t5 / t4, medians of 3 author
+runs, build 2c077bf): PQ1 64 / 57 (no), PQ2 3 / 4 capped (no / yes), PQ3 3.40 / 3.07, both G-05 (no; M1 recomputed
+the same way 3.20 / 2.93), PQ4 +1 / +1 (no), PC1 62% / 81% (yes / no by one point), PC2 4 / 4 calls (yes), PC3 37% /
+44% (yes), PC4 20.4k characters, 6,499 tokens (yes), PL1 28.9 s / 28.5 s = 35% / 53% (yes), PL2 no regression (yes).
+**Cost and latency reached M1 except t4 cost; quality did not move.** Four of six author runs built once (M1: one of
+six); no warning caused a fix round.
+- **Quality:** white space improved (slides at G-05 = 2: 4 -> 1 on t5, 4 -> 2 on t4) and the score did not, because
+  other defects capped the same slides. t5: a timeline with `//` on the wrong gaps, a heading broken as 'Bước / 3
+  Attention', and boxed hollow cards (every author copied `radius= border=border` from the SKILL.md sample, and a
+  stated card look keeps its box). All three were fixed after the measurement (commit 6aa61c9) and are **not
+  re-judged**. t4: four title labels the brief fixes (G-01 = 2), chart slides that repeat their numbers in sentences
+  (G-07 = 2), an icon list spread over the body, a short list floating beside a chart.
+- **Next (wave 7):** re-measure quality on the fixed build; light cards without icons (open text cards still
+  "float", level 3); icon-list rows and a list beside a chart hug their content; SKILL.md line "a chart replaces the
+  sentences it draws"; t4 cost under 80% needs a shorter guide or deck source (also final PC4).
+
 - [ ] M1 reached on all ten rows (measurement: `bench/rubric/runs/<date>/README.md`)
 - [ ] Final reached on all ten rows
 

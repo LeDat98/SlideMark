@@ -957,3 +957,12 @@ identical, colour carries no meaning", "lower half of every card empty", "bars r
   `design-slide` emphasis advice is ignored by an agent that stops when the brief is met (9 of 15 slides without a
   focal): say it per slide in the fit line; (4) cost: one or two more model calls than python-pptx and SKILL.md
   re-read on each call keep cost units equal: AC4 stays open.
+- [x] **Wave 5 + M1 and wave 6 + M2 (2026-12-09, targets PQ in `docs/TARGETS.md`):** M1
+  (`bench/rubric/runs/2026-12-09-m1/README.md`) and M2 (`bench/rubric/runs/2026-12-09-m2/README.md`). After wave 6
+  cost and latency reach M1 on both briefs except t4 cost (81% against 80%); quality is unchanged (64 / 57).
+- [ ] **Wave 7 (quality, from the M2 judge lines):** (1) re-measure t5 / t4 on the build with the three post-M2
+  fixes (timeline breaks, label + number, SKILL sample without a card look); (2) light cards without icons: an open
+  row of text cards still floats (G-05 = 3); (3) `@iconlist` rows and a short list beside a chart hug their content
+  instead of spreading over the body (t4 slides 2, 3); (4) SKILL.md: a chart replaces the sentences it draws (G-07
+  on t4 slides 5, 11, 12), within the token budget; (5) t4 cost under 80% and final PC4 (<= 19k characters, <= 6,000
+  tokens): shorten the guide.

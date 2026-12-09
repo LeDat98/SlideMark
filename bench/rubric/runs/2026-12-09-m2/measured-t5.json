@@ -1,0 +1,81 @@
+{
+ "slides": {
+  "1": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "2": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "3": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "4": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "5": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "6": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "7": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "8": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "9": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "10": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "11": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "12": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "13": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "14": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "15": {
+   "G-06": 3,
+   "G-09": 3
+  }
+ },
+ "facts": {
+  "1": "title 44 pt; min body 24 pt (floor 14); min text contrast 8.2:1 ('Subtitle' 'Tổng quan cho ngườ')",
+  "2": "title 36 pt; min body 27 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Footer' 'AI cho người mới b')",
+  "3": "title 36 pt; min body 19.44 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Footer' 'AI cho người mới b'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "4": "title 36 pt; min body 18 pt (floor 14); min label 21.6 pt (floor 8); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Footer' 'AI cho người mới b'); min non-text contrast 3.1:1 (swatch 'Timeline 5 dot'); empty body 14% (rows 14%, columns 0%; weak >= 40%)",
+  "5": "title 36 pt; min body 24 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Footer' 'AI cho người mới b'); empty body 34% (rows 34%, columns 0%; weak >= 40%); hollow cards: mean fill 61%",
+  "6": "title 36 pt; min body 27.2 pt (floor 14); min node 18 pt (floor 10); min label 16.64 pt (floor 8); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Footer' 'AI cho người mới b'); empty body 25% (rows 25%, columns 0%; weak >= 40%); hollow cards: mean fill 69%",
+  "7": "title 36 pt; min body 18 pt (floor 14); min node 16.8 pt (floor 10); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Footer' 'AI cho người mới b'); empty body 0% (rows 0%, columns 0%; weak >= 40%); hollow cards: mean fill 60%",
+  "8": "title 36 pt; min body 24 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Footer' 'AI cho người mới b'); min non-text contrast 16.0:1 (swatch 'icon list'); empty body 32% (rows 32%, columns 0%; weak >= 40%); hollow cards: mean fill 61%",
+  "9": "title 36 pt; min node 27 pt (floor 10); min label 21.6 pt (floor 8); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Footer' 'AI cho người mới b'); min non-text contrast 11.8:1 (swatch 'icon eye'); empty body 10% (rows 10%, columns 0%; weak >= 40%)",
+  "10": "title 36 pt; min body 18 pt (floor 14); min node 21.6 pt (floor 10); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Footer' 'AI cho người mới b'); min non-text contrast 5.2:1 (arrow 'Flow 2 line'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "11": "title 36 pt; min body 18 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Footer' 'AI cho người mới b'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "12": "title 36 pt; min body 18 pt (floor 14); min node 21.6 pt (floor 10); min label 26.4 pt (floor 8); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Footer' 'AI cho người mới b'); min non-text contrast 4.6:1 (bullet glyph in 'Proscons 1 item 1 glyph'); empty body 32% (rows 32%, columns 0%; weak >= 40%)",
+  "13": "title 36 pt; min body 20 pt (floor 14); min node 21.1 pt (floor 10); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Footer' 'AI cho người mới b'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "14": "title 36 pt; min body 24 pt (floor 14); min node 16.8 pt (floor 10); min footnote 12 pt (floor 8); min text contrast 5.2:1 ('Footer' 'AI cho người mới b'); empty body 0% (rows 0%, columns 0%; weak >= 40%); hollow cards: mean fill 64%",
+  "15": "title 44 pt; min body 24 pt (floor 14); min text contrast 8.2:1 ('Subtitle' 'Chọn một bài toán,')"
+ }
+}
