@@ -383,8 +383,10 @@ def test_style_token_needs_its_element(token, lacks, has, tmp_probe):
     assert [d.message for d in hits] == [f"style: {key}= has no effect here"], hits
     assert hits[0].hint and hits[0].line  # the header line to edit
 
-    base, _ = _slide_xml(f"{SHEAD}\n{has}", tmp_probe)
-    xml, deck = _styled(token, has, tmp_probe)
+    # a token of the older boxed lone-row layout is judged against that layout (the default is `open`)
+    pin = " layout.kpi_fill=off" if key == "layout.kpi_to_body_h" else ""
+    base, _ = _slide_xml(f"{SHEAD}{pin}\n{has}", tmp_probe)
+    xml, deck = _styled(token + pin, has, tmp_probe)
     assert xml != base, f"{token} is silent but changes nothing on a deck that has the element"
     assert not [d for d in deck.diagnostics if d.rule == "attr-ignored"]
 

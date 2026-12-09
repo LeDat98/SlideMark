@@ -13,7 +13,7 @@ import difflib
 import re
 from functools import cache
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, get_args, get_origin
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
@@ -35,7 +35,12 @@ def _coerce_bools(cls, data):
         return data
     out = dict(data)
     for name, f in cls.model_fields.items():
-        if f.annotation is not bool or name not in out:
+        if name not in out:
+            continue
+        if f.annotation is not bool:
+            lits = get_args(f.annotation) if get_origin(f.annotation) is Literal else ()
+            if "off" in lits and (out[name] is None or out[name] is False):  # `...=off` read as None/False
+                out[name] = "off"
             continue
         v = out[name]
         if v is None or (isinstance(v, str) and v.strip().lower() in _OFF):

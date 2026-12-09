@@ -25,6 +25,8 @@ from slidemark.importer.runs import mixed_colors, mixed_sizes, span
 from slidemark.layout import measure
 from slidemark.template import deck_theme
 
+from .kpi_pin import pin_off
+
 TMP = Path(tempfile.mkdtemp(prefix="sm-dl3d-"))
 HEAD = (
     "theme: none\n"
@@ -34,7 +36,7 @@ HEAD = (
 
 
 def make(tmp_path, text: str, name: str = "d"):
-    deck = build(HEAD + text, tmp_path / f"{name}.pptx")
+    deck = build(HEAD + pin_off(text), tmp_path / f"{name}.pptx")
     return deck, Presentation(str(tmp_path / f"{name}.pptx"))
 
 
