@@ -23,7 +23,9 @@ Output (the format ``bench/rubric/score.py`` reads, see ``--measured``)::
 
 Mapping (floors from the KPI checks): body >= 14 pt (dense JA >= 10 pt), below 12 pt (dense JA: below 10 pt) is a
 clear failure; node text >= 10 pt, below 8 pt a clear failure; labels, footnotes and chart text >= 8 pt, below 7 pt a
-clear failure. Text contrast >= 4.5:1 (large text, >= 18 pt or bold >= 14 pt: 3:1); under 3:1 is a clear failure.
+clear failure. Text contrast >= 4.5:1 (large text, >= 18 pt or bold >= 14 pt: 3:1); under 3:1 (large text: under
+2:1) is a clear failure. A deck that does not name its shapes: one short line in the footer zone or a bare page
+number counts as a footnote, a run of only bullet / marker glyphs as a non-text mark.
 Non-text >= 3:1; under 1.5:1 is a clear failure. A clear failure writes level 1, a borderline one level 2, a pass
 level 3 (``score.py`` lets a pass lift a judge level below 3, never lower a higher one). G-12 is written only for a
 measured defect: a missing defect proves nothing about arrows through boxes or an awkward break.
@@ -371,6 +373,22 @@ def _frame_text(it: Item, tf) -> tuple[float, float, float] | None:
     return need, t_ + b_, height
 
 
+BULLET_ONLY = re.compile(r"^[\s•·●○◦▪■□▶►▸➤→✓✔✗✕+\-–—]+$")
+FOOT_ZONE = 0.91  # a text box that starts below this share of the slide height sits in the footer zone
+PAGE_NO = re.compile(r"^\s*(p\.?\s*)?\d{1,3}(\s*/\s*\d{1,3})?\s*$", re.I)
+
+
+def _is_footer_text(it: Item, tf, slide_h: int) -> bool:
+    """A footer line or a page number of a deck that does not name its shapes: one short line in the footer
+    zone, or a bare page number in the lower part of the slide."""
+    text = tf.text.strip()
+    if not text or "\n" in text:
+        return False
+    if it.y >= FOOT_ZONE * slide_h and it.h <= 0.09 * slide_h:
+        return True
+    return bool(PAGE_NO.match(text)) and it.y >= 0.85 * slide_h
+
+
 def _frame_overflow(it: Item, tf) -> float:
     """Estimated text height / available height of a text frame (0 when not measurable)."""
     got = _frame_text(it, tf)
@@ -484,7 +502,7 @@ def _level_text(ratio: float, size: float, bold: bool) -> int:
     need = 3.0 if large else 4.5
     if ratio >= need:
         return 3
-    return 2 if ratio >= 3.0 else 1
+    return 2 if ratio >= (2.0 if large else 3.0) else 1  # large text: 2:1 .. 3:1 is the borderline band
 
 
 def _level_floor(role: str, mn: float, dense: bool) -> int:
@@ -751,6 +769,10 @@ def measure_slide(
             continue
         tf = sh.text_frame
         role = _role(it, tf, diagram)
+        if role in ("body", "node") and _is_footer_text(it, tf, sh_):
+            role = (
+                "footnote"  # a foreign deck's footer / page number is a plain text box with no telling name
+            )
         back = _own_back(items, it, bg, theme)
         sc = _scale(tf)
         runs = list(_runs(tf, theme))
@@ -759,7 +781,11 @@ def measure_slide(
             if sz:  # a run well under the biggest one of its shape is that shape's sub-label or gloss
                 r_role = "label" if role in ("body", "node") and sz < 0.85 * top else role
                 note_size(r_role, sz * sc, f"'{it.name}'")
-            if sz and col:
+            if sz and col and BULLET_ONLY.match(r.text):
+                # a hand-drawn bullet or marker glyph is a mark, not text: 3:1 (WCAG 1.4.11), like a list bullet
+                ratio = _ratio(_hex(_blend(col[0], col[1], back)), _hex(back))
+                nontext.append((ratio, f"bullet glyph in '{it.name}'"))
+            elif sz and col:
                 contrast.append(
                     (
                         _ratio(_hex(_blend(col[0], col[1], back)), _hex(back)),

@@ -378,3 +378,51 @@ def test_the_drawn_paragraph_gap_is_read(tmp_path):
     plain = M._frame_text(box, tf)[0]
     tf.paragraphs[1].space_before = Pt(40)
     assert M._frame_text(box, tf)[0] > plain + 2 * 30 * 12700  # two gaps of 40 pt replace the token gap
+
+
+# --------------------------------------------------------------------------- decks that do not name their shapes
+
+
+def _foreign(tmp_path, build):
+    prs = Presentation()
+    prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    build(slide)
+    prs.save(tmp_path / "f.pptx")
+    return M.measure_deck(tmp_path / "f.pptx")
+
+
+def _box(slide, text, top, size, rgb=(0x22, 0x22, 0x22), height=0.4):
+    tb = slide.shapes.add_textbox(Inches(0.5), Inches(top), Inches(6), Inches(height))
+    run = tb.text_frame.paragraphs[0].add_run()
+    run.text = text
+    run.font.size = Pt(size)
+    run.font.color.rgb = RGBColor(*rgb)
+    return tb
+
+
+def test_an_unnamed_footer_line_and_page_number_are_footnotes_not_body(tmp_path):
+    def build(slide):
+        _box(slide, "Body text of the slide", 2.0, 18)
+        _box(slide, "ACME Corp. board material", 7.0, 10)
+        _box(slide, "7 / 15", 6.6, 10)
+
+    res = _foreign(tmp_path, build)
+    assert res["slides"]["1"]["G-06"] == 3 and "min footnote 10 pt" in res["facts"]["1"]
+    assert "min body 18 pt" in res["facts"]["1"]
+
+
+def test_a_small_line_in_the_body_is_still_body(tmp_path):
+    res = _foreign(tmp_path, lambda slide: _box(slide, "Body text at ten points", 2.0, 10))
+    assert res["slides"]["1"]["G-06"] == 1
+
+
+def test_a_bullet_glyph_is_a_mark_and_large_text_has_a_borderline_band(tmp_path):
+    def build(slide):
+        _box(slide, "•", 2.0, 18, rgb=(0xF2, 0xA3, 0x3A))  # 2.1:1 on white: a mark under 3:1, not failed text
+        _box(slide, "Readable body", 3.0, 18)
+
+    res = _foreign(tmp_path, build)
+    assert res["slides"]["1"]["G-09"] == 2 and "bullet glyph" in res["facts"]["1"]
+    assert M._level_text(2.7, 28, False) == 2 and M._level_text(1.9, 28, False) == 1
+    assert M._level_text(2.7, 12, False) == 1  # normal text keeps the 3:1 failure line
