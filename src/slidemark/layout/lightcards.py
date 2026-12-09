@@ -43,12 +43,21 @@ MODES = ("icon-top", "open")
 _NUM = re.compile(r"^\s*(?:\D{0,12}?\s)?(\d{1,2})\s*[.:：)、-]?\s+(\S.*)$", re.S)
 
 
-def light_cards(out: list[Placed], body: Rect, lt: LayoutTokens, theme: Theme, explicit=None) -> list[Placed]:
-    """``explicit(element)`` says the author sized that text (it keeps its size)."""
+def light_cards(
+    out: list[Placed],
+    body: Rect,
+    lt: LayoutTokens,
+    theme: Theme,
+    explicit=None,
+    bg: str | None = None,
+    sink: dict[str, str] | None = None,
+) -> list[Placed]:
+    """``explicit(element)``: the author sized that text (it keeps its size). ``bg`` / ``ink``: the slide's
+    own background and the text colours it needs (``theme.slide_ink``) for ``open`` cards on a dark slide."""
     if lt.light_cards not in MODES or body.h <= 0:
         return out
     try:
-        return _run(out, body, lt, theme, explicit or (lambda e: False))
+        return _run(out, body, lt, theme, explicit or (lambda e: False), bg, sink or {})
     except Exception:
         return out
 
@@ -66,7 +75,8 @@ class _Card:
     hs: list[int] = field(default_factory=list)
     k: float = 1.0
     num: str | None = None
-    head_el: Text | None = None
+    head0: Placed | None = None  # the card's own heading item (as it came)
+    synth: bool = False  # the heading is the arrow's text (a new item), not the card's own
 
 
 def _focal(c: Placed) -> bool:
@@ -156,10 +166,11 @@ def _collect(out: list[Placed], body: Rect, lt: LayoutTokens, theme: Theme):
         if steps:
             mid = c.x + c.w / 2
             near = [a for a in arrows if a.x <= mid <= a.x + a.w and a.y + a.h <= c.y + tol]
-            if len(near) != 1 or heads:
+            if len(near) != 1:
                 return None
             arrow = near[0]
         cards.append(_Card(c, icons[0] if icons else None, heads[0] if heads else None, bodies, arrow))
+        cards[-1].head0 = heads[0] if heads else None
         owned |= {id(p) for p in inn}
         cards[-1].focal = _focal(c)
     for p in items:
@@ -217,7 +228,15 @@ def _step_heading(k: _Card) -> tuple[list[Paragraph], str | None]:
     return paras, m.group(1)
 
 
-def _run(out: list[Placed], body: Rect, lt: LayoutTokens, theme: Theme, explicit) -> list[Placed]:
+def _run(
+    out: list[Placed],
+    body: Rect,
+    lt: LayoutTokens,
+    theme: Theme,
+    explicit,
+    bg: str | None,
+    sink: dict[str, str],
+) -> list[Placed]:
     got = _collect(out, body, lt, theme)
     if got is None:
         return out
@@ -227,7 +246,21 @@ def _run(out: list[Placed], body: Rect, lt: LayoutTokens, theme: Theme, explicit
     # --- the text of every card at its final width
     for k in cards:
         tw = k.c.w - 2 * mx
-        if k.arrow is not None:
+        if k.arrow is not None and k.head is not None:  # the arrow only carries the number
+            plain = "".join(q.plain for q in k.arrow.element.paragraphs).strip()
+            m = re.fullmatch(r"\D{0,12}?\s?(\d{1,2})\D{0,3}", plain)
+            k.num = m.group(1) if m else None
+            hp0 = list(k.head.element.paragraphs)
+            if hp0 and len(hp0[0].runs) == 1 and (mh := _NUM.match(hp0[0].runs[0].text)):
+                if k.num is None or mh.group(1) == k.num:
+                    k.num = k.num or mh.group(1)
+                    run = hp0[0].runs[0].model_copy(update={"text": mh.group(2)})
+                    hp0[0] = hp0[0].model_copy(update={"runs": [run]})
+                    k.head = k.head.model_copy(
+                        update={"element": k.head.element.model_copy(update={"paragraphs": hp0})}
+                    )
+        elif k.arrow is not None:
+            k.synth = True
             paras, k.num = _step_heading(k)
             ref = k.bodies[0] if k.bodies else k.arrow
             bsz = max((_pt_of(b) for b in k.bodies), default=0.0)
@@ -317,6 +350,8 @@ def _run(out: list[Placed], body: Rect, lt: LayoutTokens, theme: Theme, explicit
             y += h + gap
     else:
         heights, tops = row_h, row_top
+    open_dark = mode == "open" and bool(sink)  # no card behind the text: the slide's own ink
+    tint = {"color": sink["color"]} if open_dark else {}
     res: dict[int, Placed] = {}
     drop: set[int] = set()
     after: dict[int, list[Placed]] = {}
@@ -352,7 +387,7 @@ def _run(out: list[Placed], body: Rect, lt: LayoutTokens, theme: Theme, explicit
             extra: list[Placed] = []
             cx = c.x + c.w // 2
             if d:
-                back = c.style.fill if mode == "icon-top" else None
+                back = c.style.fill if mode == "icon-top" else bg
                 disc = disc_fill(theme, lt, k.focal, back)
                 dx, dy = cx - d // 2, y0
                 if k.icon is not None:
@@ -432,16 +467,16 @@ def _run(out: list[Placed], body: Rect, lt: LayoutTokens, theme: Theme, explicit
                         "w": c.w - 2 * mx,
                         "h": k.hh,
                         "font_scale": k.head.font_scale * k.k,
-                        "style": k.head.style.model_copy(update={"align": "center", "valign": "top"}),
+                        "style": k.head.style.model_copy(update={"align": "center", "valign": "top", **tint}),
                         "element": k.head.element.model_copy(
                             update={"paragraphs": _align_paras(k.head.element.paragraphs)}
                         ),
                     }
                 )
-                if k.arrow is not None:
+                if k.synth:
                     extra.append(hp_)
                 else:
-                    res[id(k.head)] = hp_
+                    res[id(k.head0)] = hp_
             by = ty + hh + (gt if hh and k.bodies else 0)
             for b, bh in zip(k.bodies, k.hs, strict=True):
                 res[id(b)] = b.model_copy(
@@ -450,7 +485,7 @@ def _run(out: list[Placed], body: Rect, lt: LayoutTokens, theme: Theme, explicit
                         "y": by,
                         "w": c.w - 2 * mx,
                         "h": bh,
-                        "style": b.style.model_copy(update={"align": "center", "valign": "top"}),
+                        "style": b.style.model_copy(update={"align": "center", "valign": "top", **tint}),
                         "element": b.element.model_copy(
                             update={"paragraphs": _align_paras(b.element.paragraphs)}
                         ),
@@ -458,7 +493,7 @@ def _run(out: list[Placed], body: Rect, lt: LayoutTokens, theme: Theme, explicit
                 )
                 by += bh + gb
             after[id(c)] = extra
-    ink_rule = Style(line="border", line_width=lt.light_cards_rule_w)
+    ink_rule = Style(line=(sink.get("muted") if open_dark else "border"), line_width=lt.light_cards_rule_w)
 
     def rule(x: int, y: int, w: int, h: int, name: str) -> Placed:
         el = Shape(shape="line", attrs={"head": "none", "flip_h": False, "flip_v": False, "shape_name": name})

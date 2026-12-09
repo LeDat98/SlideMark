@@ -799,7 +799,7 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
     if light:
         from .lightcards import disc_fill
 
-        dflt = disc_fill(th, ctx.lt, False, th.hexval("bg"))
+        dflt = disc_fill(th, ctx.lt, False, slide.background if mode == "open" else None)
         discs = [d or (dflt if it["icon"] else None) for d, it in zip(discs, items, strict=True)]
 
     def paras_of(it, S: float) -> list[Paragraph]:
