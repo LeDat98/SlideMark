@@ -1,0 +1,82 @@
+{
+ "slides": {
+  "1": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "2": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "3": {
+   "G-06": 3,
+   "G-09": 3,
+   "G-05": 2
+  },
+  "4": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "5": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "6": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "7": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "8": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "9": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "10": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "11": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "12": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "13": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "14": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "15": {
+   "G-06": 3,
+   "G-09": 3
+  }
+ },
+ "facts": {
+  "1": "title 48.09 pt; min body 18 pt (floor 14); min footnote 9 pt (floor 8); min text contrast 8.1:1 ('Subtitle' '北斗クラウド株式会社 取締役会資料 ')",
+  "2": "title 34 pt; min body 19.81 pt (floor 14); min footnote 9 pt (floor 8); min text contrast 5.9:1 ('Footer' '北斗クラウド株式会社'); empty body 21% (rows 21%, columns 0%; weak >= 40%); hollow cards: mean fill 59%",
+  "3": "title 34 pt; min body 16 pt (floor 14); min label 13.5 pt (floor 8); min footnote 9 pt (floor 8); min text contrast 5.3:1 ('Heading 1' '国内の中小企業向けSaaS市場は20'); empty body 53% (rows 53%, columns 0%; weak >= 40%); hollow cards: mean fill 66%",
+  "4": "title 34 pt; min body 16 pt (floor 14); min label 11.27 pt (floor 8); min footnote 9 pt (floor 8); min text contrast 5.3:1 ('Heading 1' '売上高'); empty body 35% (rows 35%, columns 0%; weak >= 40%)",
+  "5": "title 34 pt; min footnote 9 pt (floor 8); min chart 14 pt (floor 8); min text contrast 5.9:1 ('Footer' '北斗クラウド株式会社'); min non-text contrast 3.0:1 (chart slice 'サービス業'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "6": "title 34 pt; min body 21.6 pt (floor 14); min node 13.77 pt (floor 10); min footnote 9 pt (floor 8); min text contrast 4.8:1 ('Timeline 2 dot' '2'); empty body 14% (rows 14%, columns 0%; weak >= 40%)",
+  "7": "title 34 pt; min body 20.3 pt (floor 14); min footnote 9 pt (floor 8); min text contrast 5.9:1 ('Footer' '北斗クラウド株式会社'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "8": "title 34 pt; min body 34.32 pt (floor 14); min node 27.71 pt (floor 10); min label 16.64 pt (floor 8); min footnote 9 pt (floor 8); min text contrast 5.9:1 ('Footer' '北斗クラウド株式会社'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "9": "title 34 pt; min body 24 pt (floor 14); min label 24 pt (floor 8); min footnote 9 pt (floor 8); min text contrast 5.9:1 ('Footer' '北斗クラウド株式会社'); min non-text contrast 12.2:1 (swatch 'icon user'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "10": "title 34 pt; min body 20.3 pt (floor 14); min footnote 9 pt (floor 8); min text contrast 5.9:1 ('Footer' '北斗クラウド株式会社'); empty body 13% (rows 13%, columns 0%; weak >= 40%)",
+  "11": "title 34 pt; min footnote 9 pt (floor 8); min chart 14 pt (floor 8); min text contrast 5.9:1 ('Footer' '北斗クラウド株式会社'); min non-text contrast 4.4:1 (chart series '投資額'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "12": "title 34 pt; min body 20.3 pt (floor 14); min node 16 pt (floor 10); min footnote 9 pt (floor 8); min text contrast 5.9:1 ('Footer' '北斗クラウド株式会社'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "13": "title 34 pt; min body 21.12 pt (floor 14); min footnote 9 pt (floor 8); min text contrast 4.4:1 ('Quote mark' '“'); min non-text contrast 5.9:1 (bullet glyph in 'Quote by')",
+  "14": "title 34 pt; min body 21.6 pt (floor 14); min node 13.77 pt (floor 10); min footnote 9 pt (floor 8); min text contrast 5.9:1 ('Footer' '北斗クラウド株式会社'); empty body 20% (rows 20%, columns 0%; weak >= 40%)",
+  "15": "title 34 pt; min node 25.7 pt (floor 10); min label 25.7 pt (floor 8); min footnote 9 pt (floor 8); min text contrast 5.9:1 ('Footer' '北斗クラウド株式会社')"
+ }
+}

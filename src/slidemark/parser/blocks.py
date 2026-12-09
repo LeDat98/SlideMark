@@ -304,7 +304,7 @@ def _fence_attrs(rest: str) -> Attrs | None:
         return None
     if rest.startswith("{") and rest.endswith("}"):
         rest = rest[1:-1]
-    return parse_attr_body(rest)
+    return parse_attr_body(rest, loose=True)
 
 
 def build_fence(tok: Token, line: int, ctx: Ctx) -> Any:

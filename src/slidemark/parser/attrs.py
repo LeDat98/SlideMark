@@ -22,6 +22,13 @@ _TOKEN = re.compile(
         |(?P<bare>bold|italic|autoplay|loop)(?![\w-]))""",
     re.X,
 )
+# An unquoted value runs on over the next words until a `key=`, `.class`, `#id` or flag: `hl=Tài chính .zebra`
+# reads as hl="Tài chính" (an agent's most common slip in Vietnamese / English labels; it cost a rebuild).
+_VALUE_MORE = re.compile(
+    r"""[ \t]+(?!\.[\w-]|\#[\w-]|[A-Za-z][\w-]*(?:\.[\w-]+)*=|(?:bold|italic|autoplay|loop)(?![\w-]))
+        (?P<w>[^\s"'{}]+)""",
+    re.X,
+)
 _COMMA_SPACE = re.compile(r"""("[^"]*"|'[^']*')|,[ \t]+(?![A-Za-z][\w-]*=)""")  # quoted text stays as it is
 MEDIA_EXT = {
     **dict.fromkeys((".mp4", ".m4v", ".mov", ".wmv", ".avi", ".webm"), "video"),
@@ -46,8 +53,9 @@ class Attrs:
     kv: dict[str, str] = field(default_factory=dict)
 
 
-def parse_attr_body(body: str) -> Attrs | None:
-    """Parse the inside of ``{...}``; ``None`` when it is not a valid attribute list."""
+def parse_attr_body(body: str, loose: bool = False) -> Attrs | None:
+    """Parse the inside of ``{...}``; ``None`` when it is not a valid attribute list. ``loose`` (fence
+    lines, whose `hl=` / `title=` / `note=` values are labels): an unquoted value runs on over spaces."""
     a = Attrs()
     pos = 0
     body = _COMMA_SPACE.sub(lambda m: m.group(1) or ",", body)  # `hl=a, b` reads as `hl=a,b`
@@ -61,9 +69,16 @@ def parse_attr_body(body: str) -> Attrs | None:
             a.id = m.group("id")
         elif m.group("key"):
             val = m.group("val")
+            end = m.end()
             if re.fullmatch(r"\"[^\"]*\"|'[^']*'", val):  # one quoted value (`hl="a",b` keeps its quotes)
                 val = val[1:-1]
+            elif loose and '"' not in val and "'" not in val:
+                while more := _VALUE_MORE.match(body, end):  # `hl=Y tế` / `hl=Y\ tế`: the words of one value
+                    val, end = f"{val} {more.group('w')}", more.end()
+                val = val.replace("\\ ", " ")
             a.kv[m.group("key")] = val
+            pos = end
+            continue
         else:
             a.kv[m.group("bare")] = "true"
         pos = m.end()

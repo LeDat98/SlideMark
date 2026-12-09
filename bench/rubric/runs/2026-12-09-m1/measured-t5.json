@@ -1,0 +1,84 @@
+{
+ "slides": {
+  "1": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "2": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "3": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "4": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "5": {
+   "G-06": 3,
+   "G-09": 3,
+   "G-05": 2
+  },
+  "6": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "7": {
+   "G-06": 3,
+   "G-09": 3,
+   "G-05": 2
+  },
+  "8": {
+   "G-06": 3,
+   "G-09": 3,
+   "G-05": 2
+  },
+  "9": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "10": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "11": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "12": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "13": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "14": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "15": {
+   "G-06": 3,
+   "G-09": 3
+  }
+ },
+ "facts": {
+  "1": "title 46.79 pt; min body 24 pt (floor 14); min text contrast 8.8:1 ('Subtitle' 'Tổng quan cho ngườ')",
+  "2": "title 34 pt; min body 27 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 4.8:1 ('Footer' 'AI: từ nền tảng đế')",
+  "3": "title 34 pt; min body 19.44 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 4.8:1 ('Footer' 'AI: từ nền tảng đế'); min non-text contrast 13.5:1 (swatch 'icon brain'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "4": "title 34 pt; min body 18 pt (floor 14); min node 13.77 pt (floor 10); min label 21.6 pt (floor 8); min footnote 12 pt (floor 8); min text contrast 4.8:1 ('Footer' 'AI: từ nền tảng đế'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "5": "title 34 pt; min body 24 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 4.8:1 ('Footer' 'AI: từ nền tảng đế'); min non-text contrast 13.6:1 (swatch 'icon check'); empty body 0% (rows 0%, columns 0%; weak >= 40%); hollow cards: mean fill 39% (weak < 55%)",
+  "6": "title 34 pt; min body 26.4 pt (floor 14); min node 18 pt (floor 10); min label 16.64 pt (floor 8); min footnote 12 pt (floor 8); min text contrast 4.8:1 ('Footer' 'AI: từ nền tảng đế'); empty body 0% (rows 0%, columns 0%; weak >= 40%); hollow cards: mean fill 58%",
+  "7": "title 34 pt; min body 18 pt (floor 14); min node 15.96 pt (floor 10); min footnote 12 pt (floor 8); min text contrast 4.8:1 ('Footer' 'AI: từ nền tảng đế'); empty body 13% (rows 13%, columns 0%; weak >= 40%); hollow cards: mean fill 19% (weak < 55%)",
+  "8": "title 34 pt; min body 21.63 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 4.8:1 ('Footer' 'AI: từ nền tảng đế'); min non-text contrast 13.6:1 (swatch 'icon list'); empty body 0% (rows 0%, columns 0%; weak >= 40%); hollow cards: mean fill 43% (weak < 55%)",
+  "9": "title 34 pt; min node 27 pt (floor 10); min label 21.6 pt (floor 8); min footnote 12 pt (floor 8); min text contrast 4.8:1 ('Footer' 'AI: từ nền tảng đế'); min non-text contrast 13.5:1 (swatch 'icon eye'); empty body 10% (rows 10%, columns 0%; weak >= 40%)",
+  "10": "title 34 pt; min body 18 pt (floor 14); min node 21.6 pt (floor 10); min footnote 12 pt (floor 8); min text contrast 4.8:1 ('Footer' 'AI: từ nền tảng đế'); min non-text contrast 4.8:1 (arrow 'Flow 2 line'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "11": "title 34 pt; min body 18 pt (floor 14); min footnote 12 pt (floor 8); min text contrast 4.8:1 ('Footer' 'AI: từ nền tảng đế'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "12": "title 34 pt; min body 18 pt (floor 14); min node 21.6 pt (floor 10); min label 26.4 pt (floor 8); min footnote 12 pt (floor 8); min text contrast 4.8:1 ('Footer' 'AI: từ nền tảng đế'); min non-text contrast 4.6:1 (bullet glyph in 'Proscons 1 item 1 glyph'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "13": "title 34 pt; min body 20 pt (floor 14); min node 21.6 pt (floor 10); min footnote 12 pt (floor 8); min text contrast 4.8:1 ('Footer' 'AI: từ nền tảng đế'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "14": "title 34 pt; min body 23.2 pt (floor 14); min node 16.8 pt (floor 10); min footnote 12 pt (floor 8); min text contrast 4.8:1 ('Footer' 'AI: từ nền tảng đế'); empty body 0% (rows 0%, columns 0%; weak >= 40%); hollow cards: mean fill 64%",
+  "15": "title 46.79 pt; min body 22.79 pt (floor 14); min text contrast 8.8:1 ('Subtitle' 'Chọn một bài toán,')"
+ }
+}

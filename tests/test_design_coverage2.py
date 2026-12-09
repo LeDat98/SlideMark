@@ -266,9 +266,9 @@ def test_one_series_column_takes_a_colour_per_bar(tmp_path):
 
 
 def test_one_series_bar_chart_and_hex_colours(tmp_path):
-    md = BARS.format(opts="colors=#112233,#445566,#778899,#AABBCC").replace("```column", "```bar")
+    md = BARS.format(opts="colors=#112233,#445566,#778899,#AA5533").replace("```column", "```bar")
     _, prs = make(tmp_path, md)
-    assert point_fills(chart_of(prs)) == {0: "112233", 1: "445566", 2: "778899", 3: "AABBCC"}
+    assert point_fills(chart_of(prs)) == {0: "112233", 1: "445566", 2: "778899", 3: "AA5533"}
 
 
 def test_hl_still_wins_over_a_per_bar_colour(tmp_path):
@@ -296,7 +296,11 @@ def test_one_colour_stays_the_series_colour_and_several_series_keep_series_colou
 
 
 def test_inside_labels_on_per_bar_colours_read_on_each_fill(tmp_path):
-    _, prs = make(tmp_path, BARS.format(opts="labels=inside colors=primary,#FFE9A8,primary,#FFE9A8"))
+    src = tmp_path / "pale.md"  # pale fills on purpose: the repair of `render.chart_series_fix` is off here
+    opts = "labels=inside colors=primary,#FFE9A8,primary,#FFE9A8"
+    src.write_text("style: render.chart_series_fix=off\n" + HEAD + BARS.format(opts=opts), encoding="utf-8")
+    build(src, tmp_path / "pale.pptx")
+    prs = Presentation(str(tmp_path / "pale.pptx"))
     ser = chart_of(prs).plots[0].series[0]
     inks = {}
     for dl in ser._element.find(qn("c:dLbls")).findall(qn("c:dLbl")):

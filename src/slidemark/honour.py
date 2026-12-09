@@ -615,7 +615,7 @@ def style_diagnostics(deck: Deck, theme: Any) -> list[Diagnostic]:
                     seen.add(low)
                     out.append(
                         Diagnostic(
-                            level="warning",
+                            level="info",  # a frame choice with nothing to act on: never worth a rebuild
                             message=f"style: {key}= has no effect here",
                             line=line,
                             rule="attr-ignored",

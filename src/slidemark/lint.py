@@ -523,7 +523,7 @@ def _series_finding(
         return (
             f"chart {what} '{names[first]}' {colors[first]} drawn as {fixed[first]} for contrast "
             f"({gots[first]:.1f}:1 -> {need:g}:1 on {back_hex[0]}){more}",
-            "set {colors=...} on the chart fence to choose the colours yourself",
+            "fine as drawn; `render.chart_series_fix=off` in the front matter keeps the colours as written",
             "info",
         )
     return (

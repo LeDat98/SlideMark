@@ -582,3 +582,18 @@ def test_chart_totals_option_is_kept():
     d = parse("# A\n```stacked-bar {labels=on totals=off}\n,Q1,Q2\na,1,2\nb,3,4\n```\n")
     c = d.slides[0].elements[0]
     assert isinstance(c, Chart) and c.options == {"labels": "on", "totals": "off"}
+
+
+def test_fence_value_with_spaces_needs_no_quotes():
+    """`hl=Tài chính .zebra` / `hl=Y\\ tế`: an unquoted label value runs to the next key= / .class."""
+    from slidemark.parser import parse
+
+    for attrs, want in (
+        ("{widths=1:3:2 hl=Tài chính .zebra}", "Tài chính"),
+        ("{hl=Y\\ tế widths=2:5:3}", "Y tế"),
+        ('{hl="Tài chính" .zebra}', "Tài chính"),
+    ):
+        deck = parse(f"# a\n```table {attrs}\nNgành,Ứng dụng,Giá trị\nY tế,x,y\nTài chính,x,y\n```\n")
+        assert not [d for d in deck.diagnostics if d.rule == "bad-attr"], attrs
+        table = deck.slides[0].elements[-1]
+        assert table.attrs.get("hl") == [want], (attrs, table.attrs)
