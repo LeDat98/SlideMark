@@ -758,6 +758,9 @@ class RenderTokens(BaseModel):
     chart_series_contrast: float = (
         3.0  # > 0: lint a chart series fill under this ratio on its background (3 = WCAG 1.4.11)
     )
+    chart_series_fix: bool = (
+        True  # a series colour under that ratio is drawn in the nearest passing colour (False: a warning)
+    )
     accent_mark_contrast: float = (
         3.0  # > 0: lint a text-less mark in the accent (dot, arrow, rule) under this ratio (WCAG 1.4.11)
     )

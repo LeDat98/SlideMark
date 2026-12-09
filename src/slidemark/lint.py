@@ -444,7 +444,7 @@ def _chart_findings(p: Placed, theme: Theme, behind: list[RGB]) -> list[tuple[st
     if (
         need_g > 0
         and kind not in ("scatter", "waterfall")
-        and (finding := _series_finding(ch, pal, back_hex, need_g))
+        and (finding := _series_finding(ch, pal, back_hex, need_g, rt.chart_series_fix))
     ):
         out.append(finding)
     return out
@@ -476,7 +476,9 @@ def _spread(colors: list[str], fixed: set[int], back_hex: list[str], need: float
     return out
 
 
-def _series_finding(ch: Chart, pal: list[str], back_hex: list[str], need: float) -> tuple[str, str] | None:
+def _series_finding(
+    ch: Chart, pal: list[str], back_hex: list[str], need: float, fix: bool = False
+) -> tuple[str, ...] | None:
     """One warning per chart for series fills / strokes under ``need``:1 on the page. Pie / doughnut slices
     are judged against the page only (a slice meets the page at its edge and the border between slices is
     the page colour); a one-series bar chart with a colour per category is judged per bar; the ``hl=``
@@ -516,6 +518,14 @@ def _series_finding(ch: Chart, pal: list[str], back_hex: list[str], need: float)
     fixed = _spread(fixed, set(bad), back_hex, need)
     first = bad[0]
     more = f" (+{len(bad) - 1} more)" if len(bad) > 1 else ""
+    if fix:  # `render.chart_series_fix`: draw the repaired list (the renderer reads `colors=`), say so once
+        ch.options["colors"] = ",".join(fixed)
+        return (
+            f"chart {what} '{names[first]}' {colors[first]} drawn as {fixed[first]} for contrast "
+            f"({gots[first]:.1f}:1 -> {need:g}:1 on {back_hex[0]}){more}",
+            "set {colors=...} on the chart fence to choose the colours yourself",
+            "info",
+        )
     return (
         f"chart {what} '{names[first]}' {label} {colors[first]} has low non-text contrast "
         f"{gots[first]:.1f}:1 (needs {need:g}:1) on {back_hex[0]}{more}",
@@ -714,8 +724,20 @@ def lint_slide(items: list[Placed], deck: Deck, theme: Theme, index: int) -> lis
                 marked = True  # one accent, one fix: reported once per slide
         if isinstance(el, (Table, Chart)):
             find = _table_findings if isinstance(el, Table) else _chart_findings
-            for msg, hint in find(p, theme, _backdrop(items, i, bg, theme)):
-                warn("contrast", msg, hint, p)
+            for msg, hint, *lvl in find(p, theme, _backdrop(items, i, bg, theme)):
+                if lvl:  # a chart colour the build repaired: told once, nothing to fix
+                    out.append(
+                        Diagnostic(
+                            level=lvl[0],
+                            message=msg,
+                            slide=index + 1,
+                            line=getattr(el, "line", None),
+                            rule="chart-colors",
+                            hint=hint,
+                        )
+                    )
+                else:
+                    warn("contrast", msg, hint, p)
             continue
         paras = getattr(el, "paragraphs", None)
         if not paras or not any(q.plain.strip() for q in paras):
