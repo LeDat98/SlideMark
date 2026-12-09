@@ -129,7 +129,7 @@ WORDS = [  # no figures: the key-number emphasis would change the text size and 
 ICONS = "# Market\n@iconlist cols=2 fill=surface\n" + "".join(
     f"- icon={i} **{h}** {t}\n" for h, i, t in WORDS
 )
-# (`card_tiles=off`: the tiles pass grows this text until the cards are no longer hollow; the measure is tested)
+# (`card_tiles=off`: the tiles pass grows this text until the cards are no longer hollow)
 STRIP = "theme: jp-business\nstyle: layout.card_tiles=off\n\n# Pricing\n@2x2\n" + "".join(
     f"## {h} {{icon={i}}}\n- {t}\n" for h, i, t in WORDS
 )
