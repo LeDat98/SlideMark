@@ -19,6 +19,7 @@ from ..ir import Shape
 from ..theme import LayoutTokens, Theme
 from ..units import to_emu
 
+DERIVED_NAME = "Card disc"  # the shape name of a disc a layout anatomy drew (not the author's `disc=`)
 _OFF = ("none", "off", "no", "false", "null")
 _ON = ("on", "yes", "true")
 

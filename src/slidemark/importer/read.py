@@ -967,6 +967,7 @@ def _read_conn(el, tf: Tf, order: int) -> ConnT | None:
     )
 
 
+_OPEN_DECOR = ("Column rule", "Row rule", "Step arrow")  # (`layout/lightcards.py`, `kpifill.py`)
 _LEGEND = re.compile(r"Legend (?:rule|caption|\w+ (?:swatch(?: stripe)?|label))")
 
 
@@ -985,6 +986,8 @@ def _one(sh, tf: Tf, data: SlideData, ctx: ReadCtx, part) -> None:
             box = tf.box(sh.left or 0, sh.top or 0, sh.width or 0, sh.height or 0)
             if text and name.startswith(CHART_NOTE) and not name.startswith(CHART_NOTE + "Line"):
                 data.chart_notes.append((box, text))
+        return
+    if tag == "cxnSp" and name in _OPEN_DECOR:  # open card rules, step arrows: layout
         return
     if tag == "cxnSp":
         data.connectors += 1

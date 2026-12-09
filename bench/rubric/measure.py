@@ -571,12 +571,8 @@ def hollow_facts(items: list[Item], theme: Theme | None = None) -> tuple[float, 
     skipped; fewer than two judged cards give ``None``. Same rule as ``slidemark.fit.hollow_fill``."""
     theme = theme or Theme(Presentation())
     cards = [i for i in items if CARD_NAME.match(i.name) and i.w > 0 and i.h > 0]
-    cards = [
-        c
-        for c in cards
-        if not c.name.startswith("Iconlist")
-        or _fill_rgb(c, theme) is not None
-        or _line_of(c.sh, theme)[0] is not None
+    cards = [  # only a card box that is DRAWN (an open card is an invisible frame: no box to be hollow)
+        c for c in cards if _fill_rgb(c, theme) is not None or _line_of(c.sh, theme)[0] is not None
     ]
     cards = [c for c in cards if not any(o is not c and o.contains(c) for o in cards)]
     fills: list[float] = []

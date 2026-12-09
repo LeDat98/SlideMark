@@ -374,7 +374,9 @@ def test_rows_bars_take_a_shadow_only_when_rows_shadow_is_set(tmp_path):
 
 
 def test_elevation_zero_is_flat(tmp_path):
-    _d, prs = make(tmp_path, HEAD + "style: card.elevation=0\n\n# T\n@2\n## A\nx\n## B\ny\n")
+    _d, prs = make(
+        tmp_path, HEAD + "style: card.elevation=0 layout.light_cards=tiles\n\n# T\n@2\n## A\nx\n## B\ny\n"
+    )
     assert all(shadow_of(c) is None and not outline_off(c) for c in named(prs, "Card"))
 
 
