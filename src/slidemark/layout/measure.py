@@ -579,12 +579,15 @@ def flat_emph(p: Paragraph, style: Style, wpt: float, size: float, mono: bool = 
     """``p`` with its derived key numbers (``number.emph.wrap=flat``) at the text size when it wraps."""
     if not any(r.emph and r.emph != 1.0 and r.emph_wrap for r in p.runs):
         return p
+    runs = [r.model_copy(update={"emph": 1.0}) if r.emph and r.emph_wrap else r for r in p.runs]
+    flat = p.model_copy(update={"runs": runs})
     bold = bool((p.style and p.style.bold) or style.bold)
     _spc, tf = text_spacing(style, p)
-    if count_lines(para_segments(p, bold, mono, tf), wpt, size, style.font, 0.0) < 2:
+    # only a paragraph that wraps even at the text size is flattened (one that needs the extra width stays)
+    slack = 1.0 + _tok.cjk_phrase_slack  # the width model runs a little wide: a borderline line stays scaled
+    if count_lines(para_segments(flat, bold, mono, tf), wpt * slack, size, style.font, 0.0) < 2:
         return p
-    runs = [r.model_copy(update={"emph": 1.0}) if r.emph and r.emph_wrap else r for r in p.runs]
-    return p.model_copy(update={"runs": runs})
+    return flat
 
 
 def text_spacing(style: Style, p: Paragraph | None = None) -> tuple[float, str | None]:
