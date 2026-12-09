@@ -584,7 +584,9 @@ def _is_band(p: Placed) -> bool:
 
 def _is_image(fill: str | None, theme: Theme) -> bool:
     """A fill that is neither a color nor a gradient (``url(...)``, a picture path): not judgeable."""
-    return bool(fill) and not _GRADIENT.match(fill or "") and _rgba(fill, theme) is None
+    if not fill or fill.strip().lower() in ("transparent", "none"):  # nothing drawn: what is behind counts
+        return False
+    return not _GRADIENT.match(fill) and _rgba(fill, theme) is None
 
 
 def _backdrop(items: list[Placed], i: int, bg: list[RGB], theme: Theme, whole: bool = False) -> list[RGB]:

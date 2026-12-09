@@ -2181,6 +2181,30 @@ def _kpi_one_row(ctx: _Ctx, gs: GridSpec, flow: list, area: Rect, gap: int) -> N
         gs.cols, gs.rows = [1.0] * n, [1.0]
 
 
+def _kpi_two_rows(ctx: _Ctx, gs: GridSpec, flow: list, more: bool) -> bool:
+    """``layout.kpi_fill``: `.kpi` cards that are the only block of the body (``layout.kpi_fill_wrap`` of
+    them or more, no `.hero` weighting asked by a column token) take two rows, so the numbers get wide
+    columns and the block uses the body height instead of floating as one short row. True = decided."""
+    n = len(flow)
+    wrap = ctx.lt.kpi_fill_wrap
+    if (
+        ctx.lt.kpi_fill == "off"
+        or wrap <= 0
+        or n < max(wrap, 2)
+        or more
+        or ctx.depth != 0
+        or gs.areas is not None
+        or gs.flags
+        or len(ctx.slide.elements) != n
+        or not all(isinstance(b, Container) and "kpi" in b.classes for _, b in flow)
+        or any(kpirow.pinned(b) for _, b in flow)
+    ):
+        return False
+    cols = math.ceil(n / 2)
+    gs.cols, gs.rows = [1.0] * cols, [1.0, 1.0]
+    return True
+
+
 def _hero_cols(ctx: _Ctx, gs: GridSpec, blocks: list) -> None:
     """A row of ``.kpi`` cards where some carry ``.hero`` (no ``@`` column token): hero columns weigh
     ``layout.kpi_hero_w`` times a normal one, so ``{.kpi .hero}`` reads like ``@2:1:1``."""
@@ -2875,7 +2899,8 @@ def _place_blocks(
             gs = GridSpec([1.0], [1.0] if first else [1.0] * len(flow), capacity=1 if first else None)
         else:
             gs = auto_spec(len(flow), text_visual=text_visual, short=short, wide_visual=wide)
-        _kpi_one_row(ctx, gs, flow, area, gap)
+        if not _kpi_two_rows(ctx, gs, flow, bool(tables or callouts)):
+            _kpi_one_row(ctx, gs, flow, area, gap)
         if searchable and not ctx.arrange:
             ctx.alts = _search_tokens(flow, gs, classes, bool(tables), swapped)
     elif searchable and not ctx.arrange:

@@ -37,11 +37,12 @@ def fill_kpi(out: list[Placed], body: Rect, lt: LayoutTokens) -> list[Placed]:
         return out
 
 
-def _label_pt(v: float, labels: list[Placed], lt: LayoutTokens) -> float:
-    """Label size for a number of ``v`` pt: at most ``kpi_label_ratio`` x the number, within the caps, and
-    stepped down to the floor while the longest label needs more than ``kpi_label_lines`` lines."""
+def _label_pt(v: float, labels: list[Placed], lt: LayoutTokens, ratio: float | None = None) -> float:
+    """Label size for a number of ``v`` pt: at most ``ratio`` (``kpi_label_ratio``) x the number, within the
+    caps, and stepped down to the floor while the longest label needs more than ``kpi_label_lines`` lines."""
     lo = min(lt.kpi_label_min_pt, v)
-    pt = max(min(v * lt.kpi_label_ratio, max(lt.kpi_lone_text_max_pt, lo)), lo)
+    r = lt.kpi_label_ratio if ratio is None else ratio
+    pt = max(min(v * r, max(lt.kpi_lone_text_max_pt, lo)), lo)
     while pt > lo:
         lines = 0
         for h in labels:
@@ -139,19 +140,27 @@ def _fill(out: list[Placed], body: Rect, lt: LayoutTokens) -> list[Placed]:
     plain = [f for f, hero in zip(fits, heroes, strict=True) if not hero] or fits
     vmax = max(min(min(plain), vcap), 8.0)
 
-    def geometry(v: float):
+    def geometry(v: float, ratio: float):
         values = [
             min(max(v * lt.kpi_hero_boost, v), f, max(vcap, v)) if hero else v
             for f, hero in zip(fits, heroes, strict=True)
         ]
-        lab = _label_pt(v, labels, lt)
+        lab = _label_pt(v, labels, lt, ratio)
         news, hh, mh, pad, gap = _lone_geometry(parts, values, lab, max(lab * lt.kpi_note_ratio, 8.0), lt)
         return values, lab, news, hh, mh, pad, gap
 
+    # the number is the figure: when the height is short the label steps down (to `kpi_label_ratio_min` x
+    # the number) before the number does
+    r_hi = lt.kpi_label_ratio
+    r_lo = min(max(lt.kpi_label_ratio_min, 0.05), r_hi)
+    ratios = [r_hi - (r_hi - r_lo) * k / 4 for k in range(5)] if r_lo < r_hi else [r_hi]
     v = vmax
     while True:
-        g = geometry(v)
-        need = 2 * g[5] + g[3] + g[6] + g[4]
+        for ratio in ratios:
+            g = geometry(v, ratio)
+            need = 2 * g[5] + g[3] + g[6] + g[4]
+            if need <= row_max:
+                break
         if need <= row_max or v <= 8.0:
             break
         v -= 1.0
