@@ -78,6 +78,9 @@ def test_the_key_number_is_found(text, want):
         "COVID-19 changed it",
         "The 2nd phase",
         "No numbers here",
+        "EBITDA positive in month 15",  # an index, not a figure
+        "Plans take 10-12 days",  # a range
+        "Cut 3〜5 days",
     ],
 )
 def test_dates_ordinals_and_ambiguous_texts_are_left_alone(text):

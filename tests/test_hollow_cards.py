@@ -129,7 +129,9 @@ WORDS = [  # no figures: the key-number emphasis would change the text size and 
 ICONS = "# Market\n@iconlist cols=2 fill=surface\n" + "".join(
     f"- icon={i} **{h}** {t}\n" for h, i, t in WORDS
 )
-STRIP = "theme: jp-business\n\n# Pricing\n@2x2\n" + "".join(f"## {h} {{icon={i}}}\n- {t}\n" for h, i, t in WORDS)
+STRIP = "theme: jp-business\n\n# Pricing\n@2x2\n" + "".join(
+    f"## {h} {{icon={i}}}\n- {t}\n" for h, i, t in WORDS
+)
 STEPS = "# Plan\n@steps\n" + "".join(f"## {h}\n- {t}\n" for h, _i, t in WORDS[:3])
 
 

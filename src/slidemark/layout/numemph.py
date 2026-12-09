@@ -54,7 +54,9 @@ _TOKEN = re.compile(_PRE + _SIGN + _DIGITS + _UNIT)
 
 _DATE_BEFORE = re.compile(
     r"(?:第|上位|トップ|[Tt]op\s|No\.?\s?|#|Step\s|STEP\s|Phase\s|Bước\s|Giai đoạn\s|Quý\s|quý\s|[Tt]háng\s|[Nn]ăm\s|[Nn]gày\s|[Tt]uần\s"
-    r"|Q|H|FY|CY|v|V|Fig\.?\s|Table\s)$"
+    r"|Q|H|FY|CY|v|V|Fig\.?\s|Table\s"
+    r"|(?i:month|week|day|year|quarter|phase|step|stage|round|wave|tier|level|version|release|sprint|page|slide|item"
+    r"|chapter|section|figure|number)\s)$"
 )
 _ORD_AFTER = re.compile(r"^(?:st\b|nd\b|rd\b|th\b|つ目|番目|番手|次|期|章|節|条|項|ページ|頁|/\d|\.\d)")
 _COUNTER = {
