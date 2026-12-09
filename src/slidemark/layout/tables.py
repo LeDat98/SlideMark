@@ -145,6 +145,81 @@ TEXT_FAVOUR = 3.0  # a text column takes this many times the share of spare widt
 def column_widths(
     t: Table, ncols: int, anchors: list[tuple[int, int, Cell]], total: int, size_pt: float = 14.0
 ) -> list[int]:
+    """Column widths in EMU summing to ``total`` (``_column_widths`` + the orphan rebalance)."""
+    widths = _column_widths(t, ncols, anchors, total, size_pt)
+    try:
+        return _rebalance_orphans(t, ncols, anchors, widths, size_pt)
+    except Exception:  # never raise on bad input
+        return widths
+
+
+def _orphan_need(cell: Cell, bold: bool, width_pt: float, size_pt: float, tf: str | None) -> float:
+    """Width (pt, text only) a cell needs to keep its text on one line, 0 when its wrap leaves no orphan.
+
+    An orphan is a last line of one CJK character or of a Latin word of one or two letters."""
+    need = 0.0
+    for p in cell.paragraphs:
+        text = css.transform_text(p.plain, tf)
+        if len(text.strip()) < 3 or "\n" in text or "\v" in text:
+            continue
+        segs = measure.para_segments(p, bold, False, tf)
+        lines, last_em = measure._lines_tail(segs, width_pt, size_pt, None, 0.0)
+        if lines < 2:
+            continue
+        words = text.split()
+        latin = not measure.has_cjk(text)
+        orphan = (
+            last_em <= 2.2 and bool(words) and len(words[-1]) <= 2 if latin else last_em <= 1.2
+        )  # (one full-width character, or a short Latin word)
+        if orphan:
+            need = max(
+                need,
+                measure.text_em(text, bold=bold) * size_pt * (1.0 + measure.tokens().table_orphan_margin),
+            )
+    return need
+
+
+def _rebalance_orphans(
+    t: Table, ncols: int, anchors: list[tuple[int, int, Cell]], widths: list[int], size_pt: float
+) -> list[int]:
+    """Columns whose header (or body) cell would wrap and leave one character alone take width from the
+    columns with slack (width over their widest cell text); ``widths`` unchanged when nothing helps."""
+    if ncols < 2 or measure.tokens().table_orphan_margin < 0:
+        return widths
+    px = measure.cell_pad()[0]
+    hl = hl_cell(t)
+    out = list(widths)
+    weights, _mins = _measured_em(t, ncols, anchors, size_pt)
+    own = [w * size_pt * EMU_PER_PT for w in weights]  # EMU a column needs for its longest line (+ padding)
+    deficit: dict[int, float] = {}
+    for r, c, cell in anchors:
+        if cell.colspan != 1:
+            continue
+        bold = r < t.header_rows or c < t.header_cols or hl(r, c)
+        tf = cell.style.text_transform if cell.style else None
+        wpt = (out[c] - 2 * px) / EMU_PER_PT
+        need = _orphan_need(cell, bold, wpt, size_pt, tf)
+        if need > 0:
+            deficit[c] = max(deficit.get(c, 0.0), need * EMU_PER_PT + 2 * px - out[c])
+    if not deficit:
+        return widths
+    donors = {c: out[c] - own[c] for c in range(ncols) if c not in deficit and out[c] - own[c] > 0}
+    give = sum(donors.values())
+    want = sum(deficit.values())
+    if give <= 0:
+        return widths
+    k = min(1.0, give / want)
+    for c, d in deficit.items():
+        out[c] += round(d * k)
+    for c, slack in donors.items():
+        out[c] -= round(want * k * slack / give)
+    out[-1] += sum(widths) - sum(out)
+    return out
+
+
+def _column_widths(
+    t: Table, ncols: int, anchors: list[tuple[int, int, Cell]], total: int, size_pt: float = 14.0
+) -> list[int]:
     """Column widths in EMU summing to ``total``.
 
     Without explicit ``col_widths`` the widths follow the measured longest cell text of each column (header

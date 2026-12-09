@@ -63,6 +63,10 @@ class Forms4Tokens(Forms3Tokens):
     stairs_step: Length | None = None
     stairs_gap: Length | None = None
     stairs_low: float = Field(0.4, ge=0.1, le=0.9)
+    stairs_bottom_em: float = 0.8  # air kept under the last line of every step, x the text size
+    stairs_low_max: float = Field(
+        0.6, ge=0.1, le=0.9
+    )  # the lowest step grows to this share of the body to fit
     stairs_pad_ratio: float = 0.7  # card padding = this x the text size (pt)
     stairs_tint: float = Field(0.3, ge=0.05, le=1.0)  # the lightest default fill: this share of `primary`
     # @nested

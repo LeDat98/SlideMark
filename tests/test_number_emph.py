@@ -258,7 +258,9 @@ def test_off_is_the_old_output(tmp_path, monkeypatch):
 
 def test_the_pptx_run_is_bigger_bold_primary_and_marked(tmp_path):
     out = tmp_path / "d.pptx"
-    build(HEAD + CARDS, out)
+    build(
+        "style: number.emph.wrap=scale\n" + HEAD + CARDS, out
+    )  # (`flat`, the default, is in test_wave6_text)
     prs = Presentation(str(out))
     marked = []
     for sl in prs.slides:

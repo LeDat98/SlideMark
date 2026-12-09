@@ -236,6 +236,16 @@ def join_cjk_units(text: str, units: str | None = None) -> str:
     return rx.sub(lambda m: WJ.join(g for g in m.groups() if g), text)
 
 
+def _glue_cjk(t: str) -> str:
+    """``t`` with U+2060 wherever a viewer could break next to a CJK character (Latin words cannot split)."""
+    out: list[str] = []
+    for i, c in enumerate(t):
+        if i and WJ not in (c, t[i - 1]) and (is_cjk(c) or is_cjk(t[i - 1])):
+            out.append(WJ)
+        out.append(c)
+    return "".join(out)
+
+
 def bound_texts(runs) -> list[str]:
     """Run texts of a paragraph with its last two short words joined by a no-break space (orphan control).
 
@@ -252,7 +262,13 @@ def bound_texts(runs) -> list[str]:
     )
     if " " in "".join(texts):
         texts = _bind_cached(texts, skip)
-    return list(_join_cached(texts, skip, _tok.cjk_unit_join)) if _tok.cjk_unit_join else list(texts)
+    out = list(_join_cached(texts, skip, _tok.cjk_unit_join)) if _tok.cjk_unit_join else list(texts)
+    for i, r in enumerate(
+        runs if _tok.cjk_unit_join else ()
+    ):  # a key number with its unit (12か月間, 19 minutes) is one unbreakable unit
+        if getattr(r, "emph", None) and not skip[i] and len(out[i].strip()) > 1:
+            out[i] = _glue_cjk(out[i].replace(" ", NBSP))
+    return out
 
 
 @cache
@@ -559,6 +575,21 @@ def para_segments(
     return out
 
 
+def flat_emph(p: Paragraph, style: Style, wpt: float, size: float, mono: bool = False) -> Paragraph:
+    """``p`` with its derived key numbers (``number.emph.wrap=flat``) at the text size when it wraps."""
+    if not any(r.emph and r.emph != 1.0 and r.emph_wrap for r in p.runs):
+        return p
+    runs = [r.model_copy(update={"emph": 1.0}) if r.emph and r.emph_wrap else r for r in p.runs]
+    flat = p.model_copy(update={"runs": runs})
+    bold = bool((p.style and p.style.bold) or style.bold)
+    _spc, tf = text_spacing(style, p)
+    # only a paragraph that wraps even at the text size is flattened (one that needs the extra width stays)
+    slack = 1.0 + _tok.cjk_phrase_slack  # the width model runs a little wide: a borderline line stays scaled
+    if count_lines(para_segments(flat, bold, mono, tf), wpt * slack, size, style.font, 0.0) < 2:
+        return p
+    return flat
+
+
 def text_spacing(style: Style, p: Paragraph | None = None) -> tuple[float, str | None]:
     """(letter spacing pt, text transform) of a paragraph: its own style over the element style."""
     ps = p.style if p is not None else None
@@ -699,6 +730,7 @@ def paragraphs_height(
             size = exact_ref(p, size)
         indent = list_indent(size, p.level)[0] if p.marker else 0
         wpt = (width_emu - indent) / EMU_PER_PT
+        p = flat_emph(p, style, wpt, size, mono)
         bold = bool((p.style and p.style.bold) or style.bold)
         spc, tf = text_spacing(style, p)
         segs = para_segments(p, bold, mono, tf, size if pinned else None)

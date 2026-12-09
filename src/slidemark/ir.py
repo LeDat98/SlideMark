@@ -156,6 +156,8 @@ class Run(Model):
     # derived key-number emphasis (`layout/numemph.py`): drawn at this x the paragraph's size; the renderer
     # marks it (`bmk`) so the importer reads plain text back; never set by the parser
     emph: float | None = None
+    # `number.emph.wrap=flat`: bold + colour stay, the size is the text's when the paragraph wraps
+    emph_wrap: bool = False
 
 
 class Paragraph(Model):

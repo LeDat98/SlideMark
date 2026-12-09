@@ -54,6 +54,7 @@ from .diagram import fill_tree
 from .gantt import expand_gantt
 from .grid import GridSpec, Rect, auto_spec, cell_rects, parse_spec, tree_areas
 from .grid import row_heights as grid_row_heights
+from .kpifill import fill_kpi
 from .kpirule import expand_kpi_rule
 from .kpiunit import split_unit, value_em
 from .l3fill import (
@@ -5660,6 +5661,8 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
             final_ctx.out = (
                 scale_kpi_values(final_ctx.out, body_now, ctx.lt, fixed) if lone is final_ctx.out else lone
             )
+            if not fixed and not pinned_kpi and ctx.lt.kpi_fill != "off":
+                final_ctx.out = fill_kpi(final_ctx.out, body_now, ctx.lt)  # `layout.kpi_fill`
         if kind == "content" and not final_ctx.over and final_ctx.out and not slide.links:
             final_ctx.out = fill_beside_text(final_ctx.out, body_now, ctx.lt)  # `layout.beside_text`
         if (
