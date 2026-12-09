@@ -90,10 +90,10 @@ def test_pinned_size_never_grows(tmp_path):
 
 def test_beside_text_tokens(tmp_path):
     items = "- Alpha 31%\n- Beta 24%\n- Gamma 18%\n"
-    top = _slide(tmp_path, "style: layout.beside_text_valign=top\n# T\n" + CHART + items)
+    top = _slide(tmp_path, "style: layout.beside_text_valign=top number.emph=off\n# T\n" + CHART + items)
     txt, chart = _text_shape(top, "Alpha"), _chart_shape(top)
     assert max(_sizes(txt)) > 18 and abs(txt.top - chart.top) < 0.03 * chart.height  # grows, stays on top
-    off = _slide(tmp_path, "style: layout.beside_text=off\n# T\n" + CHART + items)
+    off = _slide(tmp_path, "style: layout.beside_text=off number.emph=off\n# T\n" + CHART + items)
     txt, chart = _text_shape(off, "Alpha"), _chart_shape(off)
     assert max(_sizes(txt)) <= 18  # the old geometry: nominal size, the column as tall as the figure
     assert txt.height >= chart.height * 0.9
@@ -101,7 +101,7 @@ def test_beside_text_tokens(tmp_path):
 
 def test_beside_text_respects_the_growth_ceiling(tmp_path):
     items = "- Alpha 31%\n- Beta 24%\n"
-    slide = _slide(tmp_path, "style: layout.grow_max=1.1\n# T\n" + CHART + items)
+    slide = _slide(tmp_path, "style: layout.grow_max=1.1 number.emph=off\n# T\n" + CHART + items)
     assert max(_sizes(_text_shape(slide, "Alpha"))) <= 18 * 1.1 + 0.01
 
 

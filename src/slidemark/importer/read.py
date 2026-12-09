@@ -177,6 +177,7 @@ class SlideData:
         default_factory=list
     )  # recognise.py: words of the slide's `@` line (`kpi`, `num`)
     form_conns: list[ConnT] = field(default_factory=list)  # vocab.extract: the connectors a form drew
+    emph: bool = False  # the slide holds derived key-number runs (numemph)
 
 
 @dataclass
@@ -186,6 +187,7 @@ class ReadCtx:
     slide_no: int = 0
     slide_index: dict[Any, int] = field(default_factory=dict)  # slide part -> 1-based number
     next_uid: int = 0
+    emph_seen: int = 0  # derived key-number runs (numemph) read in the current slide
 
     def skip(self, what: str, hint: str = "rebuild it as native shapes, text or a picture") -> None:
         self.diags.append(
@@ -297,7 +299,7 @@ def read_paras(
                     runs.append(_read_run(ch, ctx, part))
         while runs and runs[-1].text == "\n":
             runs.pop()
-        _undo_emphasis(runs)
+        ctx.emph_seen += _undo_emphasis(runs)
         if not "".join(r.text for r in runs).strip() and not keep_empty:
             continue
         size = next((r.size for r in runs if r.size), None)
@@ -311,9 +313,11 @@ def read_paras(
     return out, slidenum
 
 
-def _undo_emphasis(runs: list[RunT]) -> None:
+def _undo_emphasis(runs: list[RunT]) -> int:
     """A derived key-number run (``bmk="ne"``) was plain text in the source: it takes the style of the text
-    next to it (before it, else after it), or the base size (its size / 1.3) when it stands alone."""
+    next to it (before it, else after it), or the base size (its size / 1.3) when it stands alone.
+    Returns how many runs it undid."""
+    n = 0
     for i, r in enumerate(runs):
         if not r.derived:
             continue
@@ -325,6 +329,8 @@ def _undo_emphasis(runs: list[RunT]) -> None:
             r.bold, r.color = False, None
             r.size = round(r.size / 1.3, 1) if r.size else None
         r.derived = False
+        n += 1
+    return n
 
 
 def _levels(paras: list[ParaT]) -> None:
@@ -778,10 +784,12 @@ _HL = re.compile(r" hl=(.+)$")  # the renderer appends the `hl=` categories to a
 
 def read_slide(slide, ctx: ReadCtx) -> SlideData:
     data = SlideData()
+    ctx.emph_seen = 0
     data.hidden = slide._element.get("show") in ("0", "false")
     part = slide.part
     _walk(slide.shapes, Tf(), data, ctx, part)
     _attach_notes(data)
+    data.emph = ctx.emph_seen > 0
     try:
         bg = slide._element.find(qn("p:cSld")).find(qn("p:bg"))
         if bg is not None:

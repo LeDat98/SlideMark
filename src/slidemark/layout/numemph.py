@@ -104,8 +104,12 @@ def _classify(text: str, m: re.Match, prev: Tok | None) -> str:
     cur = m.group("cur")
     if not cur and s > 0 and _LETTER.match(text[s - 1]) and not m.group("sign"):
         return "id"  # B2B, SaaS2, COVID19, v2
+    if s > 1 and text[s - 1] in "-–—~〜～" and text[s - 2].isdigit():
+        return "range"  # the second number of 10-12, 3〜5
     if s > 1 and text[s - 1] in "-–" and text[s - 2].isalnum() and text[s - 2].isascii():
         return "id"  # COVID-19, A-2
+    if after[:1] in ("-", "–", "—", "~", "〜", "～") and after[1:2].isdigit():
+        return "range"  # 10-12, 3〜5
     if after[:1].isalpha() and after[:1].isascii() and not unit:
         return "id"  # 2026Q3, 3D, 4K
     if _DATE_BEFORE.search(before) and not cur:
@@ -284,7 +288,9 @@ def _apply(slide: Slide, deck, theme) -> Slide:
         return slide
     if slide.layout in ("cover", "section", "blank", "center", "free") or not slide.elements:
         return slide
-    if set(slide.classes) - _FORMS - _LOOKS:
+    if (
+        set(slide.classes) - _FORMS - _LOOKS or slide.links
+    ):  # a form of its own, or boxes joined by connectors
         return slide
     scale = float(theme.number_emph_scale or 0)
     if scale <= 1.0:
