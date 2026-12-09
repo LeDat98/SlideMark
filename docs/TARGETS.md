@@ -17,6 +17,49 @@ Token ratios are measured against the python-pptx baseline of the same deck (`be
 | L6 | Production grade | Bulletproof files, fast, released, round-trip |
 | L7 | Breakthrough | Agent decks rival top human designers at near-minimal token cost |
 
+## PQ: Professional design, cost and latency (CURRENT PRIORITY since 2026-12-09, owner)
+
+Owner, 2026-12-09: "the next goal is more professional design on the KPIs, and cost and latency; have clear targets".
+One measurement, three axes, on the same runs. Report of the baseline: `bench/rubric/runs/2026-12-09/README.md`.
+
+**Protocol (fixed, so numbers compare).** Briefs `bench/lengthbench/t5/brief.md` (vi, 15 slides) and
+`bench/lengthbench/t4/brief.md` (dense ja, 15 slides). Author: a fresh Sonnet agent with the prompt of
+`docs/AGENT_COST.md` Appendix A (SKILL.md only). Cost and time from the transcript (`bench/agent_cost.py`, time =
+first to last event); from the next measurement on **3 author runs per brief, the median counts** (the baseline is
+one run). Quality: the rubric (`docs/DESIGN_RUBRIC.md`), Opus judges, blind, R = 3, on the median-cost run, rendered
+by `bench/rubric/judge_render.py`. The python-pptx arm is re-run only when the model or the prompt changes.
+
+| id | metric | baseline t5 / t4 (2026-12-09) | M1 (next measurement) | final |
+|---|---|---|---|---|
+| PQ1 | rubric deck score | 66 / 57 | >= 70 / >= 63 | >= 75 / >= 70 |
+| PQ2 | slides capped by a gate or soft gate | 3 / 7 of 15 | <= 2 / <= 4 | <= 1 / <= 2 |
+| PQ3 | lowest general KPI mean (G-01 aside: titles come from the brief) | 3.4 (G-05) / 3.1 (G-03, G-05) | >= 3.6 / >= 3.4 | >= 3.9 / >= 3.7 |
+| PQ4 | points over the python-pptx arm on the same brief | +3 / +1 | >= +5 | >= +10 |
+| PC1 | cost above the common start, share of the python-pptx arm | 95% / 103% | <= 80% | <= 60% |
+| PC2 | model calls | 7 / 5 | <= 5 | <= 4 |
+| PC3 | output tokens (share of python-pptx) | 5.5k / 4.3k (46% / 53%) | <= 45% | <= 40% |
+| PC4 | SKILL.md size | 24.3k characters, 7,399 tokens | <= 21k characters, <= 6,500 tokens | <= 19k, <= 6,000 |
+| PL1 | wall time, brief to accepted .pptx | 38.6 s / 37.4 s (47% / 69% of python-pptx) | <= 35 s and <= 55% | <= 30 s and <= 50% |
+| PL2 | tool time on a 15-slide deck | build 1.0 s, build + contact sheet 2.6-4.1 s | no regression | build <= 0.8 s, with sheet <= 3 s |
+
+Why these numbers (transcripts of 2026-12-09):
+- **Cost is calls first.** Above the common start the SlideMark run on t5 spent 45% on re-reading the context once
+  per call (0.1 x about 90k tokens x 6 calls), 33% on cache writes (the guide, tool results, the contact sheet) and
+  22% on output. Two calls fewer is worth more than the whole output saving. The t5 run made three reading calls
+  because `brief.md` + `SKILL.md` (6.5k + 24.3k characters) exceeds the 30k-character tool output limit and came
+  back cut; t4 (4.2k + 24.3k) fitted and took one. Hence PC4: the guide plus a brief must fit one tool result.
+- **Latency is output tokens plus calls.** 18 s of 39 s was the one call that wrote deck.md (3.7k tokens); every other
+  call costs 2-6 s. The tool is 1-4 s in total.
+- **The floor for cost** with 4 calls (read both, write + build + sheet, look, answer) is about 60% of python-pptx;
+  AC4 (<= 35%) is not reachable while each call re-reads the context, so PC1 replaces it as the working gate.
+- **t4 has a ceiling under 75:** its titles are topic labels the author may not rewrite (G-01 is a gate: two slides
+  capped at 59 whatever the design does).
+- Quality and cost pull against each other: every fix round is a call. The design therefore has to be right in the
+  first build: defaults and SKILL.md carry it, warnings are the fallback.
+
+- [ ] M1 reached on all ten rows (measurement: `bench/rubric/runs/<date>/README.md`)
+- [ ] Final reached on all ten rows
+
 ## DF: Design freedom (TOP PRIORITY since 2026-10-05, owner): spec in `docs/DESIGN_FREEDOM.md`
 Never limit the agent's design ability: mechanisms, not looks. These gates come before any remaining L3–L7 work.
 - [x] DF1 No hard-coded design: test fails on color literals / fixed pt sizes in `layout/` + `render/`; presets are YAML data; `theme: none` is driven only by declared tokens (2026-10-05 run 3: `tests/test_no_hardcoded.py`, `presets/*.yaml`, ~60 `layout.*`/`render.*` tokens)
