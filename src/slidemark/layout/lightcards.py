@@ -11,9 +11,10 @@ final pass gives light cards that anatomy, switched by ``layout.light_cards``:
   fills ``light_cards_fill`` of the card, between ``light_cards_disc_min`` and ``light_cards_disc_max`` (and
   ``light_cards_disc_w`` of the card width). A card without an icon gets heading + text only. The headings
   of a row start on one line (a row shares the disc slot).
-* ``open`` (default): the same stack, the box is not drawn (no fill, border or shadow). The rows hug their stack and the
-  block is centred in the body; thin rules (``light_cards_rule_w``, colour ``border``) separate the columns,
-  and the rows of a grid (``light_cards_hrule``; else a plain gap of at most ``light_cards_gap_max``).
+* ``open`` (default): the same stack, the box is not drawn (no fill, border or shadow). The rows hug their
+  stack and the block is centred in the body; thin rules (``light_cards_rule_w``, colour ``border``)
+  separate the columns, and the rows of a grid (``light_cards_hrule``; else a plain gap of at most
+  ``light_cards_gap_max``).
 
 ``@steps`` cards: the arrow becomes a numbered disc (or its icon) at the stack's top and its text the
 heading; the number in front of a heading moves into the disc.
