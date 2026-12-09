@@ -756,6 +756,8 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
             _bad(ctx, "cols", raw_cols)
     cols = max(min(cols, 3), 1)
     gutter = E._gap(ctx, slide.attrs.get("gap"), body.w)
+    if ctx.lt.light_cards == "open" and cols > 1 and not slide.attrs.get("fill"):
+        gutter = max(gutter, to_emu("0.6in"))  # room for the rule between the columns (`layout.light_cards`)
     base = _base(ctx)
     pinned = _attr_size(ctx, slide)
     cap = pinned or min(  # `iconlist.title.max` / `iconlist.text.max` under `layout.grow_max`
@@ -943,7 +945,7 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
                 xm = body.x + x_off + (c + 1) * cw + c * gutter + gutter // 2
                 ctx.emit(
                     line.model_copy(update={"attrs": {**line.attrs, "shape_name": "Column rule"}}),
-                    Rect(xm, y0, 0, used - rg),
+                    Rect(xm, y0, 0, used),
                     rule,
                 )
     return True
@@ -1764,7 +1766,16 @@ def fit_part(
     if word == "iconlist":
         t = [p for p in named("Iconlist ") if str(p.element.attrs["shape_name"]).count(" ") == 1]
         cols = len({p.x for p in t}) or 1
-        return f"{label} {len(t)} items in {cols} col{'s' if cols != 1 else ''} {size(t)}".rstrip(), []
+        look = next(
+            (
+                str(p.element.attrs["_anatomy"])
+                for p in inner
+                if isinstance(p.element, Shape) and p.element.attrs.get("_anatomy")
+            ),
+            "",
+        )  # `layout.light_cards`: the anatomy of the list
+        line = f"{label} {len(t)} items in {cols} col{'s' if cols != 1 else ''} {size(t)}".rstrip()
+        return (f"{line} ({look})" if look else line), []
     if word == "quote":
         t = named("Quote text")
         return f"{label} {size(t)}".rstrip(), []
