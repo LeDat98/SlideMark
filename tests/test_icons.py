@@ -14,7 +14,7 @@ from slidemark.lint import lint
 from slidemark.parser import parse
 from slidemark.preview import pptx_to_pngs
 from slidemark.render import render
-from slidemark.theme import get_theme
+from slidemark.theme import apply_tokens, get_theme
 from slidemark.units import slide_size
 
 from .helpers import needs_soffice
@@ -114,7 +114,7 @@ def test_all_icons_preview(tmp_path):
 
 def lay(md: str, slide: int = 0):
     deck = parse(md)
-    th = get_theme(deck.theme)
+    th, _diags = apply_tokens(get_theme(deck.theme), deck.tokens)
     placed = layout_slide(deck.slides[slide], deck, th, slide)
     return deck, th, placed
 
