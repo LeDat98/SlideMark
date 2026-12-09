@@ -679,7 +679,7 @@ def _render_item0(rc: RenderCtx, s, pl: Placed, counters: dict[str, int], use_pl
         if st.fill or st.line or st.shape:
             kind = MSO_SHAPE.ROUNDED_RECTANGLE if st.radius else MSO_SHAPE.RECTANGLE
             _autoshape(rc, s, pl, kind, name)
-        elif el.attrs.get("_anatomy"):  # an open card (no box drawn): an invisible named frame groups its stack
+        elif el.attrs.get("_anatomy"):  # an open card: no box drawn, an invisible named frame (importer)
             _autoshape(rc, s, pl, MSO_SHAPE.RECTANGLE, name)
         _stripe(rc, s, pl, el, bool(st.fill or st.line or st.shape))
     elif isinstance(el, Text):

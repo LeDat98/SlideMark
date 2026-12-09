@@ -24,7 +24,7 @@ SHAPES = {"ellipse": "circle", "roundRect": "rounded", "rect": "square"}
 _SQUARE = 0.08  # |w - h| / max(w, h) of a disc
 _CENTRE = 0.08  # glyph centre off the disc centre, in disc sizes
 _SIZE = (0.25, 0.8)  # glyph side / disc side
-DERIVED = "derived"  # ``Item.disc`` of a glyph on a ``Card disc``: the layout drew it, the source said nothing
+DERIVED = "derived"  # ``Item.disc`` of a glyph on a ``Card disc``: the layout drew it, no `disc=`
 _NAMES = ("icon disc", "card disc")
 
 

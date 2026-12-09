@@ -30,7 +30,7 @@ def test_example_26_is_lossless(tmp_path):
     assert not rt.design_diffs(text, work)
 
 
-TILES = "---\nstyle: layout.light_cards=tiles\n---\n"  # (the open anatomy has no caption: it is the card look's)
+TILES = "---\nstyle: layout.light_cards=tiles\n---\n"
 
 
 def test_steps_caption_comes_back_as_the_num_word(tmp_path):

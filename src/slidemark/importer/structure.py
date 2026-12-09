@@ -432,6 +432,8 @@ def fold_steps(pool: list[Item]) -> list[Item]:
     """
     named = {(m.group(2), int(m.group(1))): it for it in pool if (m := _STEP.fullmatch(it.name or ""))}
     arrows = sorted(k[1] for k in named if k[0] == "arrow")
+    if len(arrows) < 2 and (cards := sorted(k[1] for k in named if k[0] == "card")) and len(cards) >= 2:
+        return _fold_icon_steps(pool, [named[("card", n)] for n in cards])
     if len(arrows) < 2 or any(not named[("arrow", n)].paras for n in arrows):
         return pool
     drop: set[int] = set()
@@ -458,9 +460,33 @@ def fold_steps(pool: list[Item]) -> list[Item]:
                 drop.add(i.uid)
             drop.add(card.uid)
         # (an open `@steps` has a numbered disc for the arrow: it is the step's chevron all the same)
-        new[arrow.uid] = replace(
-            arrow, paras=paras, steps=True, caption=caption, prst=arrow.prst if arrow.prst in CHEVRONS else "chevron"
+        prst = arrow.prst if arrow.prst in CHEVRONS else "chevron"
+        new[arrow.uid] = replace(arrow, paras=paras, steps=True, caption=caption, prst=prst)
+    return [new.get(i.uid, i) for i in pool if i.uid not in drop]
+
+
+def _fold_icon_steps(pool: list[Item], cards: list[Item]) -> list[Item]:
+    """An open ``@steps`` whose steps carry icons has no numbered arrow (the icon disc stands for it): each
+    ``Step N card`` is the step's chevron, its texts (heading first) the content."""
+    drop: set[int] = set()
+    new: dict[int, Item] = {}
+    for card in cards:
+        inside = sorted(
+            (
+                i
+                for i in pool
+                if i is not card
+                and i.kind == "text"
+                and card.x - 2 <= i.cx <= card.x + card.w + 2
+                and card.y - 2 <= i.cy <= card.y + card.h + 2
+            ),
+            key=lambda i: (i.y, i.x),
         )
+        paras = [p for i in inside for p in i.paras]
+        if not paras:
+            return pool
+        drop |= {i.uid for i in inside}
+        new[card.uid] = replace(card, kind="text", prst="chevron", paras=paras, steps=True)
     return [new.get(i.uid, i) for i in pool if i.uid not in drop]
 
 
@@ -1341,7 +1367,8 @@ def emit_block(b: Block, out: Out, in_box: bool = False) -> list[tuple[str, list
     chunks: list[tuple[str, list[str]]] = []
     kpi = not b.tile and _kpi(b, out.deck.css_heading)
     cname = None if kpi or b.chevron or b.tile else (b.flag or _box_class(b, out))
-    attrs = (".kpi " if kpi or b.tile else "") + (".hero " if kpi and b.hero else "") + (".tile " if b.tile else "")
+    attrs = (".kpi " if kpi or b.tile else "") + (".hero " if kpi and b.hero else "")
+    attrs += ".tile " if b.tile else ""
     attrs += (f".{cname} " if cname else "") + (".num " if b.num == "heading" else "")
     attrs += f"icon={b.icon} " if b.icon else ""
     if b.icon and (dattr := icondisc.attr(b.icon_disc, out.deck.icon_disc, out.deck.colors)):
