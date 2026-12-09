@@ -15,10 +15,16 @@ num: on
 @chevron noemph defaults
 ## Bước 1 Kết nối
 - Số hóa 100% đơn hàng
+- Một nguồn dữ liệu chung
+- Chuẩn hóa mã khách hàng
 ## Bước 2 Tối ưu
 - Điều phối xe bằng AI
+- Giảm km chạy rỗng
+- Dự báo nhu cầu theo tuần
 ## Bước 3 Mở rộng
 - Nền tảng cho đối tác
+- Mở API cho nhà vận tải
+- Chia sẻ dữ liệu có kiểm soát
 ※ Mỗi bước kéo dài khoảng 12 tháng
 
 # Cơ cấu điều hành

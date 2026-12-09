@@ -30,12 +30,16 @@ Cost,0.34,0.21
 @chevron defaults
 ## Q1
 - Charging at 4 hubs
+- Driver training for 60 staff
 ## Q2
 - 120 vans [new]{.badge}
+- Two depots switch fully
 ## Q3
 - Night routes
+- Grid tariff signed
 ## Q4
 - Full fleet
+- Diesel vans retired
 > Brand lime stays the fill; text on it and lime text get readable shades by themselves
 
 # Cost per km by month

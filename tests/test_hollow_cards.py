@@ -116,3 +116,42 @@ def test_the_pptx_measure_skips_number_cards_and_framing_slides(tmp_path):
     build(THIN, tmp_path / "t.pptx")
     framing = M.measure_deck(tmp_path / "t.pptx", sparse_ok={1})
     assert "hollow cards" not in framing["facts"].get("1", "")
+
+
+# calibration (2026-12-09, judges' lines on t4 slides 3, 8, 14): cards as a viewer sees them
+
+ICONS = "# Market\n@iconlist cols=2 fill=surface\n" + "".join(f"- icon={i} **{h}** {t}\n" for h, i, t in BODY)
+STRIP = "# Pricing\n@2x2\n" + "".join(f"## {h} {{icon={i}}}\n- {t}\n" for h, i, t in BODY)
+STEPS = "# Plan\n@steps\n" + "".join(f"## {h}\n- {t}\n" for h, _i, t in BODY[:3])
+
+
+def test_filled_iconlist_cards_are_judged_by_their_drawn_lines(tmp_path):
+    """A centred text does not fill its frame: the frame of an `@iconlist` item is the card itself."""
+    got = _hollow(ICONS, tmp_path)
+    assert len(got) == 1 and "% full on average" in got[0].message
+    assert not _hollow(ICONS.replace(" fill=surface", ""), tmp_path)  # no card drawn, nothing hollow
+
+
+def test_a_header_strip_is_the_label_not_the_content(tmp_path):
+    """Heading band + one line: the share is read under the band (the band used to count as content)."""
+    got = _hollow(STRIP, tmp_path)
+    assert got and 0 < int(got[0].message.split()[3].rstrip("%")) < 55
+
+
+def test_steps_cards_with_one_short_bullet_are_hollow(tmp_path):
+    got = _hollow(STEPS, tmp_path)
+    assert len(got) == 1 and got[0].slide == 1
+
+
+def test_a_big_heading_does_not_make_a_number_card(tmp_path):
+    """The exemption reads the body text: a heading grown to 28 pt or more is not a number."""
+    got = _hollow("style: sizes=heading=32\n" + THIN, tmp_path)
+    assert got
+
+
+def test_the_pptx_measure_agrees_on_iconlist_strip_and_steps_cards(tmp_path):
+    for name, src in (("i", ICONS), ("s", STRIP), ("p", STEPS)):
+        build(src, tmp_path / f"{name}.pptx")
+        res = M.measure_deck(tmp_path / f"{name}.pptx")
+        assert "hollow cards: mean fill" in res["facts"]["1"], name
+        assert res["slides"]["1"].get("G-05") == 2, name
