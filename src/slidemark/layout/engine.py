@@ -33,7 +33,20 @@ from ..ir import (
 from ..template import footer_top
 from ..theme import DEFAULT_SIZES, LayoutTokens, Theme, _base_classes
 from ..units import EMU_PER_INCH, EMU_PER_PT, slide_size, to_emu
-from . import boxpin, cardlook, coverart, css, forms2, headfit, icondisc, kpirow, measure, stepspin, vocab
+from . import (
+    boxpin,
+    cardlook,
+    coverart,
+    css,
+    forms2,
+    headfit,
+    icondisc,
+    kpirow,
+    measure,
+    numemph,
+    stepspin,
+    vocab,
+)
 from .balance import HOLLOW_FORMS, balance, hollow
 from .beside import fill_beside_text
 from .chartnote import expand_notes, scale_warning
@@ -4980,6 +4993,7 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
     if (split := forms2.split_layout(slide, deck, theme, index, _layout)) is not None:
         return split  # @split: the text side is laid out on a virtual slide of its own width
     slide = _chevron_steps(slide, theme.layout)
+    slide = numemph.apply(slide, deck, theme)  # the one number of a short item is drawn big (derived runs)
     slide, items_skipped = _slide_items(slide, theme)
     dense_in = deck.density == "dense" or "dense" in slide.classes
     slide = cardlook.pin_spans(

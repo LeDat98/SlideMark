@@ -728,6 +728,20 @@ to slide 5. Additions:
   differ in size or colour (`importer/runs.py`).
 - `H~2~O` is subscript and `x^2^` is superscript.
 
+**Key number emphasis (default on).** In a card, a list item, an `@iconlist` item or an `@rows` bar whose own text is
+one short sentence (at most `number.emph.max_chars`, 44) and holds exactly ONE number (`38%`, `+22%`, `2.1兆円`,
+`12か月`, `$4.8B`, `19 minutes`, `▲8%`), that number is drawn bold, 1.3 x the text size, in the primary colour
+(accent in a `.focal` box). Two numbers count only with a transition (`9,800円から10,800円へ`, `from 4% to 6%`,
+`10% → 15%`, `từ 10% lên 15%`): the last one is the key number, else the text stays as written. Never touched: text you
+styled (a span, `==x==`, bold or colour on the number, `{size=}`, `.num` `.kpi` `.hero`), titles, leads, tables, charts,
+footnotes, dense slides, `@noemph` slides, link trees, dates (`2027年度`, `2026年3月`, `Q3 2026`, a bare year),
+ordinals and step numbers, ranges (`10-12`) and a count of one (`1名`). A slide with more than
+`number.emph.max_items` (6) such items is left alone. Tokens: `style: number.emph=off`, `number.emph.scale=1.3`,
+`number.emph.color=primary` (`off` keeps the text colour), `number.emph.max_chars=44`, `number.emph.max_items=6`. The
+emphasis is derived at layout time: it is not in the source, and `slidemark import` reads it back as plain text
+(a run marked `bmk="ne"`; a source without such runs imports with `style: number.emph=off` when the rebuilt deck would
+draw one). Implemented in `src/slidemark/layout/numemph.py` (`Run.emph`).
+
 Lists use `-` and `1.`, nested with two spaces.
 
 Task lists: `- [ ] todo` and `- [x] done` start with a ☐ / ☑ glyph (U+2610 / U+2611) instead of a bullet.
@@ -1187,16 +1201,19 @@ its own size (`{size=22}`), sits beside a picture, or the token is `off`.
 ### `hollow-cards`
 
 A **warning**: a group of text cards that are mostly empty. Example: `warning slides 3,8 hollow-cards: slide 3: the
-cards are 53% full on average; slide 8: ... -> too little for cards: use a denser form (\`@iconlist\`, a table,
-\`@kpi\` / \`{.num}\` for a number) or merge with a neighbour slide; bigger sizes do not fix it`. A card's fill is the
-height of its content block (icon disc, heading, text; from the top edge of the first to the bottom edge of the last, a
-text counted with the height of its lines) over the card's height; the warning fires when the mean over two or more
-cards is under `layout.hollow_cards` (0.55; `0` turns it off). Exempt: `@kpi`, `@steps`, diagram and row-group cards, a
-group with a card holding a chart, table, picture or code (that card sets the height), a card with a run of
-`layout.hollow_number_pt` (28 pt) or more (a number card), text shrunk to fit (a dense slide), covers, sections,
-`@free`, `@quote` and `@html` slides. The remedy is a denser form or a neighbour slide, never size. The rubric's G-05
-(`bench/rubric/measure.py`, fact `hollow cards: mean fill 53%`) reads the same cards from the .pptx and writes level 2
-under the threshold. Implemented in `src/slidemark/fit.py` (`HOLLOW`, `hollow_fill`).
+cards are 47% full on average; slide 8: ... -> too little for cards: use a denser form (\`@iconlist\`, a table,
+\`@kpi\` / \`{.num}\` for a number) or merge with a neighbour slide; bigger sizes do not fix it`. A card is read the way
+a viewer reads it: its drawn lines wherever they sit in the frame (a centred text does not fill its frame), the icon
+disc, and a header strip (a band or heading in its own fill on the top edge) as its label, not as content. With a
+strip the fill is the share of the area under it that the content reaches, otherwise the content block (first to last
+ink) over the card; the warning fires when the mean over two or more cards is under `layout.hollow_cards` (0.55;
+`0` turns it off). Judged: boxes, `@iconlist` items with a fill or border, `@steps` cards, `@vs` and `@proscons` sides.
+Exempt: `@kpi`, diagram and row-group cards, a group with a card holding a chart, table, picture or code (that card sets
+the height), a number card (a body run of `layout.hollow_number_pt` (28 pt) or more AND `layout.hollow_number_ratio`
+(1.6) x the smallest text in the card: a heading or a grown body is not a number), text shrunk to fit (a dense slide),
+covers, sections, `@free`, `@quote` and `@html` slides. The remedy is a denser form or a neighbour slide, never size.
+The rubric's G-05 (`bench/rubric/measure.py`, fact `hollow cards: mean fill 47%`) reads the same cards from the .pptx and
+writes level 2 under the threshold. Implemented in `src/slidemark/fit.py` (`HOLLOW`, `hollow_fill`).
 
 ### `diagram-budget`
 

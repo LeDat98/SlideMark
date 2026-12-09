@@ -328,14 +328,75 @@ def _run_pt(p: Placed) -> float:
     return best * p.font_scale
 
 
+def _need(p: Placed) -> float:
+    """The height (EMU) the drawn lines of a placed text take, insets included (never more than its frame)."""
+    el, st = p.element, p.style
+    ph, pv = css.inset_hv(st)
+    need = (
+        measure.paragraphs_height(el.paragraphs, p.w - ph, st, p.font_scale, gap=measure.element_gap(el)) + pv
+    )
+    return min(float(need), float(p.h)) if p.h > 0 else 0.0
+
+
+def _ink(p: Placed) -> tuple[float, float]:
+    """(top, bottom) of what a viewer sees of a placed item: a text counts with its drawn lines wherever it is
+    anchored in its frame (a centred or bottom text does not fill its frame), anything else with its box."""
+    if not isinstance(p.element, Text) or p.h <= 0 or not any(q.plain.strip() for q in p.element.paragraphs):
+        return float(p.y), float(p.y + p.h)
+    need = _need(p)
+    va = p.style.valign
+    top = p.y + (p.h - need) / 2 if va == "middle" else p.y + p.h - need if va == "bottom" else p.y
+    return float(top), float(top + need)
+
+
+def _strip(c: Placed, kids: list[Placed]) -> float | None:
+    """The bottom edge of a card's header strip (a filled band or heading on its top edge, nearly as wide as
+    the card, in a fill of its own), else ``None``. A strip is the card's label, not its content."""
+    tol = round(EMU_PER_PT) * 2
+    band = [
+        k
+        for k in kids
+        if k.h > 0
+        and abs(k.y - c.y) <= tol
+        and k.w >= 0.8 * c.w
+        and k.style.fill
+        and k.style.fill != c.style.fill
+        and (isinstance(k.element, Shape) or (isinstance(k.element, Text) and k.element.role == "heading"))
+    ]
+    return max((k.y + k.h for k in band), default=None)
+
+
+def _number_card(texts: list[Placed], theme: Theme) -> bool:
+    """A card whose text holds a number run: ``layout.hollow_number_pt`` or more AND ``hollow_number_ratio`` x
+    the smallest other text drawn in it (a heading or a body grown to that size is not a number)."""
+    big = 0.0
+    small = None
+    for k in texts:
+        if k.element.role == "heading":
+            continue
+        for para in k.element.paragraphs:
+            sz = para.style.font_size if para.style and para.style.font_size else k.style.font_size
+            for r in para.runs or [None]:
+                v = float((r.size if r is not None and r.size else sz) or 0) * k.font_scale
+                if v <= 0:
+                    continue
+                big = max(big, v)
+                small = v if small is None else min(small, v)
+    if big < theme.layout.hollow_number_pt:
+        return False
+    return small is None or big >= theme.layout.hollow_number_ratio * small or big == small
+
+
 def hollow_fill(inner: list[Placed], cards: list[Placed], theme: Theme) -> tuple[float, int] | None:
     """The `hollow-cards` measure: (mean fill, cards judged) of the text ``cards`` of a slide, else ``None``.
 
-    A card's fill is the height of its content block (icon disc, heading, text: from the top edge of the
-    first to the bottom edge of the last, a text counted with the height of its lines) over the card's height.
-    A group with a card holding a chart, table, picture or code is not judged (that card sets the height),
-    nor are number cards (a run of ``layout.hollow_number_pt`` or more) and text shrunk to fit (a dense
-    slide); fewer than two judged cards give ``None``."""
+    A card is read the way a viewer reads it: its drawn lines wherever they sit in their frame (a centred
+    text does not fill its frame), the icon disc, and a header strip (a band or heading in its own fill on
+    the top edge) as the card's label, not its content: with a strip the fill is the share of the area under
+    it that the content reaches, else the content block (first to last ink) over the card. A group with a card
+    holding a chart, table, picture or code is not judged (that card sets the height), nor are number cards
+    (see ``_number_card``) and text shrunk to fit (a dense slide); fewer than two judged cards give ``None``.
+    An ``@iconlist`` item is a card whose frame is its text."""
     fills: list[float] = []
     for c in cards:
         if c.h <= 0:
@@ -349,17 +410,31 @@ def hollow_fill(inner: list[Placed], cards: list[Placed], theme: Theme) -> tuple
             return (
                 None  # a card with a figure sets the group's height: its neighbours are stretched, not hollow
             )
-        if not kids:
+        own = isinstance(c.element, Text)  # an iconlist item: the card is its own text
+        texts = [c] if own else [k for k in kids if isinstance(k.element, Text)]
+        if own:
+            kids = [k for k in kids if isinstance(k.element, Shape)]
+        if not kids and not own:
             continue
-        texts = [k for k in kids if isinstance(k.element, Text)]
         if not texts or any(k.font_scale < 0.99 for k in texts):
             continue  # a card without text, or text shrunk to fit: dense, not hollow
-        if any(_run_pt(k) >= theme.layout.hollow_number_pt for k in texts):
+        if _number_card(texts, theme):
             continue
-        top = min(k.y for k in kids)
-        ext = [text_extent(k) if isinstance(k.element, Text) else k for k in kids]
-        bottom = max(k.y + k.h for k in ext)
-        fills.append(min(max((bottom - top) / c.h, 0.0), 1.0))
+        strip = None if own else _strip(c, kids)
+        ink = [
+            _ink(k)
+            for k in [*([c] if own else []), *kids]
+            if strip is None or k.y + k.h > strip + 2 * EMU_PER_PT
+        ]
+        if not ink:
+            continue
+        top, bottom = min(t[0] for t in ink), max(t[1] for t in ink)
+        if strip is not None:
+            span, whole = bottom - strip, c.y + c.h - strip
+        else:
+            span, whole = bottom - top, c.h
+        if whole > 0:
+            fills.append(min(max(span / whole, 0.0), 1.0))
     if len(fills) < 2:
         return None
     return sum(fills) / len(fills), len(fills)
@@ -705,16 +780,25 @@ def _slide_line(
         elif (rect := dead_rect(body, content, theme)) is not None:
             dead = DEAD_RECT_MSG.format(pct=round(rect[0] * 100), where=rect[1])
     hollow: str | None = None
+    judged = [
+        *boxes,
+        *step_cards,
+        *(
+            p
+            for p in inner
+            if isinstance(p.element, Text)
+            and "iconlist" in p.element.classes
+            and (p.style.fill or p.style.line)
+        ),
+    ]
     if (
         theme.layout.hollow_cards > 0
-        and boxes
-        and not arrows
-        and form is None
-        and kind not in ("free", "rows", "vocab")
+        and judged
+        and kind not in ("free", "rows")
         and dense_k >= 1.0
         and word_of(slide.classes) != "quote"
     ):
-        got = hollow_fill(inner, boxes, theme)
+        got = hollow_fill(inner, judged, theme)
         if got is not None and got[0] < theme.layout.hollow_cards - 1e-9:
             hollow = HOLLOW[1].format(pct=round(got[0] * 100))
     return f"slide {n}: " + ", ".join([names, *facts]), sparse, dead, hollow

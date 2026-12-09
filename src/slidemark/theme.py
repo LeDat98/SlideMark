@@ -268,7 +268,8 @@ class LayoutTokens(BaseModel):
     hollow_cards: float = (
         0.55  # `hollow-cards` warning: text cards whose content (icon, heading, text) fills less (0 = off)
     )
-    hollow_number_pt: float = 28  # ... a card holding a run this big (pt) is a number card: exempt
+    hollow_number_pt: float = 28  # ... a card holding a run this big (pt) is a number card: exempt ...
+    hollow_number_ratio: float = 1.6  # ... when it is also this x the smallest text in the card
     center_beside: bool = (
         False  # True: a card as tall as the chart / image beside it centers its content vertically
     )
@@ -1057,6 +1058,13 @@ class Theme(Forms6Tokens):  # Forms2/3/4Tokens: DL3b part 2, DL3d part 2, wave 2
         None  # pt of the trailing unit of a KPI value (億円, 名, %); None = the digits' size
     )
     kpi_unit_color: str | None = None  # ... its color (None = the number's)
+    number_emph: str | None = (
+        "auto"  # key number emphasis (layout/numemph.py): `off` = the numbers stay in the sentence
+    )
+    number_emph_scale: float = 1.3  # ... the number is this x the text size (bold)
+    number_emph_color: str | None = "primary"  # ... in this colour (None = the text's; accent in a focal box)
+    number_emph_max_chars: int = 44  # ... only in an item whose own text is at most this long (one sentence)
+    number_emph_max_items: int = 6  # ... and only on a slide with at most this many such items
     bullet: str | None = None  # glyph of bullet lists (None = the built-in "•" / "–")
     bullet_color: str | None = None  # ... its color (None = the text color)
     steps_caption: str | None = None  # `@steps`: caption under every card, "{n}" = the step number
@@ -1836,6 +1844,7 @@ _OPTIONAL_COLORS = {
     "kpi_band",
     "kpi_band_color",
     "kpi_unit_color",
+    "number_emph_color",
     "bullet_color",
     "steps_caption_color",
     "heading_rule",

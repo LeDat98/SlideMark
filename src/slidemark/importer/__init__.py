@@ -397,6 +397,11 @@ def _import_with(
         for sd in datas
     ) or (deck.foreign and recognise2.has_page_numbers(datas, W, H)):
         header.append("num: on")
+    # the source has no derived key numbers: trial builds (and the text, if it needs it) say `number.emph=off`
+    emph_off = None
+    if not any(sd.emph for sd in datas) and not any("number.emph" in ln for ln in header):
+        emph_off = "style: number.emph=off"
+        header.append(emph_off)
     # pass 1: which slides need ``dense`` (on a copy: building a slide edits its data)
     flags: dict[int, bool] = {}
     for n, sd in enumerate(datas, 1):
@@ -468,9 +473,33 @@ def _import_with(
     if solo_titles and not deck.sections:
         header.append("sections: off")
     body = "\n\n".join("\n".join(c) for c in chunks)
-    top = [*header, *([""] if header and css_head else []), *css_head]
-    text = ("\n".join(top) + "\n\n" if top else "") + body + "\n"
+
+    def assemble() -> str:
+        top = [*header, *([""] if header and css_head else []), *css_head]
+        return ("\n".join(top) + "\n\n" if top else "") + body + "\n"
+
+    text = assemble()
+    if (
+        emph_off is not None
+    ):  # keep the line only when the rebuilt deck would draw a number the source did not
+        header.remove(emph_off)
+        plain = assemble()
+        text = text if _would_emphasise(plain) else plain
     return text, diags
+
+
+def _would_emphasise(text: str) -> bool:
+    """True when building ``text`` draws derived key numbers (``layout/numemph.py``); True when unsure."""
+    try:
+        from ..build import deck_theme
+        from ..layout import numemph
+        from ..parser import parse
+
+        deck = parse(text)
+        theme, _ = deck_theme(deck, ".")
+        return any(numemph.apply(s, deck, theme) is not s for s in deck.slides)
+    except Exception:
+        return True
 
 
 def _drop_section(lines: list[str]) -> list[str]:

@@ -123,10 +123,12 @@ Two refinements (run 2026-12-08, judged decks t4 and t5). A free text block (lis
 top of its frame counts with the height of its text at the full frame width, not with its frame (three bullets in a
 frame as tall as the chart beside them left a block no judge could miss while the box measure read 0%); a text
 centred in its cell, a card, a table cell and any shape with a fill or a border keep their box. And a second measured
-check: hollow cards. In a group of two or more text cards, the content block (icon disc, heading, text, from the top
-of the first to the bottom of the last) fills on average less than 55% of the card height writes G-05 = 2 (a card
-holding a chart, table or picture, a run of 28 pt or more (a number card) or text shrunk to fit (a dense slide) is not
-judged). The judged hollow cards of t4 slides 3 and 8 sit at 53%; the emptiest good example groups at 67-70%.
+check: hollow cards. In a group of two or more text cards (`Card N`, `Step N card`, a filled `Iconlist N`) the content
+the viewer sees (drawn text lines wherever they sit in the frame, icon disc; a header strip is the label, not content:
+the fill is then read under it) fills on average less than 55% of the card writes G-05 = 2 (a card holding a chart,
+table or picture, a number card (a body run of 28 pt and 1.6 x the smallest text) or text shrunk to fit is not judged).
+Calibrated 2026-12-09 on the judged decks: t4 slides 3, 8 and 14 read 47 / 52 / 34% (the judges: "about half", "well
+under half", "60% empty"); the emptiest good example groups sit at 61-72%.
 
 Each cap and its trigger is printed in the report, so a capped slide always has a visible reason.
 

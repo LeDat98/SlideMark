@@ -517,24 +517,71 @@ EMPTY_WEAK, EMPTY_FAIL = (
     0.65,
 )  # G-05: share of the body with no content in a full-width / full-height band
 DECOR_NAME = re.compile(r"^(Eyebrow|Cover art|Background|band\b)", re.I)
-CARD_NAME = re.compile(r"^Card \d+$")
+CARD_NAME = re.compile(r"^(Card \d+|Step \d+ card|Iconlist \d+)$")
 CARD_DECOR = re.compile(r"^(Card \d+ (border|accent)|Rule|rule|Stripe|band)", re.I)
 HOLLOW_MIN = LayoutTokens().hollow_cards  # G-05: text cards whose content fills less of the card than this
-NUMBER_PT = LayoutTokens().hollow_number_pt  # ... a card holding a run this big is a number card: exempt
+NUMBER_PT = LayoutTokens().hollow_number_pt  # ... a card holding a run this big is a number card: exempt ...
+NUMBER_RATIO = LayoutTokens().hollow_number_ratio  # ... when it is also this x the smallest text in the card
 
 
-def hollow_facts(items: list[Item]) -> tuple[float, int] | None:
+def _ink(it: Item) -> tuple[float, float]:
+    """(top, bottom) of what a viewer sees of a shape: a text counts with its drawn lines wherever it is anchored
+    in its frame (a centred text does not fill its frame), anything else with its box."""
+    tf = it.sh.text_frame if getattr(it.sh, "has_text_frame", False) and it.sh.has_text_frame else None
+    if tf is None or not tf.text.strip():
+        return it.y, it.y + it.h
+    got = _frame_text(it, tf)
+    if got is None:
+        return it.y, it.y + it.h
+    need = min(got[0] + got[1], it.h)
+    bp = tf._txBody.find(f"{{{A}}}bodyPr")
+    anchor = bp.get("anchor", "t") if bp is not None else "t"
+    top = it.y + (it.h - need) / 2 if anchor == "ctr" else it.y + it.h - need if anchor == "b" else it.y
+    return top, top + need
+
+
+def _strip_bottom(c: Item, kids: list[Item], theme: Theme) -> float | None:
+    """The bottom edge of a card's header strip (a filled band or heading on its top edge, nearly as wide as the
+    card, in a fill of its own), else ``None``: the card's label, not its content."""
+    own = _fill_rgb(c, theme)
+    tol = 2 * EMU_PT
+    bottoms = []
+    for k in kids:
+        if k.h <= 0 or abs(k.y - c.y) > tol or k.w < 0.8 * c.w:
+            continue
+        fill = _fill_rgb(k, theme)
+        if fill is None or (own is not None and fill[0] == own[0]):
+            continue
+        if k.name.startswith("Heading") or not (
+            getattr(k.sh, "has_text_frame", False) and k.sh.text_frame.text.strip()
+        ):
+            bottoms.append(k.y + k.h)
+    return max(bottoms, default=None)
+
+
+def hollow_facts(items: list[Item], theme: Theme | None = None) -> tuple[float, int] | None:
     """(mean fill, cards judged) of the text cards of a slide, else ``None``.
 
-    A card (``Card N``) is hollow when its content block (icon disc, heading, text: from the top edge of the
-    first to the bottom edge of the last, a text counted with the height of its lines) fills little of it.
-    A slide with a card holding a chart, table or picture is not judged (that card sets the height); cards
-    with a number (a run of ``NUMBER_PT`` or more) or text shrunk to fit (dense) are skipped; fewer than two
-    judged cards give ``None``."""
+    A card (``Card N``, ``Step N card``, a filled ``Iconlist N``) is read the way a viewer reads it: its drawn
+    lines wherever they sit in their frame, the icon disc, and a header strip (a band or heading in its own
+    fill on the top edge) as its label, not its content. With a strip the fill is the share of the area under it
+    that the content reaches, else the content block (first to last ink) over the card. A slide with a card
+    holding a chart, table or picture is not judged (that card sets the height); cards with a number (a run of
+    ``NUMBER_PT`` and ``NUMBER_RATIO`` x the smallest text in the card) or text shrunk to fit (dense) are
+    skipped; fewer than two judged cards give ``None``. Same rule as ``slidemark.fit.hollow_fill``."""
+    theme = theme or Theme(Presentation())
     cards = [i for i in items if CARD_NAME.match(i.name) and i.w > 0 and i.h > 0]
+    cards = [
+        c
+        for c in cards
+        if not c.name.startswith("Iconlist")
+        or _fill_rgb(c, theme) is not None
+        or _line_of(c.sh, theme)[0] is not None
+    ]
     cards = [c for c in cards if not any(o is not c and o.contains(c) for o in cards)]
     fills: list[float] = []
     for c in cards:
+        own = c.name.startswith("Iconlist")
         kids = [
             k
             for k in items
@@ -547,15 +594,33 @@ def hollow_facts(items: list[Item]) -> tuple[float, int] | None:
             for k in kids
         ):
             return None
-        framed = [k for k in kids if getattr(k.sh, "has_text_frame", False) and k.sh.has_text_frame]
-        texts = [k for k in framed if k.sh.text_frame.text.strip()]
+        framed = [k for k in [c, *kids] if getattr(k.sh, "has_text_frame", False) and k.sh.has_text_frame]
+        texts = [
+            k for k in (framed if own else [k for k in framed if k is not c]) if k.sh.text_frame.text.strip()
+        ]
         if not texts:
             continue
-        if any(_scale(k.sh.text_frame) < 0.99 or _largest_pt(k) >= NUMBER_PT for k in texts):
+        if any(_scale(k.sh.text_frame) < 0.99 for k in texts):
             continue
-        boxes = [_text_box(k, k.x, k.y, k.x + k.w, k.y + k.h) for k in kids]
-        top, bottom = min(b[1] for b in boxes), max(b[3] for b in boxes)
-        fills.append(min(max((bottom - top) / c.h, 0.0), 1.0))
+        sizes = [_largest_pt(k) for k in texts if not k.name.startswith("Heading") and _largest_pt(k) > 0]
+        if sizes and max(sizes) >= NUMBER_PT and (len(sizes) == 1 or max(sizes) >= NUMBER_RATIO * min(sizes)):
+            continue
+        strip = None if own else _strip_bottom(c, kids, theme)
+        if own:
+            kids = [
+                k
+                for k in kids
+                if not (getattr(k.sh, "has_text_frame", False) and k.sh.text_frame.text.strip())
+            ]
+        ink = [
+            _ink(k) for k in ([c] if own else []) + kids if strip is None or k.y + k.h > strip + 2 * EMU_PT
+        ]
+        if not ink:
+            continue
+        top, bottom = min(t[0] for t in ink), max(t[1] for t in ink)
+        span, whole = (bottom - strip, c.y + c.h - strip) if strip is not None else (bottom - top, c.h)
+        if whole > 0:
+            fills.append(min(max(span / whole, 0.0), 1.0))
     if len(fills) < 2:
         return None
     return sum(fills) / len(fills), len(fills)
@@ -869,7 +934,7 @@ def measure_slide(
             out["G-05"] = sp[
                 0
             ]  # only a failure is written: an even spread proves nothing about a cramped slide
-    if space and HOLLOW_MIN > 0 and (hc := hollow_facts(items)):
+    if space and HOLLOW_MIN > 0 and (hc := hollow_facts(items, theme)):
         facts.append(
             f"hollow cards: mean fill {hc[0]:.0%}"
             + (f" (weak < {HOLLOW_MIN:.0%})" if hc[0] < HOLLOW_MIN else "")

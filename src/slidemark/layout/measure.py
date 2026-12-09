@@ -553,6 +553,8 @@ def para_segments(
         )
         if size and r.exact and r.size and abs(r.size - size) > 1e-6:
             seg = (*seg, r.size / size)
+        elif r.emph and r.emph != 1.0:  # a derived key number: a fixed share of the paragraph's size
+            seg = (*seg, float(r.emph))
         out.append(seg)
     return out
 
@@ -716,6 +718,8 @@ def paragraphs_height(
                 pin_pt = sum(text_em(r.text, r.bold) * r.size for r in p.runs if r.exact and r.size)
                 n_big = min(lines, max(1, int(-(-pin_pt // max(wpt, 1.0)))))
                 extra = (big - size) * fac * n_big
+        if emph := max((r.emph for r in p.runs if r.emph and r.text.strip()), default=0.0):
+            extra += (emph - 1.0) * size * fac  # the line holding a key number is as tall as the number
         total_pt += lines * lh + extra + (size * gap if i > 0 else 0)
     return total_pt * EMU_PER_PT * SAFETY
 
