@@ -482,13 +482,20 @@ def _import_with(
     if (
         emph_off is not None
     ):  # keep the line only when the rebuilt deck would draw a number the source did not
+        where = header.index(emph_off)
         header.remove(emph_off)
         plain = assemble()
-        text = text if _would_emphasise(plain) else plain
-    if _would_repair_charts(
-        text
-    ):  # the source's own series colours are facts: the rebuild must not repair them
-        header.append("style: render.chart_series_fix=off")
+        if _would_emphasise(plain):
+            header.insert(where, emph_off)
+        else:
+            text = plain
+    if _would_repair_charts(text):  # the source's series colours are facts: the rebuild must not repair them
+        pin = "render.chart_series_fix=off"
+        at = [k for k, ln in enumerate(header) if ln.startswith("style: ")]
+        if at:  # one `style:` line, as a re-import of the rebuilt deck reads it back
+            header[at[-1]] += " " + pin
+        else:
+            header.append("style: " + pin)
         text = assemble()
     return text, diags
 
