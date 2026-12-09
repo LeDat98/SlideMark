@@ -194,7 +194,7 @@ def test_centred_kpi_cards_with_rule_and_stripe(tmp_path):
     _kpi_slide(prs)
     text = _import(prs, tmp_path)
     body = _body(text, 1)
-    assert "@kpi" in body
+    assert re.search(r"@(\d+ )?kpi", body)  # (the importer writes the count: `@4 kpi`)
     for tok in ("kpi.rule=#C9D2DE", "kpi.rule_w=1.7in"):
         assert tok in body, (tok, body)
     assert re.search(r"kpi\.stripe=(secondary|primary|#1F5FA8)", body) and re.search(
@@ -212,7 +212,7 @@ def test_kpi_cards_without_rule_or_stripe_state_neither(tmp_path):
     prs = _deck()
     _kpi_slide(prs, rule=False, stripe=False)
     body = _body(_import(prs, tmp_path), 1)
-    assert "@kpi" in body and "kpi.rule" not in body and "kpi.stripe" not in body
+    assert re.search(r"@(\d+ )?kpi", body) and "kpi.rule" not in body and "kpi.stripe" not in body
 
 
 def test_kpi_group_with_one_left_aligned_card_is_not_read(tmp_path):
