@@ -287,6 +287,9 @@ class LayoutTokens(BaseModel):
     card_tiles_fill: float = (
         0.6  # ... the text of such a card grows (under grow_max) until its content fills this share (0 = off)
     )
+    card_tiles_min: float = (
+        0.72  # ... a boxed card stops stretching when its content would fill less of it (0 = fill the body)
+    )
     card_content_centre_under: float = (
         0.8  # ... auto centres when the content fills less of the card's inner height
     )

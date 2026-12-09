@@ -280,7 +280,8 @@ def test_fit_line_names_the_anatomy_and_hollow_goes_away():
     line, _ = fit_line(ROW3, "tiles")
     assert "icon-top" not in line and "open" not in line.split("(")[-1]
     # the hollow info: tiles reports it, the anatomies do not (the stack fills the card / no box is drawn)
-    deck = parse(HEAD.format(style=theme_line("layout.light_cards=tiles")) + ROW3)
+    # (`card_tiles_min=0`: the cards run down the whole body, the geometry the hollow info is about)
+    deck = parse(HEAD.format(style=theme_line("layout.light_cards=tiles layout.card_tiles_min=0")) + ROW3)
     theme, _ = deck_theme(deck, ".")
     placed = [layout_slide(s, deck, theme, i) for i, s in enumerate(deck.slides)]
     _, diags = fit_report(deck, placed, theme)

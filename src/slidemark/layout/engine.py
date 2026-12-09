@@ -5799,6 +5799,10 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
                     *_slide_back(deck, slide, index, theme),
                 )
             )
+            if not any(
+                isinstance(p.element, Container) and p.element.attrs.get("_anatomy") for p in final_ctx.out
+            ):  # still boxed tiles: `layout.card_tiles_min` stops a card stretching around little content
+                final_ctx.out = tiles(final_ctx.out, fit_body, ctx.lt, None, grow=False, cap=True)
         final_ctx.out = _valign_cards(final_ctx.out)
         final_ctx.out = _restore_pins(
             final_ctx.out

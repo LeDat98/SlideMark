@@ -586,7 +586,9 @@ def flat_emph(p: Paragraph, style: Style, wpt: float, size: float, mono: bool = 
     # only a paragraph that wraps even at the text size is flattened (one that needs the extra width stays)
     slack = 1.0 + _tok.cjk_phrase_slack  # the width model runs a little wide: a borderline line stays scaled
     if count_lines(para_segments(flat, bold, mono, tf), wpt * slack, size, style.font, 0.0) < 2:
-        return p
+        # one line at the text size: the number keeps its scale unless the scale itself makes the line wrap
+        if count_lines(para_segments(p, bold, mono, tf), wpt, size, style.font, 0.0) < 2:
+            return p
     return flat
 
 
