@@ -15,7 +15,8 @@ from slidemark.layout.css import CssIndex, compile_selector
 from slidemark.parser import parse
 from slidemark.theme import get_theme
 
-HEAD = "theme: none\ncolors: bg=#FFFFFF fg=#222222 primary=#2255CC\n\n"
+# (`light_cards=tiles`: the decks without a CSS fence that these tests compare with keep their boxes too)
+HEAD = "theme: none\ncolors: bg=#FFFFFF fg=#222222 primary=#2255CC\nstyle: layout.light_cards=tiles\n\n"
 EMU_PT = 12700
 
 

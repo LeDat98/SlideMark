@@ -1370,6 +1370,32 @@ def _line_stated(ctx: _Ctx, c: Container, own: Style) -> bool:
     return ctx.theme.card_line_set and "plain" not in c.classes
 
 
+_BOX_LOOK = (
+    "fill line line_width radius shadow opacity padding line_dash "
+    "padding_top padding_right padding_bottom padding_left border_top border_right border_bottom border_left"
+).split()
+
+
+def _card_look_stated(ctx: _Ctx, deck: Deck) -> bool:
+    """Did the deck ask for the look of its card boxes (a ``card.*`` token, ``{fill=}`` / ``{line=}`` on a
+    box, a class with a box look such as ``.hero``, any CSS)? Then the box is what the author designed:
+    ``layout.light_cards`` keeps it."""
+    if any(r.line != -1 for r in (*deck.css, *ctx.slide.css)):  # (-1: the engine's own ink rules)
+        return True  # a deck with CSS lays out and styles its boxes itself
+    if ctx.theme.card_line_set or any(k.startswith("classes.card.") for k in deck.tokens):
+        return True
+    for p in ctx.out:
+        c = p.element
+        if not isinstance(c, Container):
+            continue
+        own = [n for n in c.classes if n not in ("card", "plain", "focal")]
+        looks = [c.style, *(ctx.theme.classes.get(n) for n in own)]
+        for st in looks:
+            if st is not None and any(getattr(st, k, None) not in (None, False) for k in _BOX_LOOK):
+                return True
+    return False
+
+
 def _own_fill(ctx: _Ctx, c: Container) -> str | None:
     """The fill the author gave this box itself (``{fill=}``, a CSS rule), not one of the card class."""
     return (c.style.fill if c.style is not None else None) or ctx.css.own(c).fill
@@ -5789,16 +5815,17 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
                 lambda e: _explicit_size(final_ctx, e),
                 grow=not final_ctx.css.active,
             )  # `layout.card_tiles`
-            final_ctx.out = (
-                light_cards(  # `layout.light_cards=icon-top|open`: the other anatomies of light cards
-                    final_ctx.out,
-                    fit_body,
-                    ctx.lt,
-                    theme,
-                    lambda e: _explicit_size(final_ctx, e),
-                    *_slide_back(deck, slide, index, theme),
+            if not _card_look_stated(final_ctx, deck):  # a box look the deck asked for is drawn
+                final_ctx.out = (
+                    light_cards(  # `layout.light_cards=icon-top|open`: the other anatomies of light cards
+                        final_ctx.out,
+                        fit_body,
+                        ctx.lt,
+                        theme,
+                        lambda e: _explicit_size(final_ctx, e),
+                        *_slide_back(deck, slide, index, theme),
+                    )
                 )
-            )
             if not any(
                 isinstance(p.element, Container) and p.element.attrs.get("_anatomy") for p in final_ctx.out
             ):  # still boxed tiles: `layout.card_tiles_min` stops a card stretching around little content

@@ -353,3 +353,24 @@ def test_open_steps_join_their_discs_with_arrows_and_raise_no_connector_warning(
 
     names = [s.name for s in Presentation(tmp_path / "s.pptx").slides[0].shapes]
     assert sum(n == "Step arrow" for n in names) == 2 and not any(n == "Column rule" for n in names)
+
+
+def test_a_box_look_the_deck_asked_for_keeps_the_box():
+    """`{fill=}` on a card, a `card.*` token, a class with a box look or any CSS fence: the author designed
+    the box, so the open anatomy does not drop it."""
+    for extra, body in (
+        ("", ROW3.replace("## Plan {icon=list}", "## Plan {icon=list fill=#EEF2FF}")),
+        (" card.fill=#EEF2FF", ROW3),
+        (' card.border="1pt #223344"', ROW3),
+    ):
+        deck = parse(HEAD.format(style=theme_line("layout.light_cards=open" + extra)) + body)
+        theme, _ = deck_theme(deck, ".")
+        out = layout_slide(deck.slides[0], deck, theme, 0)
+        cs = [p for p in out if isinstance(p.element, Container)]
+        assert cs and not any(p.element.attrs.get("_anatomy") for p in cs), extra or "fill="
+        assert any(p.style.fill not in (None, "transparent") or p.style.line for p in cs)
+    css = "```css\\n.box {border-left: 4px solid #CC0000}\\n```\\n"
+    deck = parse(HEAD.format(style=theme_line("layout.light_cards=open")) + css + ROW3)
+    theme, _ = deck_theme(deck, ".")
+    out = layout_slide(deck.slides[0], deck, theme, 0)
+    assert not any(p.element.attrs.get("_anatomy") for p in out if isinstance(p.element, Container))
