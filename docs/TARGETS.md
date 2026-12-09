@@ -57,6 +57,20 @@ Why these numbers (transcripts of 2026-12-09):
 - Quality and cost pull against each other: every fix round is a call. The design therefore has to be right in the
   first build: defaults and SKILL.md carry it, warnings are the fallback.
 
+**Measured 2026-12-09 after wave 5** (`bench/rubric/runs/2026-12-09-m1/README.md`; t5 / t4, medians of 3 author
+runs): PQ1 64 / 58 (no), PQ2 5 / 4 capped (no / yes), PQ3 3.22 / 2.89, both G-05 (no), PQ4 +1 / +2 (no), PC1 65% /
+101% (yes / no), PC2 4 / 5 calls (yes), PC3 40% / 54% (yes / no), PC4 20.8k characters, 6,589 tokens (characters
+yes, tokens no), PL1 43.3 s / 41.7 s = 53% / 77% (no), PL2 unchanged (yes). Cost moved on t5 only, quality did not
+move. What blocks each axis, from the judges' evidence and the transcripts:
+- **Quality:** seven of nine capped slides are G-05 = 2 on light cards ("hollow") and KPI rows ("floats"); the level
+  follows the slide's form, not ink density (three card geometries judged, none above 3). Number emphasis broke
+  '12か月間' and cost a polish gate. Wave 6: KPI rows fill the body with one size per role; light cards become
+  figures (icon-disc stack or open columns), chosen by a small judged panel.
+- **Cost and time:** every fix round came from a warning the tool can prevent (chart colours, a label value with a
+  space, an unused `palette=`, `@vs` plus a list) or from the author restructuring sparse slides after the look.
+  A run with no fix round is 3 calls and about 62k units (48% / 68% of python-pptx). Wall time is noisy between
+  sessions (same calls, 38-44 s), so PL1 is judged on its share of python-pptx measured in the same session.
+
 - [ ] M1 reached on all ten rows (measurement: `bench/rubric/runs/<date>/README.md`)
 - [ ] Final reached on all ten rows
 
