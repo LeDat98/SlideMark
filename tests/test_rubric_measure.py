@@ -216,7 +216,8 @@ def test_pale_series_lint_on_editorial(tmp_path):
     src.write_text(_chart_md("editorial"), encoding="utf-8")
     r = build(src, tmp_path / "d.pptx")
     assert not [d for d in r.diagnostics if d.rule == "contrast"]  # the preset passes
-    src.write_text(_chart_md("editorial", " colors=#8794AB;#C2C9D6"), encoding="utf-8")
+    pale = _chart_md("editorial", " colors=#8794AB;#C2C9D6")  # the lint itself: the build's repair is off
+    src.write_text("style: render.chart_series_fix=off\n" + pale, encoding="utf-8")
     r = build(src, tmp_path / "d.pptx")
     hits = [d for d in r.diagnostics if d.rule == "contrast" and "series" in d.message]
     assert hits and "non-text contrast" in hits[0].message
@@ -237,6 +238,7 @@ def test_lint_is_off_where_the_token_is_zero(tmp_path):
 def test_pale_pie_slice_is_measured_against_the_page(tmp_path):
     src = tmp_path / "d.md"
     src.write_text(
+        "style: render.chart_series_fix=off\n\n"  # the measure must see the pale slice as written
         "# Split\n\n```pie {labels=percent colors=#14304A,#1F7A74,#DDE3E7}\n"
         ",Share\nA,50\nB,30\nその他,20\n```\n",
         encoding="utf-8",

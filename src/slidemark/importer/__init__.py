@@ -485,7 +485,37 @@ def _import_with(
         header.remove(emph_off)
         plain = assemble()
         text = text if _would_emphasise(plain) else plain
+    if _would_repair_charts(
+        text
+    ):  # the source's own series colours are facts: the rebuild must not repair them
+        header.append("style: render.chart_series_fix=off")
+        text = assemble()
     return text, diags
+
+
+def _would_repair_charts(text: str) -> bool:
+    """True when building ``text`` redraws a chart colour for contrast (`render.chart_series_fix`)."""
+    if "```" not in text:
+        return False
+    try:
+        from ..build import deck_theme
+        from ..ir import Chart
+        from ..layout import layout_slide
+        from ..lint import lint_deck
+        from ..parser import parse
+
+        def has_chart(els: list) -> bool:
+            return any(isinstance(e, Chart) or has_chart(getattr(e, "children", None) or []) for e in els)
+
+        deck = parse(text)
+        deck.slides = [s for s in deck.slides if has_chart(s.elements)]
+        if not deck.slides:
+            return False
+        theme, _ = deck_theme(deck, ".")
+        placed = [layout_slide(s, deck, theme, i) for i, s in enumerate(deck.slides)]
+        return any(d.rule == "chart-colors" for d in lint_deck(deck, placed, theme))
+    except Exception:
+        return False
 
 
 def _would_emphasise(text: str) -> bool:
