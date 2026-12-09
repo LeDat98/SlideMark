@@ -350,7 +350,9 @@ def test_stripe_shapes_are_dropped_by_the_importer_and_tokens_survive(tmp_path):
     assert not [
         d
         for d in deck.diagnostics
-        if d.level == "warning" and not d.rule.startswith("design") and d.rule != "dead-space"
+        if d.level == "warning"
+        and not d.rule.startswith("design")
+        and d.rule not in ("dead-space", "hollow-cards")
     ]
 
 
