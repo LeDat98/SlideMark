@@ -174,7 +174,7 @@ def test_four_kpi_cards_fit_one_row_when_the_numbers_stay_big(tmp_path):
     src = "# T\n@kpi\n" + "".join(
         f"## K{k} {{.kpi}}\n{v}\n" for k, v in enumerate(("12%", "34%", "56%", "78%", "90%"))
     )
-    slide = _slide(tmp_path, src)
+    slide = _slide(tmp_path, "style: layout.kpi_fill=off\n" + src)
     cards = _card_boxes(slide)
     assert len(cards) == 5 and len({c.top for c in cards}) == 1  # short numbers: five across
 

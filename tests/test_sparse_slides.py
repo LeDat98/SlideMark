@@ -149,8 +149,8 @@ def test_dense_kpi_cards_taller_than_before():
 
 
 def test_kpi_cards_alone_grow():
-    before, _, _ = lay(VI, 2, sparse_left_max=0.0, kpi_lone=False)
-    after, _, _ = lay(VI, 2, kpi_lone=False)
+    before, _, _ = lay(VI, 2, sparse_left_max=0.0, kpi_lone=False, kpi_fill="off")
+    after, _, _ = lay(VI, 2, kpi_lone=False, kpi_fill="off")
     h0 = max(c.h for c in cards(before))
     h1 = max(c.h for c in cards(after))
     assert h1 >= 1.15 * h0 * 0.99

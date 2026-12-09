@@ -248,3 +248,11 @@ def test_cjk_two_by_two_has_two_rows_and_every_number_fits_its_column():
             pt = para.style.font_size * p.font_scale
             assert len(p.element.paragraphs) == 1
             assert len(para.plain) * pt * 1.0 <= p.w / 12700  # full-width ~ 1em per char fits on one line
+
+
+def test_style_token_off_reaches_the_literal_field():
+    from slidemark.template import deck_theme
+
+    deck = parse("theme: jp-business\nstyle: layout.kpi_fill=off\n\n# t\n- a\n")
+    theme, diags = deck_theme(deck, ".")
+    assert theme.layout.kpi_fill == "off" and not diags
