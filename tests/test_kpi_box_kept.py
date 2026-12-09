@@ -1,5 +1,5 @@
 """`layout.kpi_fill=open` (the default) draws lone `.kpi` cards without a box, but a box look the deck asked
-for (a token, `{fill=}`, a class with a box look, CSS) is the author's design: the box stays, laid out as grow."""
+for (a token, `{fill=}`, a class with a box look, CSS) is the author's design: the box stays (as grow)."""
 
 from __future__ import annotations
 
