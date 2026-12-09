@@ -419,9 +419,10 @@ def test_steps_with_icons_fill_the_body_like_steps_without(tmp_path):
         "## Thử nghiệm {icon=bolt}\n- Dùng trợ lý AI có sẵn\n"
         "## Mở rộng {icon=rocket}\n- Nhân rộng cách làm tốt\n"
     )
-    deck, prs = make(tmp_path, sparse)
+    tiles = HEAD + "style: layout.light_cards=tiles\n"  # the arrow carries the icon (the open look: discs)
+    deck, prs = make(tmp_path, sparse, tiles)
     plain = re.sub(r" \{icon=\w+\}", "", sparse)
-    _d2, prs2 = make(tmp_path, plain, name="p")
+    _d2, prs2 = make(tmp_path, plain, tiles, name="p")
     card = lambda p: one(p, 0, "Step 1 card")  # noqa: E731
     assert card(prs).height > 914400 * 1.5, card(prs).height  # grew with the body, not left at its content
     assert abs(card(prs).height - card(prs2).height) < 914400 * 0.2
@@ -973,9 +974,13 @@ def _iconlist_extent(prs) -> tuple[float, float, float]:
 
 
 def test_iconlist_fill_spaces_the_items_over_the_body_and_grows_the_discs(tmp_path):
-    on, prs_on = make(tmp_path, ICONLIST6.format(attrs=""), HEAD + DISC, "on")
+    tiles = "style: icon.disc=secondary layout.light_cards=tiles\n"  # the compact look is the baseline
+    on, prs_on = make(tmp_path, ICONLIST6.format(attrs=""), HEAD + tiles, "on")
     off, prs_off = make(
-        tmp_path, ICONLIST6.format(attrs=""), HEAD + DISC + "style: iconlist.fill=off\n", "off"
+        tmp_path,
+        ICONLIST6.format(attrs=""),
+        HEAD + tiles.replace("layout", "iconlist.fill=off layout"),
+        "off",
     )
     top_on, bot_on, d_on = _iconlist_extent(prs_on)
     top_off, bot_off, d_off = _iconlist_extent(prs_off)

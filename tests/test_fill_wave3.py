@@ -109,8 +109,8 @@ def test_iconlist_title_and_text_max_tokens():
 
 
 def test_iconlist_fill_off_keeps_the_compact_look():
-    on, _, _ = iconlist()
-    off, _, _ = iconlist("iconlist.fill=off")
+    on, _, _ = iconlist(light_cards="tiles")  # (the open list spreads its rows whatever fill says)
+    off, _, _ = iconlist("iconlist.fill=off", light_cards="tiles")
     assert max(p.h for p in texts(off, "body")) < max(p.h for p in texts(on, "body"))
 
 
