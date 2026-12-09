@@ -1,0 +1,3225 @@
+{
+ "deck": "deck Q",
+ "judge": "claude-opus-5-5",
+ "date": "2026-12-09",
+ "slides": [
+  {
+   "slide": 9,
+   "topic": "process-flow",
+   "message": "An AI agent runs a four-step loop: observe, plan, act, evaluate.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title claim; the loop with labelled steps proves it"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "true cycle with curved arrows around a centre label"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "centre label and four icon nodes give a clear entry"
+      },
+      {
+       "sign": "-",
+       "text": "four nodes equal weight"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "nodes symmetric on a circle; labels outside on both sides"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "balanced, generous space around the loop"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "three sizes, clear steps"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one short phrase per step"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "single dark teal family"
+      },
+      {
+       "sign": "-",
+       "text": "colour carries no meaning"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "dark text on white, white icons on dark teal"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "icons and centre label only"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "loop read in three seconds"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "arrows and labels clear of nodes"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one icon family, one arrow style"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-PROC-01",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "numbers 1-4 with clockwise arrows; loop marked as loop"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "parallel names, one line of detail each"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "four steps"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "curved arrows join neighbours without crossing"
+      },
+      {
+       "sign": "-",
+       "text": "ends stop short of nodes"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-05",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "single actor"
+      },
+      {
+       "sign": "-",
+       "text": "no loop output shown"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "topic": "framing",
+   "message": "This deck is an AI overview, from foundations to applications, for beginners.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title and subtitle give topic and audience"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title, subtitle and a network motif suit a cover"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "large white serif title, smaller subtitle"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "left edge shared"
+      },
+      {
+       "sign": "-",
+       "text": "subtitle sits tight under the title with no gap"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "network drawing balances the text block"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "two sizes"
+      },
+      {
+       "sign": "-",
+       "text": "title breaks leaving \"ứng dụng\" on line two, subtitle crowded"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "minimal words"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "teal nodes, one orange node as accent"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "white on dark teal"
+      },
+      {
+       "sign": "-",
+       "text": "thin network lines faint (decorative)"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "single orange accent"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "topic in one look"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "no defects"
+      },
+      {
+       "sign": "-",
+       "text": "tight title-subtitle spacing"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "network motif fits an AI topic"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-FRAME-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear title over subtitle"
+      },
+      {
+       "sign": "-",
+       "text": "no meta level"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-02",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "no presenter, organisation or date"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "not an agenda"
+      },
+      {
+       "sign": "-",
+       "text": "no summary needed or given"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one network anchor; echoed by the closing dots"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "topic": "system-diagram",
+   "message": "AI contains machine learning, which contains deep learning.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title claim; labelled nested circles prove it"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "containment as concentric circles with labels plus a key list"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "diagram on the right and list on the left both readable; title first"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "list items aligned with icons on one column"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "two halves balanced"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear heading/body scale"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short definitions"
+      },
+      {
+       "sign": "-",
+       "text": "layer names repeated in list and diagram"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "tints deepen toward the inner layer"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "text contrast fine"
+      },
+      {
+       "sign": "-",
+       "text": "pale outer circle barely separates from white"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "no decoration beyond icons"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "nesting clear at once"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "no clipping"
+      },
+      {
+       "sign": "-",
+       "text": "outer label spills past the outer circle's edge"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent icons and palette"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-SYS-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "containment shows part-of with labels inside"
+      }
+     ]
+    },
+    {
+     "id": "T-SYS-02",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "depth by tint"
+      },
+      {
+       "sign": "-",
+       "text": "no focal layer"
+      }
+     ]
+    },
+    {
+     "id": "T-SYS-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "labels readable"
+      },
+      {
+       "sign": "-",
+       "text": "outer label crosses the circle edge"
+      }
+     ]
+    },
+    {
+     "id": "T-SYS-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "no connectors needed; nothing stray"
+      }
+     ]
+    },
+    {
+     "id": "T-SYS-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "exactly the three named parts"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 13,
+   "topic": "comparison",
+   "message": "Four ways to put AI into a product rise in complexity like a staircase; start simple.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "subtitle gives the advice"
+      },
+      {
+       "sign": "-",
+       "text": "title is a count label"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "staircase height encodes complexity"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "staircase reads left to right"
+      },
+      {
+       "sign": "-",
+       "text": "darkest, tallest block draws the eye to the option the subtitle advises against"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "equal widths and gaps; text inset consistent"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "staircase fills the body; empty top-left is part of the shape"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "name/body scale clear"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short"
+      },
+      {
+       "sign": "-",
+       "text": "\"Độ phức tạp:\" repeated where height already shows it"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "sequential tints encode complexity"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "dark on light and white on dark blocks both readable"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "single sequential scale"
+      },
+      {
+       "sign": "-",
+       "text": "strongest emphasis on the least recommended option"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "rising complexity read at once"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent shapes and palette"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-CMP-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "name, level, use in same order per option"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-02",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "subtitle recommends starting simple"
+      },
+      {
+       "sign": "-",
+       "text": "no option highlighted as the choice"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "equal widths; height differences encode data"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "height plus words state level"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "four items"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 11,
+   "topic": "data-table",
+   "message": "AI is used across five industries, each with a typical use and value.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "callout gives a takeaway"
+      },
+      {
+       "sign": "-",
+       "text": "title and callout state different points"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "table suits lookup"
+      },
+      {
+       "sign": "-",
+       "text": "text-only, no figure for value"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "header and callout stand out"
+      },
+      {
+       "sign": "-",
+       "text": "no key row"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "columns aligned; callout full width"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "body filled"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent sizes"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short cells"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "dark teal and pale zebra only"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "restrained"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "topic clear"
+      },
+      {
+       "sign": "-",
+       "text": "point needs reading the callout"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "no clipping"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-TABLE-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "five rows by three columns, readable"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-02",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "text left-aligned"
+      },
+      {
+       "sign": "-",
+       "text": "no numbers or units"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "distinct header and zebra"
+      },
+      {
+       "sign": "-",
+       "text": "full grid with vertical rules"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "header clear"
+      },
+      {
+       "sign": "-",
+       "text": "no key row; first column not set apart"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "every column headed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 12,
+   "topic": "comparison",
+   "message": "AI brings benefits and risks, so use it with human checks.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title claim; columns and callout support it"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "side by side with plus/minus markers"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "coloured headers"
+      },
+      {
+       "sign": "-",
+       "text": "two halves equal and callout far below"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "aligned columns"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "empty bands above and below the cards; card bottoms empty"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear sizes"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short phrases"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "teal benefit, orange risk, backed by + and - symbols"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "body text high"
+      },
+      {
+       "sign": "-",
+       "text": "dark header text and symbols on mid teal near 4.5:1"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "markers only"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "point lands quickly"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "serif heads and sans body consistent with deck"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-CMP-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "three points each"
+      },
+      {
+       "sign": "-",
+       "text": "not paired counterparts"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "callout states the verdict"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "equal widths"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "plus/minus marks with text"
+      },
+      {
+       "sign": "-",
+       "text": "nothing quantified"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "two items"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "topic": "comparison",
+   "message": "Transformer (2017) replaced sequential RNN/LSTM reading with attention.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title claim; vs pair and callout support it"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "before/after pair with a vs marker"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "heavy border marks the new side"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "columns equal"
+      },
+      {
+       "sign": "-",
+       "text": "card headings and bullets tight to card edges"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "empty band between cards and callout; card bottoms empty"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear sizes"
+      },
+      {
+       "sign": "-",
+       "text": "awkward wrap \"Nhìn toàn câu cùng / lúc\" while other lines fit"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short phrases"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "restrained, border for emphasis"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "emphasis only on the new side"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "before/after clear"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "bullet text runs up to the right border of the after card; header touches top padding"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-CMP-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "three paired points"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "emphasised after card and callout agree"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "equal widths"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-04",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "no figures"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-05",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "two items as before/after"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 15,
+   "topic": "framing",
+   "message": "AI's value comes from how it is used: pick one problem, test for 4 weeks, then decide.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "claim plus concrete ask"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title/subtitle with motif"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title then subtitle"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "left edge shared"
+      },
+      {
+       "sign": "-",
+       "text": "subtitle crammed under the title"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "dot grid balances the text"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "two sizes"
+      },
+      {
+       "sign": "-",
+       "text": "title wraps with short second line"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "minimal words with a number"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one orange dot accent"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "white on dark teal"
+      },
+      {
+       "sign": "-",
+       "text": "faint dots (decorative)"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "single accent"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "lands at once"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      },
+      {
+       "sign": "-",
+       "text": "tight spacing title-subtitle"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "echoes the cover motif"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-FRAME-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one message, clear hierarchy"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-02",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "next step given"
+      },
+      {
+       "sign": "-",
+       "text": "no owner, date or contact"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "not a summary"
+      },
+      {
+       "sign": "-",
+       "text": "no recap"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "dot grid and orange accent match the cover"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 10,
+   "topic": "process-flow",
+   "message": "RAG answers in four steps, retrieving from an internal document store first.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title claim; flow and callout support it"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "icon nodes with arrows and a store branch"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title first"
+      },
+      {
+       "sign": "-",
+       "text": "five equal dark nodes, no focal step"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "nodes on one baseline; labels centred under nodes"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "well filled, even gaps"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear scale"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short text"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "single teal"
+      },
+      {
+       "sign": "-",
+       "text": "no colour meaning"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "quiet"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "flow read quickly"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "arrows attach cleanly"
+      },
+      {
+       "sign": "-",
+       "text": "store link has no arrowhead"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one icon family"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-PROC-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "arrows left to right, start and end clear"
+      },
+      {
+       "sign": "-",
+       "text": "steps not numbered"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "parallel names and two-line details"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "four steps plus input"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "straight, attached arrows"
+      },
+      {
+       "sign": "-",
+       "text": "store connector undirected"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-05",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "store shown as source"
+      },
+      {
+       "sign": "-",
+       "text": "no output artefact"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 14,
+   "topic": "process-flow",
+   "message": "Adoption runs in four phases: pilot, expand, standardise, optimise.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "four ordered phases"
+      },
+      {
+       "sign": "-",
+       "text": "title is a topic label"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "chevrons show order"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "chevrons strong"
+      },
+      {
+       "sign": "-",
+       "text": "four equal"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "chevrons and cards share columns"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "cards hollow: bullets float mid-card with large empty top and bottom"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear scale"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short phrases"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "restrained"
+      },
+      {
+       "sign": "-",
+       "text": "no colour meaning"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "white on dark chevrons"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "quiet"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "order clear"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent with slide 7"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-PROC-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "numbered chevrons left to right"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "parallel two bullets each"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "four phases"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "chevrons carry direction; no loose connectors"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-05",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "no timing or owners on a roadmap"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "topic": "text-message",
+   "message": "One multimodal model handles text, images, audio and video.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title claim"
+      },
+      {
+       "sign": "-",
+       "text": "cards do not show the single model"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "2x2 for parallel items"
+      },
+      {
+       "sign": "-",
+       "text": "generic grid"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "icons lead"
+      },
+      {
+       "sign": "-",
+       "text": "four equal cards"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "equal cards and gaps"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "cards filled"
+      },
+      {
+       "sign": "-",
+       "text": "empty band below the grid"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear scale"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short phrases"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one teal accent for icons"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "icons only"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "topic clear"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "icon family consistent"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-TEXT-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title claim"
+      },
+      {
+       "sign": "-",
+       "text": "body does not support \"one model\""
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "four items, one or two lines"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "parallel"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "named tasks"
+      },
+      {
+       "sign": "-",
+       "text": "no numbers"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-05",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "list fits"
+      },
+      {
+       "sign": "-",
+       "text": "hub diagram would show the claim"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "topic": "timeline-roadmap",
+   "message": "Five milestones from 1956 to 2022 each widened what AI can do, with 2022 as today's turning point.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title and callout claim; events back it"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "proportional axis with flagged breaks shows the acceleration"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange 2022 is the focal point"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "labels centred on markers"
+      },
+      {
+       "sign": "-",
+       "text": "label tops staggered (2012 above 2022)"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "axis spans the width; labels fill both sides"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear scale"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short phrases"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange only on the latest milestone"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "emphasis once"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "sequence and focal year clear"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "no overlap"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-TIME-01",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "true-to-scale spacing with axis breaks flagged"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "numbered markers at their years with stems to labels"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "single stream"
+      },
+      {
+       "sign": "-",
+       "text": "no eras grouped"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "2022 emphasised; five items"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-05",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "history"
+      },
+      {
+       "sign": "-",
+       "text": "no today marker"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "topic": "process-flow",
+   "message": "An LLM generates text one token at a time in four steps, repeated.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title claim; steps and callout support it"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "numbered chevrons over step cards"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "chevrons strong"
+      },
+      {
+       "sign": "-",
+       "text": "four equal steps"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "equal columns"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "cards well filled"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear scale"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short details"
+      },
+      {
+       "sign": "-",
+       "text": "chevron numbers repeat \"Bước N\""
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "teal icons, dark chevrons"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "restrained"
+      },
+      {
+       "sign": "-",
+       "text": "icons decorative"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "flow clear"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-PROC-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "numbered chevrons left to right"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "parallel names"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "four steps"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "chevrons carry direction"
+      }
+     ]
+    },
+    {
+     "id": "T-PROC-05",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "callout states the repeat"
+      },
+      {
+       "sign": "-",
+       "text": "loop not drawn"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "topic": "comparison",
+   "message": "Machines learn in three ways: supervised, unsupervised and reinforcement.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "three types clear"
+      },
+      {
+       "sign": "-",
+       "text": "title is a topic count"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "rows with icon, definition, example"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "bold names"
+      },
+      {
+       "sign": "-",
+       "text": "three equal rows"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "rows aligned"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "rows fill height"
+      },
+      {
+       "sign": "-",
+       "text": "right third of each row empty"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear scale"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short text"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one teal"
+      },
+      {
+       "sign": "-",
+       "text": "no meaning"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "restrained"
+      },
+      {
+       "sign": "-",
+       "text": "icons decorative"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "read fast"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      },
+      {
+       "sign": "-",
+       "text": "last card close to footer"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-CMP-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "definition then example each"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-02",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "no verdict or so-what"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "equal rows"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "examples"
+      },
+      {
+       "sign": "-",
+       "text": "no numbers"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "three items"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "topic": "framing",
+   "message": "The deck covers five sections: foundations, technology, systems, practice, roadmap.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "agenda clear"
+      },
+      {
+       "sign": "-",
+       "text": "title is a label"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "icon list suits agenda"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "bold section names over descriptions"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "icons and text aligned"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "right half of the body empty; list crammed to the left"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear scale"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one teal"
+      },
+      {
+       "sign": "-",
+       "text": "no meaning"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "restrained"
+      },
+      {
+       "sign": "-",
+       "text": "icons decorative"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "structure clear"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "no clipping"
+      },
+      {
+       "sign": "-",
+       "text": "last item crowds the footer"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    },
+    {
+     "id": "T-FRAME-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one idea, clear hierarchy"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-02",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "sections listed"
+      },
+      {
+       "sign": "-",
+       "text": "items not numbered"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "five parallel items in deck order"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "plain"
+      },
+      {
+       "sign": "-",
+       "text": "five decorative icons"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "deck_kpis": [
+  {
+   "id": "D-01",
+   "level": 3,
+   "evidence": [
+    {
+     "sign": "+",
+     "text": "cover, agenda and closing ask frame the story"
+    },
+    {
+     "sign": "-",
+     "text": "about 40% of titles are topic labels (2, 5, 8, 11, 13, 14)"
+    }
+   ]
+  },
+  {
+   "id": "D-02",
+   "level": 4,
+   "evidence": [
+    {
+     "sign": "+",
+     "text": "title, footer and page number fixed; same serif/sans pairing"
+    },
+    {
+     "sign": "-",
+     "text": "card styles vary (filled, outlined, tinted)"
+    }
+   ]
+  },
+  {
+   "id": "D-03",
+   "level": 4,
+   "evidence": [
+    {
+     "sign": "+",
+     "text": "cycle, nested circles, staircase, scaled timeline, table, vs pair, icon flow"
+    },
+    {
+     "sign": "-",
+     "text": "chevron layout repeated on 7 and 14"
+    }
+   ]
+  },
+  {
+   "id": "D-04",
+   "level": 3,
+   "evidence": [
+    {
+     "sign": "+",
+     "text": "cover, agenda and closing present"
+    },
+    {
+     "sign": "-",
+     "text": "no section dividers for five sections; closing has no owner"
+    }
+   ]
+  },
+  {
+   "id": "D-05",
+   "level": 4,
+   "evidence": [
+    {
+     "sign": "+",
+     "text": "large type and light density suit a presented beginner deck"
+    }
+   ]
+  }
+ ]
+}

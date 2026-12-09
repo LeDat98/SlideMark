@@ -108,6 +108,24 @@ báo `attr-ignored` kèm dạng đúng. Mục tiêu AC7–AC9 (≤ 5 lần gọi
 Toàn bộ thiết kế mà agent python-pptx tự viết (64 quyết định) nêu lại được trong SlideMark với 43% token
 (`bench/lengthbench/t2/slidemark-ported/REPORT.md`, `docs/DESIGN_COVERAGE.md`).
 
+### Đo lại ngày 2026-12-09: chi phí, tốc độ và chất lượng (2 đề 15 slide)
+
+Cùng agent (Sonnet), cùng lời nhắc (`docs/AGENT_COST.md` phụ lục A), mỗi bên chạy 1 lần trên hai đề mở: t5 (tiếng
+Việt) và t4 (tiếng Nhật dày đặc, họp hội đồng quản trị). Chất lượng chấm bằng rubric (`docs/DESIGN_RUBRIC.md`):
+giám khảo Opus chấm mù 3 lượt, không biết deck nào làm bằng cách nào. Chi tiết:
+[bench/rubric/runs/2026-12-09/README.md](bench/rubric/runs/2026-12-09/README.md).
+
+| Đề | Cách làm | Lần gọi model | Token output | Chi phí quy đổi | Thời gian | Điểm rubric (khoảng) | Slide bị chặn điểm |
+|---|---|---|---|---|---|---|---|
+| t5 (vi) | SlideMark | 7 | 5,5k | 150,6k | 39 s | 66 (64-68) | 3 / 15 |
+| t5 (vi) | python-pptx | 5 | 12,0k | 157,0k | 82 s | 63 (62-64) | 7 / 15 |
+| t4 (ja) | SlideMark | 5 | 4,3k | 123,6k | 37 s | 57 (56-59) | 7 / 15 |
+| t4 (ja) | python-pptx | 4 | 8,2k | 120,5k | 54 s | 56 (54-57) | 11 / 15 |
+
+Kết luận lần đo này: token output bằng 46-53% và thời gian bằng 47-69% so với python-pptx; chi phí quy đổi gần
+ngang nhau (96-103%); chất lượng ngang nhau trong mức nhiễu của cách chấm (hơn 1-3 điểm), cả hai đều ở mức
+"Acceptable" và chưa đạt mục tiêu 75. Mỗi bên mới chạy một lần nên chưa biết độ dao động giữa các lần chạy.
+
 ## Ảnh slide mẫu (cập nhật hằng ngày)
 
 <!-- gallery:start -->

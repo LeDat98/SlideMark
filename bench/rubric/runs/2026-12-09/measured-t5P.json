@@ -1,0 +1,81 @@
+{
+ "slides": {
+  "1": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "2": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "3": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "4": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "5": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "6": {
+   "G-06": 3,
+   "G-09": 2
+  },
+  "7": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "8": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "9": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "10": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "11": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "12": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "13": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "14": {
+   "G-06": 3,
+   "G-09": 2
+  },
+  "15": {
+   "G-06": 3,
+   "G-09": 3
+  }
+ },
+ "facts": {
+  "1": "title 54 pt; min body 26 pt (floor 14); min text contrast 11.6:1 ('TextBox 4' 'Tổng quan cho ngườ')",
+  "2": "title 30 pt; min body 19 pt (floor 14); min node 26 pt (floor 10); min footnote 11 pt (floor 8); min text contrast 5.7:1 ('TextBox 3' '2')",
+  "3": "title 30 pt; min body 16 pt (floor 14); min footnote 11 pt (floor 8); min text contrast 5.7:1 ('TextBox 3' '3'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "4": "title 30 pt; min body 17 pt (floor 14); min footnote 11 pt (floor 8); min text contrast 5.7:1 ('TextBox 3' '4'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "5": "title 30 pt; min body 17 pt (floor 14); min node 24 pt (floor 10); min footnote 11 pt (floor 8); min text contrast 3.8:1 ('TextBox 8' 'Ví dụ: phân loại t'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "6": "title 30 pt; min body 17 pt (floor 14); min node 22 pt (floor 10); min footnote 11 pt (floor 8); min text contrast 5.7:1 ('TextBox 3' '6'); min non-text contrast 1.9:1 (bullet glyph in 'TextBox 9'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "7": "title 30 pt; min body 15 pt (floor 14); min footnote 11 pt (floor 8); min text contrast 5.7:1 ('TextBox 3' '7'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "8": "title 30 pt; min body 18 pt (floor 14); min footnote 11 pt (floor 8); min text contrast 5.7:1 ('TextBox 3' '8'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "9": "title 30 pt; min body 17 pt (floor 14); min node 16 pt (floor 10); min footnote 11 pt (floor 8); min text contrast 5.7:1 ('TextBox 3' '9'); empty body 12% (rows 12%, columns 0%; weak >= 40%)",
+  "10": "title 30 pt; min body 16 pt (floor 14); min node 16 pt (floor 10); min footnote 11 pt (floor 8); min text contrast 5.7:1 ('TextBox 3' '10'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "11": "title 30 pt; min body 17 pt (floor 14); min footnote 11 pt (floor 8); min text contrast 5.7:1 ('TextBox 3' '11'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "12": "title 30 pt; min body 17 pt (floor 14); min node 24 pt (floor 10); min footnote 11 pt (floor 8); min text contrast 5.7:1 ('TextBox 3' '12'); min non-text contrast 3.4:1 (bullet glyph in 'TextBox 6'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "13": "title 30 pt; min body 17 pt (floor 14); min footnote 11 pt (floor 8); min text contrast 5.7:1 ('TextBox 3' '13'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "14": "title 30 pt; min body 17 pt (floor 14); min node 28 pt (floor 10); min footnote 11 pt (floor 8); min text contrast 5.7:1 ('TextBox 3' '14'); min non-text contrast 2.1:1 (bullet glyph in 'TextBox 8'); empty body 0% (rows 0%, columns 0%; weak >= 40%)",
+  "15": "title 46 pt; min body 26 pt (floor 14); min text contrast 11.6:1 ('TextBox 4' 'Chọn một bài toán,')"
+ }
+}

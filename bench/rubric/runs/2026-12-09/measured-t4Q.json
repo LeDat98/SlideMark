@@ -1,0 +1,81 @@
+{
+ "slides": {
+  "1": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "2": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "3": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "4": {
+   "G-06": 3,
+   "G-09": 2
+  },
+  "5": {
+   "G-06": 3,
+   "G-09": 2
+  },
+  "6": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "7": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "8": {
+   "G-06": 3,
+   "G-09": 2
+  },
+  "9": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "10": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "11": {
+   "G-06": 3,
+   "G-09": 2
+  },
+  "12": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "13": {
+   "G-06": 3,
+   "G-09": 3
+  },
+  "14": {
+   "G-06": 3,
+   "G-09": 2
+  },
+  "15": {
+   "G-06": 3,
+   "G-09": 3
+  }
+ },
+ "facts": {
+  "1": "min body 22 pt (floor 14); min text contrast 9.2:1 ('TextBox 4' '北斗クラウド株式会社 取締役会資料 ')",
+  "2": "min body 28 pt (floor 14); min node 26 pt (floor 10); min footnote 10 pt (floor 8); min text contrast 6.2:1 ('TextBox 4' '北斗クラウド株式会社 取締役会資料')",
+  "3": "min body 28 pt (floor 14); min node 24 pt (floor 10); min footnote 10 pt (floor 8); min text contrast 6.2:1 ('TextBox 4' '北斗クラウド株式会社 取締役会資料')",
+  "4": "min body 18 pt (floor 14); min footnote 10 pt (floor 8); min text contrast 2.7:1 ('TextBox 9' '420億円')",
+  "5": "min body 28 pt (floor 14); min footnote 10 pt (floor 8); min chart 18 pt (floor 8); min text contrast 6.2:1 ('TextBox 4' '北斗クラウド株式会社 取締役会資料'); min non-text contrast 3.0:1 (chart series '構成比')",
+  "6": "min body 28 pt (floor 14); min node 22 pt (floor 10); min footnote 10 pt (floor 8); min text contrast 6.2:1 ('TextBox 4' '北斗クラウド株式会社 取締役会資料')",
+  "7": "min body 18 pt (floor 14); min footnote 10 pt (floor 8); min text contrast 6.2:1 ('TextBox 4' '北斗クラウド株式会社 取締役会資料')",
+  "8": "min body 28 pt (floor 14); min node 24 pt (floor 10); min footnote 10 pt (floor 8); min text contrast 3.0:1 ('Rectangle 6' '1')",
+  "9": "min body 28 pt (floor 14); min node 24 pt (floor 10); min footnote 10 pt (floor 8); min text contrast 6.2:1 ('TextBox 4' '北斗クラウド株式会社 取締役会資料')",
+  "10": "min body 22 pt (floor 14); min footnote 10 pt (floor 8); min text contrast 6.2:1 ('TextBox 4' '北斗クラウド株式会社 取締役会資料')",
+  "11": "min body 28 pt (floor 14); min footnote 10 pt (floor 8); min chart 18 pt (floor 8); min text contrast 6.2:1 ('TextBox 4' '北斗クラウド株式会社 取締役会資料'); min non-text contrast 3.0:1 (chart series '投資額')",
+  "12": "min body 22 pt (floor 14); min node 26 pt (floor 10); min footnote 10 pt (floor 8); min text contrast 6.2:1 ('TextBox 4' '北斗クラウド株式会社 取締役会資料')",
+  "13": "min body 22 pt (floor 14); min footnote 10 pt (floor 8); min text contrast 6.2:1 ('TextBox 4' '北斗クラウド株式会社 取締役会資料')",
+  "14": "min body 28 pt (floor 14); min node 22 pt (floor 10); min footnote 10 pt (floor 8); min text contrast 3.0:1 ('Rectangle 12' '各拠点で地元の会計事務所と提携し、紹')",
+  "15": "min body 28 pt (floor 14); min node 26 pt (floor 10); min footnote 10 pt (floor 8); min text contrast 4.0:1 ('Rectangle 6' '1')"
+ }
+}
