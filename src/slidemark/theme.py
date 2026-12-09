@@ -13,7 +13,7 @@ import difflib
 import re
 from functools import cache
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, get_args
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
@@ -2431,6 +2431,10 @@ def normalize_token(path: str, raw: str, names: set[str] | None) -> list[tuple[s
         in_class and leaf in Style.model_fields and _is_length_type(Style.model_fields[leaf].annotation)
     ):
         return [(path, _length_value(raw))]
+    if parts[0] == "layout" and len(parts) == 2 and (f := LayoutTokens.model_fields.get(leaf)):
+        word = _unquote(raw).strip().lower()
+        if word in get_args(f.annotation):  # a word of a Literal token (`kpi_fill=off`), not "no value"
+            return [(path, word)]
     return [(path, _value(raw))]
 
 

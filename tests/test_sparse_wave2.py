@@ -3,6 +3,7 @@ conclusion bar attaches to a lone table. Every behaviour has a token switch (``l
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -128,9 +129,11 @@ def test_chevron_with_short_bodies_becomes_steps():
         == 3
     )
     arrows = [
-        p for p in placed if str(getattr(p.element, "attrs", {}).get("shape_name", "")).endswith(" arrow")
+        p
+        for p in placed
+        if re.fullmatch(r"Step \d+ arrow", str(getattr(p.element, "attrs", {}).get("shape_name", "")))
     ]
-    assert len(arrows) == 3
+    assert len(arrows) == 3  # (the open look: a numbered disc per step; `Step arrow` is a connector)
     assert deck.slides[0].classes == ["chevron"]  # the source IR is untouched
     off, _, _ = lay("", 1, src=CHEV, chevron_steps=False)
     assert not [p for p in off if isinstance(p.element, Container) and "steps-card" in p.element.classes]
@@ -152,7 +155,7 @@ def test_chevron_steps_render_as_arrow_and_card_shapes(tmp_path: Path):
     out = tmp_path / "c.pptx"
     build(CHEV, out)
     names = [s.name for s in Presentation(out).slides[0].shapes]
-    assert [f"Step {i} arrow" for i in (1, 2, 3)] == [n for n in names if n.endswith(" arrow")]
+    assert [f"Step {i} arrow" for i in (1, 2, 3)] == [n for n in names if re.fullmatch(r"Step \d+ arrow", n)]
     assert [f"Step {i} card" for i in (1, 2, 3)] == [n for n in names if n.endswith(" card")]
 
 
@@ -243,8 +246,8 @@ def _kpi_cards(placed):
 
 
 def test_lone_kpi_row_stretches_down_the_body_and_the_hero_stays_larger():
-    placed, _, _ = lay("", 1, src=KPI)
-    off, _, _ = lay("", 1, src=KPI, kpi_to_body=False)
+    placed, _, _ = lay("", 1, src=KPI, kpi_fill="off")  # the boxed row (the open one: test_wave6_kpi.py)
+    off, _, _ = lay("", 1, src=KPI, kpi_to_body=False, kpi_fill="off")
     cs, cs0 = _kpi_cards(placed), _kpi_cards(off)
     assert len({(c.y, c.h) for c in cs}) == 1
     assert cs[0].h > 1.15 * cs0[0].h
@@ -252,13 +255,13 @@ def test_lone_kpi_row_stretches_down_the_body_and_the_hero_stays_larger():
     assert cs[0].y + cs[0].h < H
     vals = sorted((p.x, _value_pt(p)) for p in _bodies(placed))
     assert vals[0][1] > vals[1][1]  # the hero keeps its larger value
-    flat, _, _ = lay("", 1, src=KPI_FLAT)
+    flat, _, _ = lay("", 1, src=KPI_FLAT, kpi_fill="off")
     assert len({round(_value_pt(p), 1) for p in _bodies(flat)}) == 1  # no hero invented: one weight
 
 
 def test_kpi_to_body_share_is_a_token():
-    a, _, _ = lay("", 1, src=KPI, kpi_to_body_h=0.8)
-    b, _, _ = lay("", 1, src=KPI, kpi_to_body_h=0.6)
+    a, _, _ = lay("", 1, src=KPI, kpi_to_body_h=0.8, kpi_fill="off")
+    b, _, _ = lay("", 1, src=KPI, kpi_to_body_h=0.6, kpi_fill="off")
     assert _kpi_cards(a)[0].h > _kpi_cards(b)[0].h
 
 
@@ -293,8 +296,8 @@ def test_sparse_steps_fill_the_body_without_a_bar():
     src = STEPS.replace(
         "@steps", "@steps head=arrow"
     )  # (the token acts on the old look's sparse composition)
-    placed, _, _ = lay("", 1, src=src, card_tiles=False)
-    off, _, _ = lay("", 1, src=src, steps_to_body=False, card_tiles=False)
+    placed, _, _ = lay("", 1, src=src, card_tiles=False, light_cards="tiles")
+    off, _, _ = lay("", 1, src=src, steps_to_body=False, card_tiles=False, light_cards="tiles")
     cs, cs0 = _step_cards(placed), _step_cards(off)
     assert len(cs) == 3
     assert cs[0].y + cs[0].h > cs0[0].y + cs0[0].h + 0.05 * H
@@ -303,8 +306,8 @@ def test_sparse_steps_fill_the_body_without_a_bar():
     for c in cs:
         (t,) = [p for p in _bodies(placed) if c.x <= p.x < c.x + c.w]
         assert c.y <= t.y and t.y + t.h <= c.y + c.h + 2
-    chev, _, _ = lay("", 1, src=STEPS.replace("@steps", "@chevron"))
-    arrow, _, _ = lay("", 1, src=STEPS.replace("@steps", "@steps head=arrow"))
+    chev, _, _ = lay("", 1, src=STEPS.replace("@steps", "@chevron"), light_cards="tiles")
+    arrow, _, _ = lay("", 1, src=STEPS.replace("@steps", "@steps head=arrow"), light_cards="tiles")
     # `@chevron` keeps the heading in the arrow: the same cards as `@steps head=arrow`
     assert [(p.x, p.y, p.h) for p in _step_cards(chev)] == [(p.x, p.y, p.h) for p in _step_cards(arrow)]
 
@@ -317,7 +320,8 @@ def test_steps_with_a_bar_still_stretch_to_the_bar():
 
 def test_kpi_and_steps_pptx_geometry(tmp_path: Path):
     out = tmp_path / "k.pptx"
-    build(KPI + STEPS.replace(HEAD, "\n"), out)
+    pin = "style: layout.kpi_fill=off layout.light_cards=tiles layout.card_tiles_min=0\n"
+    build(KPI.replace("lang: ja\n", "lang: ja\n" + pin) + STEPS.replace(HEAD, "\n"), out)
     prs = Presentation(out)
     k, st = prs.slides[0], prs.slides[1]
     box = max(
