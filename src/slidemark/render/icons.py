@@ -111,7 +111,7 @@ def _disc(rc: RenderCtx, slide, pl: Placed):
         )
         kind = MSO_SHAPE.OVAL
     shp = slide.shapes.add_shape(kind, Emu(pl.x), Emu(pl.y), Emu(pl.w), Emu(pl.h))
-    shp.name = "Icon disc"
+    shp.name = str(attrs.get("disc_name") or "Icon disc")
     el = shp._element
     if (style_el := el.find(qn("p:style"))) is not None:
         el.remove(style_el)

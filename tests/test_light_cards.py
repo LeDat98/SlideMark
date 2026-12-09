@@ -3,8 +3,11 @@ centred in the box) and ``open`` (the same stack, no box, rules between columns)
 
 from __future__ import annotations
 
+import re
+
 import pytest
 from pptx import Presentation
+from pptx.enum.dml import MSO_FILL
 from pptx.util import Emu
 
 from slidemark import build, parse
@@ -317,22 +320,30 @@ def test_iconlist_open_has_rules():
     assert {r.h == 0 for r in rs} == {True, False}
 
 
-def test_open_pptx_has_no_card_shape(tmp_path):
+def _boxes(prs):
+    """The card shapes that are DRAWN (a fill or a line) and the invisible frames named like cards."""
+    cards = [s for s in prs.slides[0].shapes if re.fullmatch(r"Card \d+", s.name)]
+    drawn = [s for s in cards if MSO_FILL.SOLID in (s.fill.type, s.line.fill.type)]
+    return cards, drawn
+
+
+def test_open_pptx_has_no_visible_card(tmp_path):
     src = HEAD.format(style=theme_line("layout.light_cards=open")) + ROW3
     out = tmp_path / "o.pptx"
     build(src, out)
     prs = Presentation(str(out))
     names = [s.name for s in prs.slides[0].shapes]
-    assert not [n for n in names if n.startswith("Card")]
+    cards, drawn = _boxes(prs)
+    assert len(cards) == 3 and not drawn  # invisible frames: the importer finds the cards by them
     assert names.count("Column rule") == 2
-    assert names.count("Icon disc") == 3
+    assert names.count("Card disc") == 3  # (the layout's own discs, not an author's `Icon disc`)
     for s in prs.slides[0].shapes:
-        if s.name == "Icon disc":
+        if s.name == "Card disc":
             assert Emu(s.width) <= Emu(to_emu("1.8in") + 10)
     src2 = HEAD.format(style=theme_line("layout.light_cards=icon-top")) + ROW3
     build(src2, tmp_path / "i.pptx")
-    names = [s.name for s in Presentation(str(tmp_path / "i.pptx")).slides[0].shapes]
-    assert len([n for n in names if n.startswith("Card")]) == 3
+    cards, drawn = _boxes(Presentation(str(tmp_path / "i.pptx")))
+    assert len(cards) == len(drawn) == 3
 
 
 def test_bad_token_value_is_a_diagnostic_not_a_crash():

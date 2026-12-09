@@ -401,6 +401,8 @@ def _run(
                     shape = icondisc.icon_shape(theme, lt, name, disc).model_copy(
                         update={"classes": list(k.icon.element.classes)}
                     )
+                    if disc != own:  # the anatomy's own disc: the importer reads it back as no `disc=`
+                        shape.attrs["disc_name"] = icondisc.DERIVED_NAME
                     ink = icondisc.ink(theme, disc, "bg")
                     extra.append(
                         k.icon.model_copy(
@@ -421,6 +423,7 @@ def _run(
                     ink = icondisc.ink(theme, disc, "bg")
                     if a.element.attrs.get("icon"):
                         shape = icondisc.icon_shape(theme, lt, str(a.element.attrs["icon"]), disc)
+                        shape.attrs["disc_name"] = icondisc.DERIVED_NAME
                         extra.append(
                             Placed(
                                 element=shape.model_copy(update={"classes": ["steps-arrow"]}),
@@ -437,7 +440,8 @@ def _run(
                             shape="ellipse",
                             classes=["steps-arrow", "steps-disc"],
                             paragraphs=[Paragraph(runs=[Run(text=digit, bold=True)])],
-                            attrs={"shape_name": f"Step {digit} disc"},
+                            # (named like the arrow it replaces: the importer folds the step back from it)
+                            attrs={"shape_name": a.element.attrs.get("shape_name") or f"Step {digit} arrow"},
                         )
                         extra.append(
                             Placed(

@@ -24,6 +24,8 @@ SHAPES = {"ellipse": "circle", "roundRect": "rounded", "rect": "square"}
 _SQUARE = 0.08  # |w - h| / max(w, h) of a disc
 _CENTRE = 0.08  # glyph centre off the disc centre, in disc sizes
 _SIZE = (0.25, 0.8)  # glyph side / disc side
+DERIVED = "derived"  # ``Item.disc`` of a glyph on a ``Card disc``: the layout drew it, the source said nothing
+_NAMES = ("icon disc", "card disc")
 
 
 def is_glyph(it: Item) -> bool:
@@ -53,10 +55,10 @@ def fold(data: SlideData) -> None:
         discs = [
             i
             for i in data.items
-            if is_disc_shape(i) and (i.name.lower().strip() == "icon disc" or i.prst == "ellipse")
+            if is_disc_shape(i) and (i.name.lower().strip() in _NAMES or i.prst == "ellipse")
         ]
         for d in discs:
-            if d.name.lower().strip() == "icon disc":
+            if d.name.lower().strip() in _NAMES:
                 d.role = "decor"  # an orphan disc (its glyph missing) is still not content
         for g in glyphs:
             best = None
@@ -68,7 +70,7 @@ def fold(data: SlideData) -> None:
                 if off <= _CENTRE and (best is None or d.w < best.w):
                     best = d
             if best is not None:
-                g.disc = best.fill.upper() if best.fill else None
+                g.disc = DERIVED if best.name.lower().strip() == "card disc" else best.fill.upper()
                 g.disc_shape = SHAPES.get(best.prst or "")
                 best.role = "decor"
     except Exception:  # noqa: BLE001 - a deck that does not fold stays as it was
@@ -81,7 +83,7 @@ def deck_disc(datas: list[SlideData]) -> tuple[str | None, str | None]:
     shapes: Counter[str] = Counter()
     for sd in datas:
         for it in sd.items:
-            if is_glyph(it):
+            if is_glyph(it) and it.disc != DERIVED:
                 seen[it.disc] += 1
                 if it.disc and it.disc_shape:
                     shapes[it.disc_shape] += 1
@@ -107,7 +109,7 @@ def color_token(hex6: str, colors: dict[str, str]) -> str:
 
 def attr(disc: str | None, default: str | None, colors: dict[str, str]) -> str:
     """What one icon says on top of the deck's ``icon.disc``: ``""`` when it agrees, else ``disc=...``."""
-    if (disc or None) == (default or None):
+    if disc == DERIVED or (disc or None) == (default or None):
         return ""
     if not disc:
         return "disc=none"

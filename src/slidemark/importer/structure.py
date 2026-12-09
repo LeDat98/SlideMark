@@ -56,6 +56,7 @@ class DeckInfo:
     )
     body_bottom: int = 0  # ... and where it ends above the footer row
     arrow_point: float | None = None  # foreign deck: the deck-wide ``steps-arrow.point``
+    kpi_fill: str = "off"  # ``layout.kpi_fill`` of the stored design: grow / open cap the number size
 
 
 @dataclass
@@ -83,6 +84,7 @@ class Block:
     flag: str = ""  # box: a class the form says (``accent`` = the current milestone, ``hero`` = the winner)
     num: str = ""  # box: its heading is a big number: ``text`` (`@4 num=text`) or ``heading`` (`{.num}`)
     tile: bool = False  # box: a KPI card whose heading is the number (`@kpi tile`): heading + caption body
+    hero: bool = False  # box: the one KPI card whose number is drawn bigger than the others' (`{.hero}`)
     marks: list[int] = field(
         default_factory=list
     )  # text: paragraph indexes that take ``{.accent}`` (@agenda)
@@ -250,6 +252,7 @@ def classify(data: SlideData, deck: DeckInfo) -> tuple[Item | None, list[Item]]:
                 and not it.fill
                 and not it.line
                 and not (it.kind == "shape" and nm.startswith("card "))  # transparent css card
+                and not (it.kind == "shape" and _STEP.fullmatch(it.name or ""))  # an open `@steps` card
             )
             or (it.kind != "image" and it.area == 0 and not it.text)
         ):
@@ -454,7 +457,10 @@ def fold_steps(pool: list[Item]) -> list[Item]:
                 paras += ps
                 drop.add(i.uid)
             drop.add(card.uid)
-        new[arrow.uid] = replace(arrow, paras=paras, steps=True, caption=caption)
+        # (an open `@steps` has a numbered disc for the arrow: it is the step's chevron all the same)
+        new[arrow.uid] = replace(
+            arrow, paras=paras, steps=True, caption=caption, prst=arrow.prst if arrow.prst in CHEVRONS else "chevron"
+        )
     return [new.get(i.uid, i) for i in pool if i.uid not in drop]
 
 
@@ -652,7 +658,9 @@ def make_blocks(pool: list[Item], deck: DeckInfo, icons: list[Item] | None = Non
                 and len(k0.paras) == 1
                 and not k0.paras[0].marker
                 and not (k0.role or "").startswith("callout")
-                and k0.y - top <= 0.5 * it.h  # (tiles centre the content: the heading may start mid-card)
+                # (tiles centre the content: the heading may start mid-card; an open card without an icon
+                # leaves the disc's slot empty, but SlideMark names its heading `Heading N`)
+                and (k0.y - top <= 0.5 * it.h or kname.startswith("heading "))
             ):
                 head, body = k0.paras, real[1:]
                 num = "heading" if kname == "number heading" else ""
@@ -1116,6 +1124,28 @@ def _kpi(b: Block, css_heading: bool = False) -> bool:
     return bool(s0 and s1 and s0 >= 1.5 * s1)
 
 
+def mark_hero(blocks: list[Block], deck: DeckInfo) -> None:
+    """``{.hero}``: of 2+ KPI cards exactly one has a number 1.1 x the biggest of the others (the build
+    draws the hero at ``layout.kpi_hero_boost``). Under ``layout.kpi_fill`` grow / open the number size is
+    capped, so there the hero is the one card 1.15 x wider than its equally wide neighbours."""
+    try:
+        cards = [b for b in blocks if b.kind == "box" and not b.tile and _kpi(b, deck.css_heading)]
+        if len(cards) < 2 or len(cards) != sum(1 for b in blocks if b.kind == "box"):
+            return
+        size = {id(b): float(b.children[0].paras[0].size or 0) for b in cards}
+        top = max(cards, key=lambda b: size[id(b)])
+        rest = [b for b in cards if b is not top]
+        if max(size[id(b)] for b in rest) > 0 and size[id(top)] >= 1.1 * max(size[id(b)] for b in rest):
+            top.hero = True
+        elif deck.kpi_fill != "off" and len(cards) >= 3 and len({round(b.y / 20000) for b in cards}) == 1:
+            top = max(cards, key=lambda b: b.w)
+            rest = [b.w for b in cards if b is not top]
+            if min(rest) * 1.05 >= max(rest) and 1.15 * max(rest) <= top.w <= 1.5 * max(rest):
+                top.hero = True
+    except Exception:  # noqa: BLE001 - a card that does not read stays plain
+        return
+
+
 def _box_class(b: Block, out: Out) -> str | None:
     """A box color class: card border in a class color (`.muted` too), or all-muted body text (old decks)."""
     cols = out.deck.colors
@@ -1311,7 +1341,7 @@ def emit_block(b: Block, out: Out, in_box: bool = False) -> list[tuple[str, list
     chunks: list[tuple[str, list[str]]] = []
     kpi = not b.tile and _kpi(b, out.deck.css_heading)
     cname = None if kpi or b.chevron or b.tile else (b.flag or _box_class(b, out))
-    attrs = (".kpi " if kpi or b.tile else "") + (".tile " if b.tile else "")
+    attrs = (".kpi " if kpi or b.tile else "") + (".hero " if kpi and b.hero else "") + (".tile " if b.tile else "")
     attrs += (f".{cname} " if cname else "") + (".num " if b.num == "heading" else "")
     attrs += f"icon={b.icon} " if b.icon else ""
     if b.icon and (dattr := icondisc.attr(b.icon_disc, out.deck.icon_disc, out.deck.colors)):
@@ -1455,6 +1485,7 @@ def build_slide(
     loose = freeshape.free_shapes(pool, deck.foreign)  # text-less presets: shape blocks of a `@free` slide
     blocks = make_blocks(pool, deck, [*icons, *badges])
     _attach_icons(icons, blocks)
+    mark_hero(blocks, deck)
     if vform is not None and not vform.keep:
         form_extra, blocks = blocks, vform.boxes  # content the form did not draw stays below its boxes
     else:

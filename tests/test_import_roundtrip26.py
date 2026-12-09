@@ -30,12 +30,15 @@ def test_example_26_is_lossless(tmp_path):
     assert not rt.design_diffs(text, work)
 
 
+TILES = "---\nstyle: layout.light_cards=tiles\n---\n"  # (the open anatomy has no caption: it is the card look's)
+
+
 def test_steps_caption_comes_back_as_the_num_word(tmp_path):
-    t = _import("# T\n@3 steps head=arrow num\n## a\n- x\n## b\n- y\n## c\n- z\n", tmp_path)
+    t = _import(TILES + "# T\n@3 steps head=arrow num\n## a\n- x\n## b\n- y\n## c\n- z\n", tmp_path)
     assert (
         "head=arrow" in t and " num" in t.split("\n## a")[0]
     )  # (`num` alone draws no caption on the card look)
-    t = _import("# T\n@3 steps\n## a\n- x\n## b\n- y\n## c\n- z\n", tmp_path)
+    t = _import(TILES + "# T\n@3 steps\n## a\n- x\n## b\n- y\n## c\n- z\n", tmp_path)
     assert "@3 steps\n" in t
 
 
