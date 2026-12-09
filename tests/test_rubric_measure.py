@@ -317,3 +317,47 @@ def test_a_thin_strip_and_a_centred_column_are_not_a_quadrant():
     assert M.RECT_MIN == 0.25 and M.RECT_SIDE == 0.25
     assert empty_rect([(0, 0, 90, 100)], region, M.RECT_SIDE, M.RECT_SIDE) is None
     assert empty_rect([(30, 0, 70, 100)], region, M.RECT_SIDE, M.RECT_SIDE) is None
+
+
+# a top-anchored free text counts with the height of its text, not of its frame
+
+LIST_CHART = (
+    "footer: F\n\n# Revenue grew 32%\n{size=22}\n- APAC +48%\n- New customers: 1,240\n- Churn down to 2.1%\n"
+    '```bar {title="Revenue"}\n,Q1,Q2,Q3\n2025,10,12,15\n2026,12,16,21\n```\n'
+)
+
+
+def test_a_short_top_anchored_list_beside_a_chart_is_a_dead_quadrant(tmp_path):
+    res = _space(tmp_path, LIST_CHART)
+    assert res["slides"]["1"]["G-05"] == 2
+    assert "empty block" in res["facts"]["1"] and "bottom left" in res["facts"]["1"]
+
+
+def test_a_list_centred_on_the_chart_keeps_its_cell(tmp_path):
+    res = _space(tmp_path, LIST_CHART.replace("{size=22}\n", ""))  # layout.beside_text centres and grows it
+    assert "G-05" not in res["slides"].get("1", {})
+
+
+def test_only_a_plain_top_anchored_text_box_counts_with_its_text_height(tmp_path):
+    build(LIST_CHART, tmp_path / "a.pptx")
+    prs = Presentation(str(tmp_path / "a.pptx"))
+    items: list = []
+    M._flatten(prs.slides[0].shapes, items)
+    box = next(i for i in items if i.name == "Text 1")
+    x0, y0, x1, y1 = M._text_box(box, box.x, box.y, box.x + box.w, box.y + box.h)
+    assert (x0, y0, x1) == (box.x, box.y, box.x + box.w) and y1 < box.y + box.h  # width kept, height = text
+    card = next(i for i in items if i.name == "Text 1")
+    card.sh.fill.solid()  # a fill keeps the box
+    assert M._text_box(card, card.x, card.y, card.x + card.w, card.y + card.h)[3] == card.y + card.h
+
+
+def test_the_drawn_paragraph_gap_is_read(tmp_path):
+    build(LIST_CHART, tmp_path / "g.pptx")
+    prs = Presentation(str(tmp_path / "g.pptx"))
+    items: list = []
+    M._flatten(prs.slides[0].shapes, items)
+    box = next(i for i in items if i.name == "Text 1")
+    tf = box.sh.text_frame
+    plain = M._frame_text(box, tf)[0]
+    tf.paragraphs[1].space_before = Pt(40)
+    assert M._frame_text(box, tf)[0] > plain + 2 * 30 * 12700  # two gaps of 40 pt replace the token gap

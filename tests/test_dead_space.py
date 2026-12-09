@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from slidemark import build
 from slidemark.fit import _bands
 
@@ -112,3 +114,56 @@ def test_a_tall_figure_centred_with_side_space_is_not_an_empty_block(tmp_path):
 def test_the_empty_block_token_turns_it_off(tmp_path):
     assert not _dead("style: layout.dead_rect=0\n" + CHART_CARD, tmp_path)
     assert not _dead("style: layout.dead_rect=0.6\n" + CHART_CARD, tmp_path)
+
+
+# --- a top-anchored free text counts with the height of its text, not of its frame ---
+
+LIST_CHART = (
+    "# Revenue grew 32%\n{size=22}\n- APAC +48%\n- New customers: 1,240\n- Churn down to 2.1%\n"
+    '```bar {title="Revenue"}\n,Q1,Q2,Q3\n2025,10,12,15\n2026,12,16,21\n```\n'
+)
+
+
+def test_a_short_top_anchored_list_beside_a_chart_leaves_an_empty_block(tmp_path):
+    got = _dead(LIST_CHART, tmp_path)  # `{size=22}` keeps the list top-anchored at its own size
+    assert (
+        len(got) == 1
+        and "empty block beside the content" in got[0].message
+        and "bottom left" in got[0].message
+    )
+
+
+def test_the_layout_centring_the_list_beside_the_chart_clears_it(tmp_path):
+    assert not _dead(
+        LIST_CHART.replace("{size=22}\n", ""), tmp_path
+    )  # layout.beside_text centres and grows it
+    off = "style: layout.beside_text=off\n" + LIST_CHART.replace("{size=22}\n", "")
+    assert _dead(off, tmp_path)  # ... and with the token off the list is top-anchored again
+
+
+def _text(h, valign=None, **style):
+    from slidemark.ir import Paragraph, Placed, Run, Style, Text
+
+    el = Text(role="body", paragraphs=[Paragraph(runs=[Run(text="one short line")])])
+    return Placed(
+        element=el, x=100, y=200, w=4_000_000, h=h, style=Style(font_size=18, valign=valign, **style)
+    )
+
+
+def test_text_extent_keeps_the_width_and_shrinks_only_a_free_top_anchored_text():
+    from slidemark.fit import text_extent
+
+    frame = 3_000_000
+    free = text_extent(_text(frame))
+    assert free.w == 4_000_000 and 0 < free.h < frame  # the frame width stays, the height is the text's
+    assert text_extent(_text(frame, valign="middle")).h == frame  # centred in its cell: keeps the cell
+    assert text_extent(_text(frame, fill="surface")).h == frame  # a fill or a border keeps the box
+    assert text_extent(_text(frame, line="#000000")).h == frame
+    assert text_extent(_text(frame, border_left="2pt solid #000000")).h == frame
+
+
+def test_a_short_top_anchored_list_beside_an_image_leaves_an_empty_block(tmp_path):
+    asset = Path(__file__).resolve().parent.parent / "examples" / "assets" / "landscape.png"
+    src = f"# The site\n![Green hills]({asset}){{fit=cover}}\n- Flat ground\n- Road access\n- Power on site\n"
+    got = _dead(src, tmp_path)
+    assert len(got) == 1 and "empty block beside the content" in got[0].message

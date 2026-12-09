@@ -71,6 +71,4 @@ print(entry.account, entry.amount)
 # Product demo
 @defaults
 ![Receipt upload to posted entry in 20 seconds](assets/demo.mp4)
-- Upload a photo, get a posted entry
-- Review queue for low-confidence cases
-- Plays inside PowerPoint (==native video==)
+> Upload a photo, get a posted entry; low-confidence cases go to a review queue. Plays inside PowerPoint (==native video==)

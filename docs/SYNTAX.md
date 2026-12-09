@@ -1176,6 +1176,27 @@ full-height band (above) and a thin strip never count, so a figure centred with 
 its content (ragged line ends are not space). `layout.dead_rect=0` turns it off. Same remedy: give the empty place its
 own block from the same content (a `>` takeaway bar under a full-width chart, a KPI card or a table under the small card).
 
+**Text counts with its lines, not its frame.** A free text block (list, paragraphs, lead) whose frame is anchored at
+the top counts with the height of its text at the full frame width (`text_extent` in `fit.py`): three bullets in a
+frame as tall as the chart beside them are a small block with an empty one under it. A text centred in its cell
+(`valign=middle`), a card, a table cell and any shape with a fill or a border keep their box. The layout already
+centres and grows a short list beside a chart or table (`layout.beside_text`), so the warning shows when the list keeps
+its own size (`{size=22}`), sits beside a picture, or the token is `off`.
+
+### `hollow-cards`
+
+A **warning**: a group of text cards that are mostly empty. Example: `warning slides 3,8 hollow-cards: slide 3: the
+cards are 53% full on average; slide 8: ... -> too little for cards: use a denser form (\`@iconlist\`, a table,
+\`@kpi\` / \`{.num}\` for a number) or merge with a neighbour slide; bigger sizes do not fix it`. A card's fill is the
+height of its content block (icon disc, heading, text; from the top edge of the first to the bottom edge of the last, a
+text counted with the height of its lines) over the card's height; the warning fires when the mean over two or more
+cards is under `layout.hollow_cards` (0.55; `0` turns it off). Exempt: `@kpi`, `@steps`, diagram and row-group cards, a
+group with a card holding a chart, table, picture or code (that card sets the height), a card with a run of
+`layout.hollow_number_pt` (28 pt) or more (a number card), text shrunk to fit (a dense slide), covers, sections,
+`@free`, `@quote` and `@html` slides. The remedy is a denser form or a neighbour slide, never size. The rubric's G-05
+(`bench/rubric/measure.py`, fact `hollow cards: mean fill 53%`) reads the same cards from the .pptx and writes level 2
+under the threshold. Implemented in `src/slidemark/fit.py` (`HOLLOW`, `hollow_fill`).
+
 ### `diagram-budget`
 
 An **info** (never a warning, not counted in "0 warnings"; one per slide, reasons combined) when a diagram is more

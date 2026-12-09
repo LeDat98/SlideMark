@@ -7,10 +7,17 @@ Sales & Growth
 ??? Chào mọi người, hôm nay mình review kết quả Q3.
 
 # Doanh thu tăng 32%
-{size=22}
-- APAC +48%
-- Khách hàng mới: 1.240
-- Churn giảm còn 2,1%
+@defaults
+## APAC {.kpi}
++48%
+doanh thu Q3
+## Khách hàng mới {.kpi}
+1.240
+trong quý
+## Churn {.kpi}
+2,1%
+giảm so với Q2
+@end
 ```bar {hl=Q3 labels=on}
 ,Q1,Q2,Q3
 2025,10,12,15

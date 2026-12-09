@@ -312,8 +312,8 @@ DEAD_RECT_MSG = "{pct}% of the body is an empty block beside the content ({where
 HOLLOW = (
     "hollow-cards",
     "the cards are {pct}% full on average",
-    "too little for cards: use a denser form (`@iconlist`, a table, `@kpi` / `{{.num}}` for a number) or merge "
-    "with a neighbour slide; bigger sizes do not fix it",
+    "too little for cards: use a denser form (`@iconlist`, a table, `@kpi` / `{{.num}}` for a number) "
+    "or merge with a neighbour slide; bigger sizes do not fix it",
 )
 
 

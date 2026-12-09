@@ -154,7 +154,7 @@ general:
     checks:
       - "Outer margin >= about 4% of slide width on every side (heuristic)"
       - "No empty band wider than about 25% of slide height or width unless it is the design (heuristic)"
-      - "Measured (bench/rubric/measure.py): empty body share = full-width / full-height bands of the body (each >= 10% of it) that meet no content; >= 40% is level 2 at most, >= 65% level 1. Also a dead quadrant: the largest empty rectangle (>= 25% of the body, at least 25% of it wide and high, not a band) is level 2 at most. Framing slides and statement slides (one huge number or line) are not measured"
+      - "Measured (bench/rubric/measure.py): empty body share = full-width / full-height bands of the body (each >= 10% of it) that meet no content; >= 40% is level 2 at most, >= 65% level 1. Also a dead quadrant: the largest empty rectangle (>= 25% of the body, at least 25% of it wide and high, not a band) is level 2 at most. A free top-anchored text block counts with the height of its text (frame width kept), a card or a filled shape keeps its box. Hollow cards: in a group of >= 2 text cards the content block (icon, heading, text) fills on average < 55% of the card height is level 2 at most (number cards, dense slides and cards holding a chart / table / picture are not judged). Framing slides and statement slides (one huge number or line) are not measured"
       - "Dense JA business slides are judged against the dense standard: density is allowed if G-04 and G-06 hold"
     sources:
       - "Garr Reynolds, Presentation Zen (2008): simplicity, restraint, signal to noise (book contents not re-checked; unverified)"

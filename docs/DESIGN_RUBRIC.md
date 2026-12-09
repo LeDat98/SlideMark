@@ -119,6 +119,15 @@ a soft gate only a measured failure counts, and it never raises the judge's leve
 the composition). The remedy the rubric rewards is content, not size: G-02 asks whether the content has a second face
 (the chart of a table's key column, the KPI strip, the takeaway) that would fill the room.
 
+Two refinements (run 2026-12-08, judged decks t4 and t5). A free text block (list, paragraphs, lead) anchored at the
+top of its frame counts with the height of its text at the full frame width, not with its frame (three bullets in a
+frame as tall as the chart beside them left a block no judge could miss while the box measure read 0%); a text
+centred in its cell, a card, a table cell and any shape with a fill or a border keep their box. And a second measured
+check: hollow cards. In a group of two or more text cards, the content block (icon disc, heading, text, from the top
+of the first to the bottom of the last) fills on average less than 55% of the card height writes G-05 = 2 (a card
+holding a chart, table or picture, a run of 28 pt or more (a number card) or text shrunk to fit (a dense slide) is not
+judged). The judged hollow cards of t4 slides 3 and 8 sit at 53%; the emptiest good example groups at 67-70%.
+
 Each cap and its trigger is printed in the report, so a capped slide always has a visible reason.
 
 ### 3.4 Score bands
