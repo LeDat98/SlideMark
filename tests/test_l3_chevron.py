@@ -144,6 +144,7 @@ def test_render_reopens_with_chevrons_inside_the_slide(tmp_path):
 
 JP4 = """theme: jp-business
 lang: ja
+style: layout.light_cards=tiles
 
 # 今後のスケジュール
 @4 chevron

@@ -160,6 +160,7 @@ def test_kpi_text_unchanged_without_free_text():
 CHEV = """theme: none
 colors: bg=#FFFFFF fg=#1F2937 primary=#0F766E accent=#F59E0B
 lang: vi
+style: layout.light_cards=tiles
 
 # Quy trình triển khai dự án
 @chevron
