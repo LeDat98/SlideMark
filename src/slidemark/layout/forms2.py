@@ -756,6 +756,8 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
             _bad(ctx, "cols", raw_cols)
     cols = max(min(cols, 3), 1)
     gutter = E._gap(ctx, slide.attrs.get("gap"), body.w)
+    if ctx.lt.light_cards == "open" and cols > 1 and not slide.attrs.get("fill"):
+        gutter = max(gutter, to_emu("0.6in"))  # room for the rule between the columns (`layout.light_cards`)
     base = _base(ctx)
     pinned = _attr_size(ctx, slide)
     cap = pinned or min(  # `iconlist.title.max` / `iconlist.text.max` under `layout.grow_max`
@@ -792,6 +794,13 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
     icon_col = _paint(ctx, th.iconlist_icon_color, "primary", "iconlist.icon.color")
     discs = [icondisc.disc_color(th, {"disc": it["disc"]} if it["disc"] else None, ctx.diag) for it in items]
     rg = sg
+    mode = ctx.lt.light_cards  # `layout.light_cards=icon-top|open`: big discs, the rows spread over the body
+    light = mode in ("icon-top", "open") and not fill and not stack and any(it["icon"] for it in items)
+    if light:
+        from .lightcards import disc_fill
+
+        dflt = disc_fill(th, ctx.lt, False, slide.background if mode == "open" else None)
+        discs = [d or (dflt if it["icon"] else None) for d, it in zip(discs, items, strict=True)]
 
     def paras_of(it, S: float) -> list[Paragraph]:
         out: list[Paragraph] = []
@@ -801,7 +810,7 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
         out += [p.model_copy(update={"style": ts}) if ts else p for p in it["text"]]
         return out
 
-    def geom(S: float, k: float = 1.0):
+    def geom(S: float, k: float = 1.0, big: int | None = None):
         icon = (
             max(_length(ctx, th.iconlist_icon_size, body.w, 0), 1)
             if th.iconlist_icon_size is not None
@@ -811,6 +820,8 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
             discs
         ):  # a disc takes the icon slot: `icon.disc.size`, else the slot x `layout.icon_disc_list`
             icon = icondisc.diameter(th, ctx.lt, icon, ctx.lt.icon_disc_list)
+        if big is not None:
+            icon = big
         gi = _length(ctx, th.iconlist_gap, body.w, round(th.iconlist_gap_ratio * icon))
         tw = cw - 2 * pad if stack else cw - icon - gi - 2 * pad
         if tw < _pt(S * 4):
@@ -832,6 +843,17 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
     if got is None:
         got = geom(S) or (_pt(S * 2), _pt(S), max(cw // 2, 1), [_pt(S * 3)] * rows)
     icon, gi, tw, row_h = got
+    if light:  # the icon is a large disc: from the room one row has, under the caps
+        dmax = min(to_emu(ctx.lt.light_cards_disc_max), round(ctx.lt.light_cards_disc_w * cw))
+        want = min(dmax, round(ctx.lt.light_cards_fill * (body.h // rows)))
+        dmin = min(to_emu(ctx.lt.light_cards_disc_min), dmax)
+        tw0 = tw  # the text keeps its width (a narrower column breaks the lines differently)
+        while want > max(icon, dmin):
+            big = geom(S, 1.0, want)
+            if big and sum(big[3]) <= body.h and big[2] >= 0.8 * tw0:
+                icon, gi, tw, row_h = big
+                break
+            want -= to_emu("0.05in")
     if sum(row_h) + rg * (rows - 1) > body.h * 1.01:
         ctx.over.append("icon list")
     tall = max(row_h)
@@ -843,7 +865,13 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
     if stack and even:  # a stacked card is never hollow: at most its content / `layout.iconlist_fill_min`
         air = min(air, 1.0 / max(ctx.lt.iconlist_fill_min, 0.2))
     slot = min(max((body.h + rg) // rows, tall), round(tall * air))
-    if even and th.iconlist_icon_size is None and th.icon_disc_size is None and sum(row_h) < body.h:
+    if (
+        not light
+        and even
+        and th.iconlist_icon_size is None
+        and th.icon_disc_size is None
+        and sum(row_h) < body.h
+    ):
         k = (
             ctx.lt.grow_max
         )  # the text is at its ceiling: the icon takes what is left, up to `layout.grow_max`
@@ -858,6 +886,14 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
                 break
             k -= 0.05
         tall = max(row_h)
+    if light:  # space-between with a capped gap; the block is centred when the gap hits its cap
+        top = False
+        rg = (
+            0
+            if rows < 2
+            else min(max((body.h - rows * tall) // (rows - 1), 0), to_emu(ctx.lt.light_cards_list_gap))
+        )
+        slot = tall + rg
     used = rows * slot - rg
     y0 = body.y if top and even else body.y + max((body.h - used) // 2, 0)
     for i, it in enumerate(items):
@@ -889,9 +925,30 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
             shape = icondisc.icon_shape(th, ctx.lt, it["icon"], disc).model_copy(
                 update={"classes": ["iconlist-icon"]}
             )
+            if light:
+                shape = shape.model_copy(update={"attrs": {**shape.attrs, "_anatomy": mode}})
             ink = icon_col if th.iconlist_icon_color else icondisc.ink(th, disc, "primary")
             iy = y + pad if (top and even) or stack else y + (h - icon) // 2
             ctx.emit(shape, Rect(x + pad, iy, icon, icon), fast_style(fill=ink, line=None))
+    if light and mode == "open":  # thin rules: between the rows, and between the columns
+        rule = fast_style(line="border", line_width=ctx.lt.light_cards_rule_w)
+        line = Shape(shape="line", attrs={"head": "none", "flip_h": False, "flip_v": False})
+        if rows > 1 and ctx.lt.light_cards_hrule and rg > 0:
+            for r in range(rows - 1):
+                ym = y0 + r * slot + tall + rg // 2
+                ctx.emit(
+                    line.model_copy(update={"attrs": {**line.attrs, "shape_name": "Row rule"}}),
+                    Rect(body.x + x_off, ym, cols * cw + (cols - 1) * gutter, 0),
+                    rule,
+                )
+        if cols > 1:
+            for c in range(cols - 1):
+                xm = body.x + x_off + (c + 1) * cw + c * gutter + gutter // 2
+                ctx.emit(
+                    line.model_copy(update={"attrs": {**line.attrs, "shape_name": "Column rule"}}),
+                    Rect(xm, y0, 0, used),
+                    rule,
+                )
     return True
 
 
@@ -1710,7 +1767,16 @@ def fit_part(
     if word == "iconlist":
         t = [p for p in named("Iconlist ") if str(p.element.attrs["shape_name"]).count(" ") == 1]
         cols = len({p.x for p in t}) or 1
-        return f"{label} {len(t)} items in {cols} col{'s' if cols != 1 else ''} {size(t)}".rstrip(), []
+        look = next(
+            (
+                str(p.element.attrs["_anatomy"])
+                for p in inner
+                if isinstance(p.element, Shape) and p.element.attrs.get("_anatomy")
+            ),
+            "",
+        )  # `layout.light_cards`: the anatomy of the list
+        line = f"{label} {len(t)} items in {cols} col{'s' if cols != 1 else ''} {size(t)}".rstrip()
+        return (f"{line} ({look})" if look else line), []
     if word == "quote":
         t = named("Quote text")
         return f"{label} {size(t)}".rstrip(), []

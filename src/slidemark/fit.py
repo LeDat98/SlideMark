@@ -496,8 +496,14 @@ def _body_pt(p: Placed) -> float | None:
     return float(size or 18) * p.font_scale
 
 
+def _anatomy(cards: list[Placed]) -> str:
+    """`layout.light_cards`: the anatomy the cards were given (``icon-top`` / ``open``), else ``""``."""
+    return next((str(c.element.attrs["_anatomy"]) for c in cards if c.element.attrs.get("_anatomy")), "")
+
+
 def _steps(arrows: list[Placed], cards: list[Placed], items, body, theme, dense_k):
-    name = f"steps {len(arrows)}"
+    look = _anatomy(cards)
+    name = f"steps {len(arrows)}" + (f" ({look})" if look else "")
     facts = []
     if cards and body and body[3]:
         top = min(a.y for a in arrows)
@@ -519,7 +525,8 @@ def _boxes(cards: list[Placed], items, theme, dense_k):
     rows = len({round(c.y / max(c.h, 1) * 2) for c in cards})
     cols = len({round(c.x / max(c.w, 1) * 2) for c in cards})
     shape = "row" if rows == 1 else "stack" if cols == 1 else f"{cols}x{rows}"
-    name = f"{_n(len(cards), 'box', 'boxes')} ({shape})"
+    look = _anatomy(cards)
+    name = f"{_n(len(cards), 'box', 'boxes')} ({shape}{', ' + look if look else ''})"
     facts = []
     txt = _first_text(items, cards)
     if txt is not None:
@@ -799,6 +806,8 @@ def _slide_line(
         and word_of(slide.classes) != "quote"
     ):
         got = hollow_fill(inner, judged, theme)
+        if _anatomy(judged) == "open":
+            got = None  # no box is drawn: nothing can look hollow
         if got is not None and got[0] < theme.layout.hollow_cards - 1e-9:
             hollow = HOLLOW[1].format(pct=round(got[0] * 100))
     return f"slide {n}: " + ", ".join([names, *facts]), sparse, dead, hollow

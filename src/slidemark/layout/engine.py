@@ -69,6 +69,7 @@ from .l3fill import (
     grow_chevron_table,
     scale_kpi_values,
 )
+from .lightcards import light_cards
 from .pills import expand_pills, has_pills
 from .score import score as score_layout
 from .search import alternatives
@@ -755,6 +756,17 @@ def _fit(ctx: _Ctx, need_fn, avail: int, base_size: float) -> float:
 
 
 # --------------------------------------------------------------------------- element placement
+
+
+def _slide_back(deck: Deck, slide: Slide, index: int, theme: Theme) -> tuple[str | None, dict[str, str]]:
+    """(the slide's own background fill, the ink it needs) for cards drawn open on it (never raises)."""
+    try:
+        from ..theme import slide_ink
+
+        bg = slide.background or css.slide_style(deck, slide, index).fill
+        return bg, slide_ink(theme, bg, slide.classes)
+    except Exception:
+        return None, {}
 
 
 def _explicit_size(ctx: _Ctx, el) -> bool:
@@ -5749,6 +5761,16 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
                 lambda e: _explicit_size(final_ctx, e),
                 grow=not final_ctx.css.active,
             )  # `layout.card_tiles`
+            final_ctx.out = (
+                light_cards(  # `layout.light_cards=icon-top|open`: the other anatomies of light cards
+                    final_ctx.out,
+                    fit_body,
+                    ctx.lt,
+                    theme,
+                    lambda e: _explicit_size(final_ctx, e),
+                    *_slide_back(deck, slide, index, theme),
+                )
+            )
         final_ctx.out = _valign_cards(final_ctx.out)
         final_ctx.out = _restore_pins(
             final_ctx.out
