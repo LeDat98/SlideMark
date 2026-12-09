@@ -946,3 +946,14 @@ identical, colour carries no meaning", "lower half of every card empty", "bars r
   read right after the run), wall time, builds, image looks; quality: rubric, blind, R = 3, both arms judged by the
   same judges without the arm name, rendered with `bench/rubric/judge_render.py`. Report: one table per brief
   (cost, time, score, capped slides) in `bench/rubric/runs/<date>/README.md` and the README gallery section.
+- [x] **Wave 4 done (2026-12-09, `bench/rubric/runs/2026-12-09/README.md`):** SlideMark vs python-pptx on t5 / t4:
+  output tokens 46-53%, time 47-69%, cost units 96-103%, rubric 66 vs 63 and 57 vs 56 (equal within noise; both
+  Acceptable). The measure was made fair to decks with unnamed shapes (footer line, bullet glyph, large-text band).
+- [ ] **Wave 5 (from the judge lines on the SlideMark arms):** (1) `hollow-cards` under-reads what the judges see
+  ("text fills about half" where the measure says 71-88%): count the text block against the card body, not the
+  heading band and icon; (2) icons on every card are scored as decoration (G-10 = 1-2 on four t4 slides) while
+  SKILL.md asks for "an icon beside each heading": owner decision, proposal = icons only where they name the item,
+  numbers shown big instead (`{.num}`, `@kpi`: "key numbers buried in sentences", G-02 / T-KPI-03); (3) the
+  `design-slide` emphasis advice is ignored by an agent that stops when the brief is met (9 of 15 slides without a
+  focal): say it per slide in the fit line; (4) cost: one or two more model calls than python-pptx and SKILL.md
+  re-read on each call keep cost units equal: AC4 stays open.
