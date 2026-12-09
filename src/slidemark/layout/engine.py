@@ -69,6 +69,7 @@ from .l3fill import (
     grow_chevron_table,
     scale_kpi_values,
 )
+from .lightcards import light_cards
 from .pills import expand_pills, has_pills
 from .score import score as score_layout
 from .search import alternatives
@@ -5749,6 +5750,11 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
                 lambda e: _explicit_size(final_ctx, e),
                 grow=not final_ctx.css.active,
             )  # `layout.card_tiles`
+            final_ctx.out = (
+                light_cards(  # `layout.light_cards=icon-top|open`: the other anatomies of light cards
+                    final_ctx.out, fit_body, ctx.lt, theme, lambda e: _explicit_size(final_ctx, e)
+                )
+            )
         final_ctx.out = _valign_cards(final_ctx.out)
         final_ctx.out = _restore_pins(
             final_ctx.out

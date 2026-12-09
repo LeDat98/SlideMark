@@ -290,6 +290,25 @@ class LayoutTokens(BaseModel):
     card_content_centre_under: float = (
         0.8  # ... auto centres when the content fills less of the card's inner height
     )
+    light_cards: Literal["tiles", "icon-top", "open"] = (
+        "tiles"  # the anatomy of LIGHT cards (hollow measure): tiles = today; icon-top = icon disc, heading,
+        # text stacked and centred in the card; open = the same stack with no box, rules between columns
+    )
+    light_cards_fill: float = 0.68  # ... the stack fills this share of the card height (the disc absorbs it)
+    light_cards_disc: str = "primary"  # ... disc colour (a focal card takes `focal.color`)
+    light_cards_disc_max: Length = "1.4in"  # ... the disc is at most this wide ...
+    light_cards_disc_min: Length = "0.55in"  # ... at least this wide (else no disc) ...
+    light_cards_disc_w: float = 0.5  # ... and at most this share of the card width
+    light_cards_head: float = 1.15  # ... the heading is this x its size ...
+    light_cards_head_max: float = 1.3  # ... unless that makes it more than this x the text size
+    light_cards_gap: float = 0.55  # ... air disc -> heading (em of the heading)
+    light_cards_text_gap: float = 0.3  # ... air heading -> text (em of the heading)
+    light_cards_rule_w: float = 0.75  # `open`: the rules between columns / rows (pt; colour = border)
+    light_cards_hrule: bool = True  # `open`: a thin rule between the rows of a grid (off = a plain gap)
+    light_cards_gap_max: Length = "0.9in"  # `open`: the rows of a grid are at most this far apart
+    light_cards_list_gap: Length = (
+        "1.6in"  # `@iconlist`: the rows are spread over the body, at most this far apart
+    )
     card_min_content: float = (
         0.0  # > 0 (e.g. 0.85): no text card is hollow, cards hug until content fills this share (0 = off)
     )
