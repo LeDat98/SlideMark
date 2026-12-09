@@ -110,6 +110,7 @@ def test_completion_is_what_closes_the_band():
         "sparse_left_max": 0.0,
         "band_shift": 0.0,
         "card_balance": False,
+        "card_tiles": False,
     }  # the band balance would also move the block
     for name, number in (
         (JA, 2),

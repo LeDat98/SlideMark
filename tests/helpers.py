@@ -13,4 +13,5 @@ def top_anchored(theme):
     """A copy of ``theme`` without the vertical body fill (tests of growth / hugging pin that geometry)."""
     th = theme.model_copy(deep=True)
     th.layout.body_valign = "top"
+    th.layout.card_tiles = False  # (tiles fill the body: tests of hugging pin the old geometry)
     return th

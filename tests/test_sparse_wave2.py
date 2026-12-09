@@ -90,9 +90,9 @@ def test_a_lone_paragraph_and_a_pinned_size_are_not_grown():
 
 def test_cards_alone_stretch_down_the_body():
     placed, _, _ = lay(
-        "", 1, src=CARDS, grow_max=3.0
+        "", 1, src=CARDS, grow_max=3.0, card_tiles=False
     )  # (a ceiling that keeps the text small keeps the cards compact)
-    off, _, _ = lay("", 1, src=CARDS, cards_to_body=False, grow_max=3.0)
+    off, _, _ = lay("", 1, src=CARDS, cards_to_body=False, grow_max=3.0, card_tiles=False)
     cs = [p for p in placed if isinstance(p.element, Container)]
     cs0 = [p for p in off if isinstance(p.element, Container)]
     assert len(cs) == 3 and len({c.h for c in cs}) == 1
@@ -278,7 +278,7 @@ def _step_cards(placed):
 
 
 def test_sparse_card_look_steps_fill_the_body_top_anchored():
-    placed, _, _ = lay("", 1, src=STEPS)  # the default look: the heading sits in the card
+    placed, _, _ = lay("", 1, src=STEPS, card_tiles=False)  # the default look: the heading sits in the card
     cs = _step_cards(placed)
     assert len(cs) == 3 and len({(c.y, c.h) for c in cs}) == 1
     assert cs[0].y + cs[0].h > 0.8 * H and cs[0].y + cs[0].h <= H  # the cards take the free height
@@ -293,8 +293,8 @@ def test_sparse_steps_fill_the_body_without_a_bar():
     src = STEPS.replace(
         "@steps", "@steps head=arrow"
     )  # (the token acts on the old look's sparse composition)
-    placed, _, _ = lay("", 1, src=src)
-    off, _, _ = lay("", 1, src=src, steps_to_body=False)
+    placed, _, _ = lay("", 1, src=src, card_tiles=False)
+    off, _, _ = lay("", 1, src=src, steps_to_body=False, card_tiles=False)
     cs, cs0 = _step_cards(placed), _step_cards(off)
     assert len(cs) == 3
     assert cs[0].y + cs[0].h > cs0[0].y + cs0[0].h + 0.05 * H

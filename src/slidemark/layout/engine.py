@@ -70,6 +70,7 @@ from .tables import (
     row_pins,
     table_grid,
 )
+from .tiles import tiles
 from .vcentre import vcentre
 from .vfill import fill_body
 
@@ -5714,6 +5715,26 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
                 lambda e: _explicit_size(final_ctx, e),
                 grow=not final_ctx.css.active,
             )
+        if (
+            (
+                kind in ("content", *HOLLOW_FORMS)
+                or (kind == "vocab" and (vocab_info or {}).get("form") in HOLLOW_FORMS)
+            )
+            and not final_ctx.over
+            and final_ctx.out
+            and fit_body
+            and final_ctx.dense_k >= 1.0
+            and not slide.links  # connectors are glued to the boxes the passes before placed
+            and not boxpin.wanted(theme)  # `box.h` / `box.anchor` place exact cards later
+            and not stepspin.pinned(theme)  # `steps-card.h` pins the step cards
+        ):
+            final_ctx.out = tiles(
+                final_ctx.out,
+                fit_body,
+                ctx.lt,
+                lambda e: _explicit_size(final_ctx, e),
+                grow=not final_ctx.css.active,
+            )  # `layout.card_tiles`
         final_ctx.out = _valign_cards(final_ctx.out)
         final_ctx.out = _restore_pins(
             final_ctx.out

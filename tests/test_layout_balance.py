@@ -91,7 +91,8 @@ def test_text_grows_before_cards_stretch():  # 13-brand-aurora slide 2: cards we
 
     items, h = _slide("13-brand-aurora", 2)
     fills = [f for _t, f in card_fills(items)]
-    assert fills and max(fills) >= 0.5 and sum(fills) / len(fills) >= 0.38
+    # (the tiles fill the body: the text grew to its ceiling and the cards are 2x their text, not 3x)
+    assert fills and max(fills) >= 0.45 and sum(fills) / len(fills) >= 0.38
     body = [p for p in items if getattr(p.element, "role", None) == "body"]
     assert 1.2 <= min(p.font_scale for p in body) <= 1.5 + 1e-6  # text grew first, within ``sparse_step_max``
 

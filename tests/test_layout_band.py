@@ -19,8 +19,8 @@ LONE = Path(__file__).resolve().parent / "data" / "lone"  # example slides as th
 def _slide(name: str, number: int, tokens: str = "", folder: Path | None = None) -> list[Placed]:
     md = (folder or ROOT / "examples") / f"{name}.md"
     text = md.read_text(encoding="utf-8")
-    if tokens:
-        text = f"style: {tokens}\n" + text
+    tokens = f"{tokens} layout.card_tiles=off".strip()  # (the band balance is tested without the tiles)
+    text = f"style: {tokens}\n" + text
     deck = parse(text)
     theme, _ = deck_theme(deck, md.parent)
     return layout_slide(deck.slides[number - 1], deck, theme, number - 1)

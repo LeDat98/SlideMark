@@ -53,8 +53,8 @@ def kids(prs, card):
 
 
 def test_token_off_keeps_the_old_geometry(tmp_path):
-    _d, off = make(tmp_path, VS, "layout.card_min_content=0", "off")
-    _d, on = make(tmp_path, VS, "layout.card_min_content=0.95", "on")
+    _d, off = make(tmp_path, VS, "layout.card_min_content=0 layout.card_tiles=off", "off")
+    _d, on = make(tmp_path, VS, "layout.card_min_content=0.95 layout.card_tiles=off", "on")
     c_off, c_on = cards(off), cards(on)
     assert len(c_off) == len(c_on) == 2
     assert all(a.height > b.height for a, b in zip(c_off, c_on, strict=True))  # the hollow cards shrank

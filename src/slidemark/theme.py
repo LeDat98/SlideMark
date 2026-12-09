@@ -277,6 +277,18 @@ class LayoutTokens(BaseModel):
     card_min_fill: float = 0.72  # ... acts when a card's content ends before this share of its height ...
     card_group_min: float = 0.7  # ... or the group is shorter than this share of the body ...
     card_group_aim: float = 0.82  # ... the text grows while the hugged group stays within this share ...
+    card_tiles: bool = (
+        True  # a light card group alone on the slide fills the body; each card's content is centred in it
+    )
+    card_content_valign: Literal["auto", "top", "middle"] = (
+        "auto"  # ... auto: centre content under card_content_centre_under; top = off (old geometry); middle
+    )
+    card_tiles_fill: float = (
+        0.6  # ... the text of such a card grows (under grow_max) until its content fills this share (0 = off)
+    )
+    card_content_centre_under: float = (
+        0.8  # ... auto centres when the content fills less of the card's inner height
+    )
     card_min_content: float = (
         0.0  # > 0 (e.g. 0.85): no text card is hollow, cards hug until content fills this share (0 = off)
     )
@@ -668,6 +680,12 @@ class LayoutTokens(BaseModel):
     steps_card_fill_max: float = 0.92  # ... the card text grows until it fills this share of the card
     steps_arrow_card_h: Length = (
         "0.8in"  # ... its arrows only carry the step number / icon: at most this tall
+    )
+    iconlist_short_share: float = (
+        0.5  # a list item is short when its longest line fits this share of the body width
+    )
+    iconlist_centre_under: float = (
+        0.6  # a one-column list narrower than this share of the body is centred in it
     )
     iconlist_fill_air: float = 2.6  # `iconlist.fill=on`: a row is at most this x its tallest item
     cover_art_nodes: int = 11  # `cover.art=network`: dots (8..12) joined by thin lines
@@ -1137,6 +1155,12 @@ class Theme(Forms6Tokens):  # Forms2/3/4Tokens: DL3b part 2, DL3d part 2, wave 2
     )
     iconlist_icon_pos: Literal["auto", "left", "top"] = (
         "auto"  # `iconlist.icon.pos`: icon beside the text, or above it (auto: top for a row of 3+ columns)
+    )
+    iconlist_cols_short: Literal["auto", "keep"] = (
+        "auto"  # `iconlist.cols.short`: one-column list of 4+ short items (fit half the width): 2 columns
+    )
+    iconlist_order: Literal["auto", "row", "column"] = (
+        "auto"  # `iconlist.order`: item k+1 goes right (row) or down (column); auto: down for a 2-wide list
     )
     # --- wave 2026-10-08 lane F
     # `heading.wrap=on`: a card heading may wrap; off (the default) = one line preferred in a row of cards

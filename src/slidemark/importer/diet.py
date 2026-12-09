@@ -766,7 +766,10 @@ STEPS = (
     _rename_groups,
     _hoist_groups,
 )
-NEEDS_BUILD = (_measured_groups,)  # edits that are right on some slides only: never applied unverified
+NEEDS_BUILD = (  # edits that are right on some slides only: never applied unverified
+    _measured_groups,
+    _hoist_groups,
+)
 
 
 def slim(text: str, base_dir: str | Path | None = None, *, verify: bool = True) -> str:

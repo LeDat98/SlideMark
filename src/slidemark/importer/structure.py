@@ -652,7 +652,7 @@ def make_blocks(pool: list[Item], deck: DeckInfo, icons: list[Item] | None = Non
                 and len(k0.paras) == 1
                 and not k0.paras[0].marker
                 and not (k0.role or "").startswith("callout")
-                and k0.y - top <= 0.3 * it.h
+                and k0.y - top <= 0.5 * it.h  # (tiles centre the content: the heading may start mid-card)
             ):
                 head, body = k0.paras, real[1:]
                 num = "heading" if kname == "number heading" else ""
