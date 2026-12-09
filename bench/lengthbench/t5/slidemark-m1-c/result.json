@@ -1,0 +1,13 @@
+{
+ "arm": "skill-only",
+ "brief": "t5",
+ "calls": "5",
+ "output": "5101",
+ "thinking": "808",
+ "cost": "125295",
+ "cost_above_start": "96515",
+ "images": "1",
+ "docs_attempts": "0",
+ "builds": "3",
+ "seconds": 43.3
+}
