@@ -1554,6 +1554,7 @@ def apply_tokens(theme: Theme, tokens: dict[str, str]) -> tuple[Theme, list[Diag
     diags: list[Diagnostic] = []
     data = theme.model_dump()
     names = set(theme.colors) | {p.split(".", 1)[1] for p in tokens if p.startswith("colors.")}
+    palette_set = False
     for path, raw in tokens.items():
         trial = copy.deepcopy(data)
         try:
@@ -1573,7 +1574,8 @@ def apply_tokens(theme: Theme, tokens: dict[str, str]) -> tuple[Theme, list[Diag
             diags.append(_bad_token(path, raw, why, _HINT_GENERIC))
             continue
         data = trial
-    if "palette" in tokens and "chart_series" not in tokens:
+        palette_set = palette_set or path == "palette"
+    if palette_set and "chart_series" not in tokens:
         data[
             "chart_series"
         ] = []  # a deck palette must clear the preset's chart colours, not hide behind them

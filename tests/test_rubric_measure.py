@@ -237,7 +237,8 @@ def test_lint_is_off_where_the_token_is_zero(tmp_path):
 def test_pale_pie_slice_is_measured_against_the_page(tmp_path):
     src = tmp_path / "d.md"
     src.write_text(
-        "# Split\n\n```pie {labels=percent colors=#14304A,#1F7A74,#DDE3E7}\n,Share\nA,50\nB,30\nその他,20\n```\n",
+        "# Split\n\n```pie {labels=percent colors=#14304A,#1F7A74,#DDE3E7}\n"
+        ",Share\nA,50\nB,30\nその他,20\n```\n",
         encoding="utf-8",
     )
     out = tmp_path / "d.pptx"
