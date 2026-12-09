@@ -382,7 +382,10 @@ One `@word` line turns the blocks under it into a diagram, with secondary keys o
 ratio token (`@1:2:1 timeline`) sets column widths as it does for `@steps`. Looks are tokens named after the form
 (`style: timeline.dot=accent funnel.fill=#1F3A8A,#5A73B4`; list below). The layout names every shape it draws
 (`Timeline 2 dot`, `Funnel 1 up`, `Cycle 3 arrow ccw`), so `slidemark import` writes the form back. A slide that
-lacks what the form needs (`@cycle` with two boxes) warns `<form>-skipped` and is laid out as ordinary blocks; an
+lacks what the form needs (`@cycle` with two boxes) warns `<form>-skipped` and is laid out as ordinary blocks.
+Text after the boxes (`@end`, then a list or a paragraph) is not such a lack: `@vs` `@timeline` `@stairs` `@funnel`
+`@pyramid` `@matrix` `@cycle` draw it under the form at `layout.form_after_grow` 1.25 x the body size (only text
+that would need more than `layout.form_after_max` 0.45 of the body switches the form off, with the warning). An
 unknown key, a wrong choice (`dir=x`) or a key without its form warns with the valid words. One form per slide
 (`form-conflict`). The `build` fit line names the form: `slide 4: timeline 5 (h, marks on), text 16->22pt (grown)`.
 
@@ -569,7 +572,8 @@ a chart with `fill line radius shadow pad` is a framed chart (`align` / `valign`
 room, `bold` / `italic` style its labels); a table's `pad` pads every cell; a KPI card's `color` / `bold` style the
 number and `align` / `valign` place its text; `font` on a code block replaces the mono font; `align valign radius` on an
 `@rows` list act on the bars. A list item takes its own text style on its line: `- 要確認 {color=danger bold=true}` (also
-`{.danger}`; size color font bold italic align, plus fill line on a row of `@rows`).
+`{.danger}`; size color font bold italic align, plus fill line on a row of `@rows`). `- item {.focal}` marks the one
+item the slide is about: bold in the accent (`@arch` `@venn` `@swimlane` `@sequence` `@agenda` read their own item marks).
 
 **Shape block.** An attribute line with a position (any of `x y w h`) and a look (`shape` `fill` `line`) and no content
 after it draws a native shape named `Shape N`, on any slide (an arrow between cards, a badge, a plate):

@@ -53,7 +53,7 @@ Settle these in your reasoning, then write them into the deck (`build` echoes th
   never plain cards; before/after and pros/cons `@vs` / `@proscons`; levels `@stairs`; layers `@nested`; two
   axes `@matrix`. Text beside a chart, table or image says why or so what, never the figure's numbers again.
   Cards need 2+ lines each: one-line facts go in `@iconlist cols=2`, a table or `@kpi`.
-- **One focal point.** Mark the ONE item the title names: card, step or node `{.focal}`, row or bar `hl=`,
+- **One focal point.** Mark the ONE item the title names: card, step, node or list item `{.focal}`, row or bar `hl=`,
   figure `==x==`; the title names none: `@noemph`. The accent (≥ 3:1 on the background) appears only there.
   The rest stays quiet: an icon only where it names its item (not one on every card), no rule under titles
   (`title.rule`, `heading.rule`), no decorative bars or stripes (`top.bar`, `box.stripe`, `kpi.stripe`), a
