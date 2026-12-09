@@ -1,5 +1,5 @@
 """Two anatomies for light cards (``layout.light_cards``): ``icon-top`` (icon disc, heading, text stacked and
-centred in the box) and ``open`` (the same stack, no box, rules between columns); ``tiles`` stays the default."""
+centred in the box) and ``open`` (the same stack, no box, rules between columns); ``tiles`` is the default."""
 
 from __future__ import annotations
 
@@ -32,7 +32,9 @@ JP3 = (
     "## 評価 {icon=check}\n結果を確かめる。\n"
 )
 NOICON = "\n# Plain\n@3\n## One\nAlpha.\n## Two\nBeta.\n## Three\nGamma.\n"
-STEPS = "\n# Steps\n@steps\n## 1 Pilot {.focal}\nTry it small.\n## 2 Grow\nAdd teams.\n## 3 Fix\nWrite rules.\n"
+STEPS = (
+    "\n# Steps\n@steps\n## 1 Pilot {.focal}\nTry it small.\n## 2 Grow\nAdd teams.\n## 3 Fix\nWrite rules.\n"
+)
 BAR = ROW3 + "> The takeaway bar.\n"
 DARK = ROW3.replace("@3", "@3 bg=primary dark")
 ICONLIST = (
@@ -42,7 +44,7 @@ ICONLIST = (
 
 
 def theme_line(style: str, preset: str | None = None) -> str:
-    return ("theme: %s\n" % preset if preset else "") + (f"style: {style}\n" if style else "")
+    return (f"theme: {preset}\n" if preset else "") + (f"style: {style}\n" if style else "")
 
 
 def lay(body: str, style: str = "", preset: str | None = None):

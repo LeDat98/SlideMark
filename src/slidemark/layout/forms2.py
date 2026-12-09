@@ -847,9 +847,10 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
         dmax = min(to_emu(ctx.lt.light_cards_disc_max), round(ctx.lt.light_cards_disc_w * cw))
         want = min(dmax, round(ctx.lt.light_cards_fill * (body.h // rows)))
         dmin = min(to_emu(ctx.lt.light_cards_disc_min), dmax)
+        tw0 = tw  # the text keeps its width (a narrower column breaks the lines differently)
         while want > max(icon, dmin):
             big = geom(S, 1.0, want)
-            if big and sum(big[3]) <= body.h:
+            if big and sum(big[3]) <= body.h and big[2] >= 0.8 * tw0:
                 icon, gi, tw, row_h = big
                 break
             want -= to_emu("0.05in")
