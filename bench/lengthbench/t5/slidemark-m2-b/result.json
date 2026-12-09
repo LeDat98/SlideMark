@@ -1,0 +1,13 @@
+{
+ "arm": "slidemark-m2",
+ "brief": "t5",
+ "calls": "4",
+ "output": "4168",
+ "thinking": "406",
+ "cost": "108403",
+ "cost_above_start": "79624",
+ "images": "1",
+ "docs_attempts": "0",
+ "builds": "1",
+ "seconds": 28.9
+}
