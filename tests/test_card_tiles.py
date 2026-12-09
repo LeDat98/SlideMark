@@ -10,7 +10,10 @@ from slidemark.layout.tiles import _ink
 from slidemark.template import deck_theme
 
 HEAD = "---\ntitle: t\nsizes: title=34 heading=20 body=16\n{style}footer: org\nnum: on\n---\n"
-HEAD_JP = "theme: jp-business\nlang: ja\nsizes: title=32 heading=18 body=16\nstyle: title.band=none\nfooter: 会社\nnum: on\n\n"
+HEAD_JP = (
+    "theme: jp-business\nlang: ja\nsizes: title=32 heading=18 body=16\n"
+    "style: title.band=none\nfooter: 会社\nnum: on\n\n"
+)
 GRID = (
     "\n# Many modes\n@2x2\n"
     "## Text {icon=list}\nWrite.\n## Image {icon=eye}\nDraw.\n"
@@ -206,7 +209,10 @@ def test_row_order_and_keep_tokens():
 
 
 def test_three_short_items_are_centred_in_the_width():
-    short = "\n# Main\n@iconlist cols=1\n- icon=brain **A:** one\n- icon=layers **B:** two\n- icon=gear **C:** three\n"
+    short = (
+        "\n# Main\n@iconlist cols=1\n- icon=brain **A:** one\n- icon=layers **B:** two\n"
+        "- icon=gear **C:** three\n"
+    )
     out, _ = lay(short)
     items = [p for p in out if isinstance(p.element, Text) and p.element.role == "body"]
     left = min(p.x for p in items)

@@ -1157,10 +1157,10 @@ class Theme(Forms6Tokens):  # Forms2/3/4Tokens: DL3b part 2, DL3d part 2, wave 2
         "auto"  # `iconlist.icon.pos`: icon beside the text, or above it (auto: top for a row of 3+ columns)
     )
     iconlist_cols_short: Literal["auto", "keep"] = (
-        "auto"  # `iconlist.cols.short`: a one-column list of 4+ short items (text fits half the width) uses 2 columns
+        "auto"  # `iconlist.cols.short`: one-column list of 4+ short items (fit half the width): 2 columns
     )
     iconlist_order: Literal["auto", "row", "column"] = (
-        "auto"  # `iconlist.order`: item k+1 goes right (row) or down (column); auto: down for a list made 2-wide
+        "auto"  # `iconlist.order`: item k+1 goes right (row) or down (column); auto: down for a 2-wide list
     )
     # --- wave 2026-10-08 lane F
     # `heading.wrap=on`: a card heading may wrap; off (the default) = one line preferred in a row of cards

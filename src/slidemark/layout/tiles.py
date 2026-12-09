@@ -11,7 +11,7 @@ below ("the block floats"). This final pass makes tiles:
   card, with ONE offset per row: the headings of a row stay on one line, the tallest card is centred and the
   lighter ones start at the same height.
 
-``layout.card_content_valign``: ``auto`` (centre when the content fills less than ``card_content_centre_under``
+``layout.card_content_valign``: ``auto`` (centre when the content fills under ``card_content_centre_under``
 of the card's inner height, else it keeps its top inset), ``middle`` (always), ``top`` (this pass is off: the
 geometry the other passes made). A card with the author's ``valign`` keeps it (``engine._valign_cards``).
 Text growth happens in the passes before (never beyond ``layout.grow_max``); this pass moves, never resizes
@@ -55,7 +55,7 @@ def _ink(p: Placed) -> int:
 
 
 def _run_pt(p: Placed) -> float:
-    """The biggest size (pt) the author set on a run or paragraph of a placed text (grown body text is not)."""
+    """The biggest size (pt) the author set on a run or paragraph of a placed text (not grown text)."""
     best = 0.0
     for para in p.element.paragraphs or []:
         sizes = [r.size for r in para.runs if r.size and r.text.strip()]
