@@ -263,7 +263,9 @@ def bound_texts(runs) -> list[str]:
     if " " in "".join(texts):
         texts = _bind_cached(texts, skip)
     out = list(_join_cached(texts, skip, _tok.cjk_unit_join)) if _tok.cjk_unit_join else list(texts)
-    for i, r in enumerate(runs if _tok.cjk_unit_join else ()):  # a key number with its unit (12か月間, 19 minutes) is one unbreakable unit
+    for i, r in enumerate(
+        runs if _tok.cjk_unit_join else ()
+    ):  # a key number with its unit (12か月間, 19 minutes) is one unbreakable unit
         if getattr(r, "emph", None) and not skip[i] and len(out[i].strip()) > 1:
             out[i] = _glue_cjk(out[i].replace(" ", NBSP))
     return out
