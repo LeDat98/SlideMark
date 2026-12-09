@@ -870,7 +870,8 @@ def _connector_crossings(items: list[Placed]) -> list[tuple[Placed, Placed]]:
     blocks = [
         q
         for q in items
-        if isinstance(q.element, Container) or (isinstance(q.element, Shape) and q.element.paragraphs)
+        if (isinstance(q.element, Container) and q.element.attrs.get("_anatomy") != "open")  # no box drawn
+        or (isinstance(q.element, Shape) and q.element.paragraphs)
     ]
     out = []
     for p in items:

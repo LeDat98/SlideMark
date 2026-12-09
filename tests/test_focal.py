@@ -48,7 +48,14 @@ def test_a_hero_kpi_card_is_not_a_focal_card(tmp_path):
 
 
 def test_the_focal_step_has_a_solid_accent_arrow_with_readable_ink(tmp_path):
-    deck, slide = _slide(tmp_path, HEAD + STEPS % "{.focal}")
+    boxed = HEAD.replace("style: ", "style: layout.light_cards=tiles ")  # the arrows over boxed cards
+    deck, slide = _slide(tmp_path, boxed + STEPS % "{.focal}")
     arrows = sorted((s for s in slide.shapes if s.name.endswith("arrow")), key=lambda s: s.left)
     assert [_fill(a) for a in arrows] == ["CA790D", "0B2A3C", "0B2A3C"]
     assert not [d for d in deck.diagnostics if d.rule == "contrast"]
+
+
+def test_the_focal_step_of_open_steps_has_the_accent_disc(tmp_path):
+    _deck, slide = _slide(tmp_path, HEAD + STEPS % "{.focal}")
+    discs = sorted((s for s in slide.shapes if s.name.endswith("disc")), key=lambda s: s.left)
+    assert [_fill(d) for d in discs] == ["CA790D", "0B2A3C", "0B2A3C"]

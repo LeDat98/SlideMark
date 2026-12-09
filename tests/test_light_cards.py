@@ -101,12 +101,13 @@ def rules(out: list[Placed]) -> list[Placed]:
     return [p for p in out if isinstance(p.element, Shape) and p.element.shape == "line"]
 
 
-def test_default_is_tiles_and_unchanged():
+def test_default_is_open_and_tiles_is_the_boxed_layout():
     base, theme, _ = lay(ROW3)
-    assert theme.layout.light_cards == "tiles"
-    same, _, _ = lay(ROW3, "layout.light_cards=tiles")
+    assert theme.layout.light_cards == "open"  # judged best on 2026-12-09 (bench/rubric/runs/2026-12-09-m1)
+    same, _, _ = lay(ROW3, "layout.light_cards=open")
     assert shape_of(base) == shape_of(same)
-    assert not discs(base) and all(c.element.attrs.get("_anatomy") is None for c in cards(base))
+    boxed, _, _ = lay(ROW3, "layout.light_cards=tiles")
+    assert not discs(boxed) and all(c.element.attrs.get("_anatomy") is None for c in cards(boxed))
 
 
 def test_icon_top_disc_within_caps_and_stack_centred():
@@ -303,8 +304,8 @@ def test_iconlist_big_discs_spread_over_the_body():
     assert len(ys) == 2
     tops = [p for p in out if isinstance(p.element, Text) and "iconlist" in p.element.classes]
     assert len(tops) == 4
-    base, _, _ = lay(ICONLIST)
-    assert not discs(base)  # the default is unchanged: bare glyphs
+    base, _, _ = lay(ICONLIST, "layout.light_cards=tiles")
+    assert not discs(base)  # tiles: bare glyphs, as before
     line, _ = fit_line(ICONLIST, "icon-top")
     assert "(icon-top)" in line
 
@@ -337,5 +338,17 @@ def test_open_pptx_has_no_card_shape(tmp_path):
 def test_bad_token_value_is_a_diagnostic_not_a_crash():
     deck = parse(HEAD.format(style=theme_line("layout.light_cards=floating")) + ROW3)
     theme, diags = deck_theme(deck, ".")
-    assert theme.layout.light_cards == "tiles"
+    assert theme.layout.light_cards == "open"
     assert diags or deck.diagnostics
+
+
+def test_open_steps_join_their_discs_with_arrows_and_raise_no_connector_warning(tmp_path):
+    from slidemark import build
+
+    src = "# 導入の流れ\n@steps\n## 調査\n二案に絞る\n## 試行\n十名で試す\n## 展開\n全社へ広げる\n"
+    deck = build(src, tmp_path / "s.pptx")
+    assert not [d for d in deck.diagnostics if d.rule == "connector-crosses"]
+    from pptx import Presentation
+
+    names = [s.name for s in Presentation(tmp_path / "s.pptx").slides[0].shapes]
+    assert sum(n == "Step arrow" for n in names) == 2 and not any(n == "Column rule" for n in names)

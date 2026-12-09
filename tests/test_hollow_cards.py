@@ -19,7 +19,8 @@ BODY = [
     ("Labour", "user", "Staff shortage drives 22% more IT adoption"),
     ("Rivals", "flag", "The top three hold 41% share"),
 ]
-HEAD = "# Market\n> The market grows 1.75x in three years\n@2x2\n"
+# boxed cards on purpose: the hollow measure is about boxes (`layout.light_cards=open` draws none)
+HEAD = "style: layout.light_cards=tiles\n\n# Market\n> The market grows 1.75x in three years\n@2x2\n"
 THIN = HEAD + "".join(f"## {h} {{icon={i}}}\n- {t}\n" for h, i, t in BODY)
 FULL = HEAD + "".join(
     f"## {h} {{icon={i}}}\n- {t}\n- {t} (second reading)\n- {t} (third reading)\n- {t} (fourth reading)\n"
@@ -126,14 +127,17 @@ WORDS = [  # no figures: the key-number emphasis would change the text size and 
     ("Labour", "user", "Staff shortage drives IT adoption"),
     ("Rivals", "flag", "A few players hold the share"),
 ]
-ICONS = "# Market\n@iconlist cols=2 fill=surface\n" + "".join(
+ICONS = "style: layout.light_cards=tiles\n\n# Market\n@iconlist cols=2 fill=surface\n" + "".join(
     f"- icon={i} **{h}** {t}\n" for h, i, t in WORDS
 )
 # (`card_tiles=off`: the tiles pass grows this text until the cards are no longer hollow)
-STRIP = "theme: jp-business\nstyle: layout.card_tiles=off\n\n# Pricing\n@2x2\n" + "".join(
-    f"## {h} {{icon={i}}}\n- {t}\n" for h, i, t in WORDS
+STRIP = (
+    "theme: jp-business\nstyle: layout.card_tiles=off layout.light_cards=tiles\n\n# Pricing\n@2x2\n"
+    + "".join(f"## {h} {{icon={i}}}\n- {t}\n" for h, i, t in WORDS)
 )
-STEPS = "# Plan\n@steps\n" + "".join(f"## {h}\n- {t}\n" for h, _i, t in WORDS[:3])
+STEPS = "style: layout.light_cards=tiles\n\n# Plan\n@steps\n" + "".join(
+    f"## {h}\n- {t}\n" for h, _i, t in WORDS[:3]
+)
 
 
 def test_filled_iconlist_cards_are_judged_by_their_drawn_lines(tmp_path):

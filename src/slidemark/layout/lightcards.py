@@ -356,6 +356,7 @@ def _run(
     drop: set[int] = set()
     after: dict[int, list[Placed]] = {}
     mark = {"_anatomy": mode}
+    disc_at: dict[int, tuple[int, int]] = {}  # card -> its disc's corner (for the arrows of open `@steps`)
     for rw, top, hgt, st_h in zip(rows, tops, heights, stack, strict=True):
         y0 = top + (hgt - st_h) // 2
         hh = max((k.hh for k in rw), default=0)
@@ -390,6 +391,7 @@ def _run(
                 back = c.style.fill if mode == "icon-top" else bg
                 disc = disc_fill(theme, lt, k.focal, back)
                 dx, dy = cx - d // 2, y0
+                disc_at[id(c)] = (dx, dy)
                 if k.icon is not None:
                     attrs = dict(k.icon.element.attrs)
                     name = str(attrs.get("icon", ""))
@@ -495,14 +497,24 @@ def _run(
             after[id(c)] = extra
     ink_rule = Style(line=(sink.get("muted") if open_dark else "border"), line_width=lt.light_cards_rule_w)
 
-    def rule(x: int, y: int, w: int, h: int, name: str) -> Placed:
-        el = Shape(shape="line", attrs={"head": "none", "flip_h": False, "flip_v": False, "shape_name": name})
-        return Placed(element=el, x=x, y=y, w=w, h=h, style=ink_rule)
+    def rule(
+        x: int, y: int, w: int, h: int, name: str, head: str = "none", style: Style = ink_rule
+    ) -> Placed:
+        el = Shape(shape="line", attrs={"head": head, "flip_h": False, "flip_v": False, "shape_name": name})
+        return Placed(element=el, x=x, y=y, w=w, h=h, style=style)
 
+    ink_arrow = Style(line=(sink.get("muted") if open_dark else "muted"), line_width=lt.light_cards_arrow_w)
     rules: list[Placed] = []
     if mode == "open":
         for rw, top, hgt in zip(rows, tops, heights, strict=True):
             for a, b in zip(rw, rw[1:], strict=False):
+                pa, pb = disc_at.get(id(a.c)), disc_at.get(id(b.c))
+                if a.arrow is not None and pa and pb and d:  # a sequence: an arrow from disc to disc, no rule
+                    air = round(d * lt.light_cards_arrow_air)
+                    x0, x1 = pa[0] + d + air, pb[0] - air
+                    if x1 - x0 > air:
+                        rules.append(rule(x0, pa[1] + d // 2, x1 - x0, 0, "Step arrow", "arrow", ink_arrow))
+                    continue
                 rules.append(rule((a.c.x + a.c.w + b.c.x) // 2, top, 0, hgt, "Column rule"))
         if len(rows) > 1 and lt.light_cards_hrule:
             xs = [k.c.x for rw in rows for k in rw]

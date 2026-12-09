@@ -29,7 +29,8 @@ LIST5 = (
 
 
 def make(tmp_path, body: str, style: str = "", name: str = "d"):
-    head = HEAD.format(style=f"style: {style}\n" if style else "")
+    style = f"{style} layout.light_cards=tiles".strip()  # boxed cards: this file is about their geometry
+    head = HEAD.format(style=f"style: {style}\n")
     deck = build(head + body, tmp_path / f"{name}.pptx")
     return deck, Presentation(str(tmp_path / f"{name}.pptx"))
 
