@@ -1396,6 +1396,28 @@ def _card_look_stated(ctx: _Ctx, deck: Deck) -> bool:
     return False
 
 
+def _kpi_look_stated(ctx: _Ctx, deck: Deck) -> bool:
+    """Did the deck ask for the look of its `.kpi` boxes (a box token of the card or kpi class, ``{fill=}`` /
+    ``{line=}`` on a card, another class with a box look, any CSS)? Then ``layout.kpi_fill=open`` keeps it."""
+    if any(r.line != -1 for r in (*deck.css, *ctx.slide.css)):  # (-1: the engine's own ink rules)
+        return True
+    if ctx.theme.card_line_set:
+        return True
+    for k in deck.tokens:
+        head, _, leaf = k.rpartition(".")
+        if head in ("classes.card", "classes.kpi") and leaf in _BOX_LOOK:
+            return True
+    for p in ctx.out:
+        c = p.element
+        if not isinstance(c, Container) or "kpi" not in c.classes:
+            continue
+        own = [n for n in c.classes if n not in ("card", "plain", "focal", "kpi", "hero")]
+        for st in (c.style, *(ctx.theme.classes.get(n) for n in own)):
+            if st is not None and any(getattr(st, k, None) not in (None, False) for k in _BOX_LOOK):
+                return True
+    return False
+
+
 def _own_fill(ctx: _Ctx, c: Container) -> str | None:
     """The fill the author gave this box itself (``{fill=}``, a CSS rule), not one of the card class."""
     return (c.style.fill if c.style is not None else None) or ctx.css.own(c).fill
@@ -5713,7 +5735,8 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
                 scale_kpi_values(final_ctx.out, body_now, ctx.lt, fixed) if lone is final_ctx.out else lone
             )
             if not fixed and not pinned_kpi and ctx.lt.kpi_fill != "off":
-                final_ctx.out = fill_kpi(final_ctx.out, body_now, ctx.lt)  # `layout.kpi_fill`
+                boxed = _kpi_look_stated(final_ctx, deck)  # a box the deck designed stays a box
+                final_ctx.out = fill_kpi(final_ctx.out, body_now, ctx.lt, boxed)  # `layout.kpi_fill`
         if kind == "content" and not final_ctx.over and final_ctx.out and not slide.links:
             final_ctx.out = fill_beside_text(final_ctx.out, body_now, ctx.lt)  # `layout.beside_text`
         if (

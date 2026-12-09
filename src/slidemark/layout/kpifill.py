@@ -1,12 +1,14 @@
 """``layout.kpi_fill``: a KPI row or grid that is the main block of the body uses the body.
 
-* ``off`` (default): nothing here runs; the older lone-row passes decide.
+* ``off``: nothing here runs; the older lone-row passes decide.
 * ``grow``: the cards grow in height until their content fills at least ``kpi_fill_min`` of them (or the body
   is used up), the numbers, labels and notes grow with them (caps: ``kpi_fill_value_max_pt``,
   ``kpi_lone_text_max_pt``), content is centred in the card and the block sits in the body. Another block
   (a list under the cards) keeps its height; the cards take the rest of the body.
-* ``open``: no card box, one very large number size (``kpi_open_value_max_pt``), thin rules between the
-  columns (``kpi_open_rule``), the whole block centred in the body.
+* ``open`` (default): no card box, one very large number size (``kpi_open_value_max_pt``), thin rules between
+  the columns (``kpi_open_rule``), the whole block centred in the body. A deck that states the look of its
+  KPI boxes (a ``card.*`` / ``kpi.fill`` token, ``{fill=}``, a class with a box look, CSS) keeps the boxes:
+  it is laid out as ``grow``.
 
 In both: every non-hero number has ONE size (the largest that fits the narrowest card and the height); a
 hero number is ``kpi_hero_boost`` x bigger where it fits; a label never exceeds ``kpi_label_ratio`` x its
@@ -27,12 +29,13 @@ from .kpiunit import value_em
 from .l3fill import _apply, _body_items, _kpi_parts, _lone_geometry, _value_fit
 
 
-def fill_kpi(out: list[Placed], body: Rect, lt: LayoutTokens) -> list[Placed]:
-    """``out`` with the KPI block of the body laid out by ``layout.kpi_fill`` (``off``: unchanged)."""
+def fill_kpi(out: list[Placed], body: Rect, lt: LayoutTokens, boxed: bool = False) -> list[Placed]:
+    """``out`` with the KPI block of the body laid out by ``layout.kpi_fill`` (``off``: unchanged).
+    ``boxed``: the deck stated the look of its KPI boxes, so ``open`` keeps them (it lays out as ``grow``)."""
     if lt.kpi_fill == "off":
         return out
     try:
-        return _fill(out, body, lt)
+        return _fill(out, body, lt, boxed)
     except Exception:  # never raise on bad input
         return out
 
@@ -89,7 +92,7 @@ def _rebalance(parts: list, lt: LayoutTokens) -> list:
     return new
 
 
-def _fill(out: list[Placed], body: Rect, lt: LayoutTokens) -> list[Placed]:
+def _fill(out: list[Placed], body: Rect, lt: LayoutTokens, boxed: bool = False) -> list[Placed]:
     from .engine import _text_h
 
     if body.h <= 0:
@@ -108,7 +111,8 @@ def _fill(out: list[Placed], body: Rect, lt: LayoutTokens) -> list[Placed]:
     others = [p for p in items if id(p) not in used]
     if any(not isinstance(p.element, Text) or not p.element.paragraphs for p in others):
         return out
-    open_ = lt.kpi_fill == "open" and not others  # an open row is the only block of the body (else: grow)
+    # an open row is the only block of the body and has no box look of the deck's own (else: grow)
+    open_ = lt.kpi_fill == "open" and not others and not boxed
     top0 = min(c.y for c in cards)
     bottom0 = max(c.y + c.h for c in cards)
     below = bool(others) and min(p.y for p in others) >= bottom0 - 2
