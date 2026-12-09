@@ -29,7 +29,7 @@ def test_budgets():
     # 7100 since @stairs / @nested / @flow disc / @cycle icons (wave 2026-10-08 lane B)
     # 7300 since cover.art, the steps card look and shape blocks (wave 2)
     # 7400 since @arch / @swimlane / @sequence / @venn and node roles (run 2026-11-08, diagram-design types)
-    # 6700 and 21,500 characters since 2026-12-09 (docs/TARGETS.md PC4): the page and a brief must come back in
+    # 6700 and 21,500 characters since 2026-12-09 (docs/TARGETS.md PC4): the page and a brief must fit in
     # one 30,000-character tool result, or the agent spends two more calls re-reading (cost is calls first)
     text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     assert _tokens(text) <= 6700 and len(text) <= 21500
