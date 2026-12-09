@@ -153,6 +153,9 @@ class Run(Model):
     size: float | None = None  # pt of this run alone (None = the paragraph's); set by `kpi.unit.size`
     # True = `[x]{size=28}`: the author pinned `size` exactly; no pass grows, shrinks or clamps it
     exact: bool = False
+    # derived key-number emphasis (`layout/numemph.py`): drawn at this x the paragraph's size; the renderer
+    # marks it (`bmk`) so the importer reads plain text back; never set by the parser
+    emph: float | None = None
 
 
 class Paragraph(Model):

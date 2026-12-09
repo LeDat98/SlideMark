@@ -13,6 +13,7 @@ from pptx.util import Emu, Pt
 from ..ir import Paragraph, Run, Style
 from ..layout import jbreak, measure
 from ..layout.css import insets, transform_text
+from ..layout.numemph import EMPH_MARK
 from ..units import EMU_PER_PT
 from .util import RenderCtx, hex6, rgb
 
@@ -300,11 +301,17 @@ def fill_text(
                     rsize = (
                         run.size  # `[x]{size=28}`: exact, whatever the layout grew or shrank
                         if run.exact and run.size
+                        else size * run.emph  # a derived key number: a share of the paragraph's size
+                        if run.emph
                         else min(run.size * scale, size)  # `kpi.unit.size`: never above the number
                         if run.size
                         else size
                     )
                     _format_run(rc, r, run, pst, rsize, seg[a:b], scale, sq, mono)
+                    if run.emph:
+                        r._r.get_or_add_rPr().set(
+                            "bmk", EMPH_MARK
+                        )  # the importer reads it back as plain text
                 prev = seg
                 prev_r = None if run.highlight else r  # a badge carries its own padding
                 first_text = first_text or seg

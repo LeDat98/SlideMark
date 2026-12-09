@@ -12,6 +12,7 @@ from pptx.oxml.ns import qn
 
 from ..ir import Diagnostic
 from ..layout.jbreak import SOFT_BREAK_MARK
+from ..layout.numemph import EMPH_MARK
 
 _MISSING = re.compile(r"\[(image|video|audio): (.*)\]", re.S)
 MONO = ("consolas", "courier", "menlo", "monaco", "mono", "source code")
@@ -31,6 +32,7 @@ class RunT:
     link: str | None = None
     size: float | None = None
     span: str = ""  # `size=34 bold=true color=#1F5FA8`: written as `[text]{span}` (recognise, recognise2)
+    derived: bool = False  # a key number the layout drew big (numemph): styled like its neighbours on read
 
 
 @dataclass
@@ -216,6 +218,7 @@ def _read_run(r, ctx: ReadCtx, part) -> RunT:
     rpr = r.find(qn("a:rPr"))
     if rpr is None:
         return run
+    run.derived = rpr.get("bmk") == EMPH_MARK
     run.bold = rpr.get("b") in ("1", "true")
     run.italic = rpr.get("i") in ("1", "true")
     run.strike = (rpr.get("strike") or "noStrike") != "noStrike"
@@ -294,6 +297,7 @@ def read_paras(
                     runs.append(_read_run(ch, ctx, part))
         while runs and runs[-1].text == "\n":
             runs.pop()
+        _undo_emphasis(runs)
         if not "".join(r.text for r in runs).strip() and not keep_empty:
             continue
         size = next((r.size for r in runs if r.size), None)
@@ -305,6 +309,22 @@ def read_paras(
         out.append(ParaT(runs=runs, marker=marker, size=size, marl=marl, lvl_attr=lvl_attr, align=algn))
     _levels(out)
     return out, slidenum
+
+
+def _undo_emphasis(runs: list[RunT]) -> None:
+    """A derived key-number run (``bmk="ne"``) was plain text in the source: it takes the style of the text
+    next to it (before it, else after it), or the base size (its size / 1.3) when it stands alone."""
+    for i, r in enumerate(runs):
+        if not r.derived:
+            continue
+        cands = [q for q in [*runs[:i][::-1], *runs[i + 1 :]] if not q.derived and q.text.strip()]
+        near = next((q for q in cands if not q.bold), cands[0] if cands else None)  # a label is not the text
+        if near is not None:
+            r.bold, r.italic, r.size, r.color = near.bold, near.italic, near.size, near.color
+        else:
+            r.bold, r.color = False, None
+            r.size = round(r.size / 1.3, 1) if r.size else None
+        r.derived = False
 
 
 def _levels(paras: list[ParaT]) -> None:
