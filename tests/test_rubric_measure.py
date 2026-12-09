@@ -380,7 +380,7 @@ def test_the_drawn_paragraph_gap_is_read(tmp_path):
     assert M._frame_text(box, tf)[0] > plain + 2 * 30 * 12700  # two gaps of 40 pt replace the token gap
 
 
-# --------------------------------------------------------------------------- decks that do not name their shapes
+# --------------------------------------------------------------------------- decks with unnamed shapes
 
 
 def _foreign(tmp_path, build):
