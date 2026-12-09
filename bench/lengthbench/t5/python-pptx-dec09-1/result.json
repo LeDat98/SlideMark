@@ -1,0 +1,13 @@
+{
+ "arm": "python-pptx",
+ "brief": "t5",
+ "calls": "5",
+ "output": "11971",
+ "thinking": "2246",
+ "cost": "156960",
+ "cost_above_start": "128212",
+ "images": "2",
+ "docs_attempts": "0",
+ "builds": "2",
+ "seconds": 82.3
+}
