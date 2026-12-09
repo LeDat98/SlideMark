@@ -299,7 +299,8 @@ def read_paras(
                     runs.append(_read_run(ch, ctx, part))
         while runs and runs[-1].text == "\n":
             runs.pop()
-        ctx.emph_seen += _undo_emphasis(runs)
+        if n := _undo_emphasis(runs):
+            ctx.emph_seen = getattr(ctx, "emph_seen", 0) + n
         if not "".join(r.text for r in runs).strip() and not keep_empty:
             continue
         size = next((r.size for r in runs if r.size), None)
