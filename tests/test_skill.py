@@ -32,7 +32,7 @@ def test_budgets():
     # 6700 and 21,500 characters since 2026-12-09 (docs/TARGETS.md PC4): the page and a brief must fit in
     # one 30,000-character tool result, or the agent spends two more calls re-reading (cost is calls first)
     text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-    assert _tokens(text) <= 6700 and len(text) <= 21500
+    assert _tokens(text) <= 6500 and len(text) <= 21000
     refs = sorted((SKILL / "reference").glob("*.md"))
     assert len(refs) >= 5
     for p in refs:

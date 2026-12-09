@@ -24,9 +24,10 @@ sits: `slide 2: lead + 4 kpi cards 46% of body, value 48->40pt (shrunk to fit), 
 the form used, text size asked->reached (grown or shrunk to fill unless pinned: `size=`, `sizes: body=14!`),
 free space, attributes `took` / `ignored`.
 
-**Done = 0 warnings, the counts your brief asks for, fit lines that match what you decided, and one look at
-`sheet.png` (ONE Read, in the same turn as the build): reply.** Else edit `deck.md` once and run
-`slidemark build deck.md -o deck.pptx --png sheet.png`; never render, re-open the .pptx or run another
+**Done = no `warning` line (`info` lines and `design-slide` need no rebuild), every fact and count of the
+brief on a slide, fit lines that match what you decided, and one look at `sheet.png` (ONE Read, in the same
+turn as the build; look for cut or overlapping text and uneven gaps): reply.** Else edit `deck.md` once and
+run `slidemark build deck.md -o deck.pptx --png sheet.png`; never render, re-open the .pptx or run another
 command. Usual path: read the brief and this page in one call, build + look, reply = 3 calls; one fix round
 = 4. (No heredoc? Write `deck.md`, build in the same turn.)
 
@@ -69,10 +70,6 @@ Settle these in your reasoning, then write them into the deck (`build` echoes th
   ≥ 0.5in. Pin floors (`sizes: title=36! body=14!`) and cut text or split the slide instead of shrinking.
   Fonts: Arial, Calibri, Cambria, Georgia; Japanese Meiryo or Yu Gothic. Paragraphs left-aligned, no full
   stop after a title, titles keep one place and size.
-
-**Check before handing back:** every fact of the brief is on a slide; `build` reports 0 warnings; one read of
-`sheet.png`, slide by slide: text cut or overlapping, uneven gaps, a number split from its unit, a slide of
-only text. Fix in `deck.md` and rebuild once.
 
 **Deck file:** palette and fonts in the header, never a hex on a slide; `footer:` / `num: on` in the header;
 `@section` dividers; one form per slide kind reused with the same `sizes:`; the `>` takeaway bar at or above
@@ -208,9 +205,8 @@ goes full width below. Each table/chart/image/code outside a box is its own bloc
 
 **`@` line** (only if the automatic layout is wrong; one per slide, tokens space separated):
 `@3` columns · `@2x2` grid · `@1:2` ratios · `@aab/aac` areas (letters = blocks in order, `.` empty) ·
-`chevron` steps (heading + 1–2 short bullets) · `steps` numbered arrows over cards, each card: icon disc, bold
-heading, text, top-anchored; the arrow's number is the only step label (no caption: a `steps.caption=` would
-number twice; `steps head=arrow` puts the headings in the arrows, then `num` captions the number) · `rows` a `1.` list alone as numbered bars (`rows plain` = unnumbered, `rows.glyph=■ rows.stripe=a,b`) ·
+`chevron` steps (heading + 1–2 short bullets) · `steps` numbered arrows over cards (icon disc, bold heading,
+text; the arrow's number is the only step label; `steps head=arrow` puts the headings in the arrows) · `rows` a `1.` list alone as numbered bars (`rows plain` = unnumbered, `rows.glyph=■ rows.stripe=a,b`) ·
 `items` bullets of each box as item cards (`item.fill` `item.border-left="5pt solid secondary"` `item.size`) · `num` a
 numbered circle on each box heading (`box.num.fill`) · `flow` cards with arrows · `a>b` arrow, `a-b` line between blocks · `@dense` · `@build` click-to-reveal · `@t=fade` transition ·
 `@bg=#0B1020` or `@bg="linear-gradient(135deg,#1A0B2E,#7A1FA2)"` background (dark flips text light; `@dark`
@@ -283,7 +279,7 @@ styles one list line; a chart frame takes `{fill= radius= pad=}`.
 Table: ` ```table ` fence with CSV (first row = header; quote cells with commas: `"1,240"`), or a GFM table.
 Options on the fence or the line before: `{widths=3:1:1 align=lrr header=1 hcol=1 rowh=0.8in .zebra}` (one `align` letter
 per column); `.gantt` draws filled period cells as bars; `hl=Metro,Kyoto` emphasises the rows whose first cell
-matches, `hlcol=Q3` a column (highlight only what the takeaway names; an unexplained highlight reads as arbitrary). Merge: a lone `<` joins the cell to the left, `^` the cell above.
+matches, `hlcol=Q3` a column (only what the takeaway names). Merge: a lone `<` joins the cell to the left, `^` the cell above.
 
 Chart fence kinds: `column bar line area pie doughnut scatter radar stacked-column stacked-bar waterfall` (waterfall: one row, `=` cell = total). CSV body:
 first row = categories (first cell empty), then one row per series (name first). Options: `title="..."`
@@ -323,8 +319,7 @@ category or a series). Numbers may be
 
 ## Rules
 
-- One message per slide (the `>` lead); at most 4 boxes × 6 bullets and 8 table rows, else split the slide.
+- At most 4 boxes × 6 bullets and 8 table rows on a slide, else split it.
 - Set a position or size only where the default would not serve the slide: the layout fits text itself.
-- Every image has alt text.
 - A warning carries its fix after `->`: apply it to the named line only (`contrast`: paste the hint's colour;
   `overflow`: shorten or split).
