@@ -16,6 +16,8 @@ from slidemark import build, parse
 from slidemark.importer import import_pptx
 from slidemark.template import deck_theme
 
+from .kpi_pin import pin_off
+
 HEAD = (
     "theme: none\n"
     "colors: bg=#FFFFFF fg=#222B36 primary=#142B4D secondary=#1F5FA8 accent=#E09F1F teal=#2A9D8F "
@@ -24,7 +26,7 @@ HEAD = (
 
 
 def make(tmp_path, text: str, name: str = "d"):
-    deck = build(HEAD + text, tmp_path / f"{name}.pptx")
+    deck = build(HEAD + pin_off(text), tmp_path / f"{name}.pptx")
     return deck, Presentation(str(tmp_path / f"{name}.pptx"))
 
 

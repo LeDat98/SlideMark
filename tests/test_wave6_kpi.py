@@ -64,11 +64,14 @@ sizes: body=16
 """
 
 
-def lay(src: str, mode: str | None):
+def lay(src: str, mode: str | None, **tokens):
     deck = parse(src)
     theme, _ = resolve_theme(deck.theme, EX)
+    upd = dict(tokens)
     if mode is not None:
-        theme = theme.model_copy(update={"layout": theme.layout.model_copy(update={"kpi_fill": mode})})
+        upd["kpi_fill"] = mode
+    if upd:
+        theme = theme.model_copy(update={"layout": theme.layout.model_copy(update=upd)})
     return layout_slide(deck.slides[0], deck, theme, 0)
 
 
@@ -101,13 +104,15 @@ def _labels(placed):
     ]
 
 
-def test_token_default_is_off():
-    assert LayoutTokens().kpi_fill == "off"
+def test_token_default_is_open():
+    assert LayoutTokens().kpi_fill == "open"
 
 
-def test_off_equals_default():
-    a, b = lay(ROW, "off"), lay(ROW, None)
-    assert [(p.x, p.y, p.w, p.h) for p in a] == [(p.x, p.y, p.w, p.h) for p in b]
+def test_default_equals_explicit_open_and_differs_from_off():
+    a, b, off = lay(ROW, None), lay(ROW, "open"), lay(ROW, "off")
+    box = lambda pl: [(p.x, p.y, p.w, p.h) for p in pl]  # noqa: E731
+    assert box(a) == box(b)
+    assert box(a) != box(off)
 
 
 @pytest.mark.parametrize("mode", ["grow", "open"])
@@ -122,7 +127,7 @@ def test_row_fills_body_one_size(mode):
 
 
 def test_grow_cards_share_a_height_and_content_is_centred():
-    placed = lay(ROW, "grow")
+    placed = lay(ROW, "grow", kpi_fill_wrap=0)  # one row
     cards = _cards(placed)
     assert len({(c.y, c.h) for c in cards}) == 1
     for c in cards:
@@ -137,7 +142,7 @@ def test_grow_cards_share_a_height_and_content_is_centred():
 
 
 def test_open_has_no_box_and_rules():
-    placed = lay(ROW, "open")
+    placed = lay(ROW, "open", kpi_fill_wrap=0)  # one row: 3 rules between 4 columns
     for c in _cards(placed):
         assert c.style.fill == "transparent" and not c.style.shadow
     rules = [
@@ -174,3 +179,80 @@ def test_grid_one_size(mode):
 )
 def test_odd_input_no_crash(src, mode):
     lay(src, mode)
+
+
+# ---------------------------------------------------- the open default (two rows, label ratio)
+
+
+def _kpis(n: int, label: str = "Label") -> str:
+    return "".join(f"## {label} {i} {{.kpi}}\n{i}0%\n" for i in range(1, n + 1))
+
+
+def _row_counts(placed) -> list[int]:
+    cards = _cards(placed)
+    return [sum(1 for c in cards if c.y == y) for y in sorted({c.y for c in cards})]
+
+
+@pytest.mark.parametrize("tokens,expected", [({}, [2, 2]), ({"kpi_fill_wrap": 0}, [4])])
+def test_four_lone_cards_take_two_rows_unless_wrap_is_off(tokens, expected):
+    assert _row_counts(lay("theme: jp-business\n\n# t\n@kpi\n" + _kpis(4), None, **tokens)) == expected
+
+
+def test_three_cards_stay_one_row():
+    assert _row_counts(lay("theme: jp-business\n\n# t\n@kpi\n" + _kpis(3), None)) == [3]
+
+
+def test_four_cards_with_a_list_under_them_stay_one_row():
+    src = "theme: jp-business\n\n# t\n@kpi\n" + _kpis(4) + "@end\n- a point under the cards\n- another one\n"
+    assert _row_counts(lay(src, None)) == [4]
+
+
+def test_label_steps_down_before_the_number_on_a_short_row():
+    src = "theme: jp-business\nsizes: body=16\n\n# t\n@kpi\n" + _kpis(3, "A much longer label here")
+    src += "@end\n" + "".join(f"- point {i}\n" for i in range(10))  # a list shares the body: short card rows
+    lt = LayoutTokens()
+    placed = lay(src, "grow")
+    v, labs = min(_vals(placed)), _labels(placed)
+    strict = lay(src, "grow", kpi_label_ratio_min=0.6)  # ratio_min = ratio: the label never steps down
+    assert max(_labels(strict)) > max(labs) + 0.01  # the label stepped down ...
+    assert v > min(_vals(strict)) + 0.01  # ... so the number stays larger
+    assert min(labs) >= lt.kpi_label_ratio_min * v - 0.01  # never below ratio_min x the number
+    assert min(labs) >= lt.kpi_label_min_pt - 0.01
+
+
+def test_open_block_text_is_judged_by_the_contrast_lint():
+    from slidemark.lint import lint
+    from slidemark.template import deck_theme
+
+    src = (
+        "theme: none\ncolors: bg=#FFFFFF fg=#1F2937 primary=#84CC16\nstyle: kpi.color=#84CC16\n\n# t\n@kpi\n"
+    )
+    deck = parse(src + _kpis(3))
+    theme, _ = deck_theme(deck, ".")
+    placed = [layout_slide(s, deck, theme, i) for i, s in enumerate(deck.slides)]
+    assert all(c.style.fill == "transparent" for c in _cards(placed[0]))
+    assert any(d.rule == "contrast" for d in lint(deck, placed, theme))
+
+
+def test_cjk_two_by_two_has_two_rows_and_every_number_fits_its_column():
+    src = (
+        "theme: jp-business\nlang: ja\n\n# 市場\n@kpi\n"
+        "## 国内市場規模 {.kpi}\n2.1兆円\n## 導入率 {.kpi}\n38%\n"
+        "## 前年比成長率 {.kpi}\n+22%\n## 上位3社シェア {.kpi}\n41%\n"
+    )
+    placed = lay(src, None)
+    assert _row_counts(placed) == [2, 2]
+    for p in placed:
+        if isinstance(p.element, Text) and p.element.role == "body" and _in_card(placed, p):
+            para = p.element.paragraphs[0]
+            pt = para.style.font_size * p.font_scale
+            assert len(p.element.paragraphs) == 1
+            assert len(para.plain) * pt * 1.0 <= p.w / 12700  # full-width ~ 1em per char fits on one line
+
+
+def test_style_token_off_reaches_the_literal_field():
+    from slidemark.template import deck_theme
+
+    deck = parse("theme: jp-business\nstyle: layout.kpi_fill=off\n\n# t\n- a\n")
+    theme, diags = deck_theme(deck, ".")
+    assert theme.layout.kpi_fill == "off" and not diags

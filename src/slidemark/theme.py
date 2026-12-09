@@ -13,7 +13,7 @@ import difflib
 import re
 from functools import cache
 from pathlib import Path
-from typing import Any, Literal, get_args
+from typing import Any, Literal, get_args, get_origin
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
@@ -35,7 +35,12 @@ def _coerce_bools(cls, data):
         return data
     out = dict(data)
     for name, f in cls.model_fields.items():
-        if f.annotation is not bool or name not in out:
+        if name not in out:
+            continue
+        if f.annotation is not bool:
+            lits = get_args(f.annotation) if get_origin(f.annotation) is Literal else ()
+            if "off" in lits and (out[name] is None or out[name] is False):  # `...=off` read as None/False
+                out[name] = "off"
             continue
         v = out[name]
         if v is None or (isinstance(v, str) and v.strip().lower() in _OFF):
@@ -2431,10 +2436,6 @@ def normalize_token(path: str, raw: str, names: set[str] | None) -> list[tuple[s
         in_class and leaf in Style.model_fields and _is_length_type(Style.model_fields[leaf].annotation)
     ):
         return [(path, _length_value(raw))]
-    if parts[0] == "layout" and len(parts) == 2 and (f := LayoutTokens.model_fields.get(leaf)):
-        word = _unquote(raw).strip().lower()
-        if word in get_args(f.annotation):  # a word of a Literal token (`kpi_fill=off`), not "no value"
-            return [(path, word)]
     return [(path, _value(raw))]
 
 

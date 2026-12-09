@@ -108,7 +108,7 @@ def test_lone_table_text_stops_at_the_ceiling_but_rows_still_stretch():
 
 
 def test_kpi_value_label_and_caption_stop_at_the_ceiling():
-    off, capped, free = (lay("", 1, src=KPI, **kw)[0] for kw in (OFF, {}, HUGE))
+    off, capped, free = (lay("", 1, src=KPI, kpi_fill="off", **kw)[0] for kw in (OFF, {}, HUGE))
     value = lambda pl: max(s for s in _sizes(pl))  # noqa: E731
     assert value(free) > 1.5 * value(off) * (1 + EPS)  # kpi_lone_value_grow 2.4
     assert value(off) < value(capped) <= value(off) * 1.5 * (1 + EPS)

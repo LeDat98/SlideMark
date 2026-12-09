@@ -197,8 +197,13 @@ def _fill(out: list[Placed], body: Rect, lt: LayoutTokens, boxed: bool = False) 
             res[id(c0)] = c.model_copy(update={"y": y, "h": card_h, "style": c_style})
             cy = y + (card_h - content) // 2
             res[id(h0)] = h2.model_copy(update={"y": cy, "h": hh})
+            own_valign = getattr(c.element.style, "valign", None)  # `{.kpi valign=...}` is honoured
             res[id(m0)] = m2.model_copy(
-                update={"y": cy + hh + gap, "h": mh, "style": m2.style.merged(Style(valign="top"))}
+                update={
+                    "y": cy + hh + gap,
+                    "h": mh,
+                    "style": m2.style.merged(Style(valign=own_valign or "top")),
+                }
             )
     if others:
         first = min(p.y for p in others)

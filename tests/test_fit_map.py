@@ -33,7 +33,7 @@ def test_kpi_row_names_cards_value_size_and_free_space(tmp_path):
         "# T\n> lead\n## 売上高 {.kpi .hero}\n1,280億円\n+8%\n## 営業利益 {.kpi}\n96億円\n+12%\n"
         "## 利益率 {.kpi}\n7.5%\n+0.3pt\n## ROE {.kpi}\n9.0%\n+0.8pt\n"
     )
-    line = one(md, tmp_path, HEAD + "style: kpi.value.size=48\n")
+    line = one(md, tmp_path, HEAD + "style: kpi.value.size=48 layout.kpi_fill=off\n")
     assert line.startswith("slide 1: lead + 4 kpi (hero) cards ")
     share = int(re.search(r"cards (\d+)% of body", line).group(1))
     assert 30 <= share <= 80

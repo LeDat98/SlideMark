@@ -18,6 +18,7 @@ from slidemark.units import EMU_PER_PT, to_emu
 
 JA = """theme: jp-business
 lang: ja
+style: layout.kpi_fill=off
 
 # 2027年度の経営目標
 > 売上・利益ともに過去最高を目指す
@@ -34,7 +35,9 @@ lang: ja
 9.0%
 +0.8pt
 {tail}"""
-EN = """# Q3 results
+EN = """style: layout.kpi_fill=off
+
+# Q3 results
 > Revenue and margin both beat plan
 {grid}## Revenue {{.kpi{hero}}}
 $4.2M
