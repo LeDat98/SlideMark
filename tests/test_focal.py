@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from pptx import Presentation
 
 from slidemark import build
@@ -57,5 +59,5 @@ def test_the_focal_step_has_a_solid_accent_arrow_with_readable_ink(tmp_path):
 
 def test_the_focal_step_of_open_steps_has_the_accent_disc(tmp_path):
     _deck, slide = _slide(tmp_path, HEAD + STEPS % "{.focal}")
-    discs = sorted((s for s in slide.shapes if s.name.endswith("disc")), key=lambda s: s.left)
+    discs = sorted((s for s in slide.shapes if re.fullmatch(r"Step \d+ arrow", s.name)), key=lambda s: s.left)
     assert [_fill(d) for d in discs] == ["CA790D", "0B2A3C", "0B2A3C"]

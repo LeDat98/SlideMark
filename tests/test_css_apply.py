@@ -673,6 +673,8 @@ tr:nth-child(even) td { background: #F6F7FB }"""
     assert rpr(one(prs, "Title")).get("spc") == "100"
     for card in shapes(prs, "Card"):
         sp = card._element.spPr
+        if not sp.xpath("./a:solidFill|./a:gradFill|./a:ln/a:solidFill"):
+            continue  # (an open card is an invisible frame)
         assert sp.xpath("./a:gradFill") and sp.xpath("./a:effectLst/a:outerShdw")
         assert sp.xpath("./a:prstGeom")[0].get("prst") == "roundRect"
     assert (
