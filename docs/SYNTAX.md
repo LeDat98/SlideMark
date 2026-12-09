@@ -739,7 +739,7 @@ styled (a span, `==x==`, bold or colour on the number, `{size=}`, `.num` `.kpi` 
 footnotes, dense slides, `@noemph` slides, link trees, dates (`2027年度`, `2026年3月`, `Q3 2026`, a bare year),
 ordinals and step numbers, ranges (`10-12`) and a count of one (`1名`). A slide with more than
 `number.emph.max_items` (6) such items is left alone. Tokens: `style: number.emph=off`, `number.emph.scale=1.3`,
-`number.emph.color=primary` (`off` keeps the text colour), `number.emph.max_chars=44`, `number.emph.max_items=6`. The
+`number.emph.color=primary` (`off` keeps the text colour), `number.emph.max_chars=44`, `number.emph.max_items=6`, `number.emph.wrap=flat|scale` (`flat`, default: in a paragraph that wraps to 2+ lines the number keeps bold + colour but the text size, so line spacing stays even; `scale` keeps the bigger size everywhere). A number with its unit (`12か月間`, `10,800円`) never breaks across lines. The
 emphasis is derived at layout time: it is not in the source, and `slidemark import` reads it back as plain text
 (a run marked `bmk="ne"`; a source without such runs imports with `style: number.emph=off` when the rebuilt deck would
 draw one). Implemented in `src/slidemark/layout/numemph.py` (`Run.emph`).

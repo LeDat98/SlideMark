@@ -234,7 +234,7 @@ def _para_range(p: Paragraph, max_chars: int) -> tuple[int, int] | None:
     return t.start, t.end
 
 
-def _split(p: Paragraph, a: int, b: int, scale: float, color: str | None) -> Paragraph:
+def _split(p: Paragraph, a: int, b: int, scale: float, color: str | None, wrap: bool = False) -> Paragraph:
     runs: list[Run] = []
     pos = 0
     for r in p.runs:
@@ -246,7 +246,7 @@ def _split(p: Paragraph, a: int, b: int, scale: float, color: str | None) -> Par
         i, j = max(a, lo) - lo, min(b, hi) - lo
         if i > 0:
             runs.append(r.model_copy(update={"text": r.text[:i]}))
-        upd: dict = {"text": r.text[i:j], "bold": True, "emph": scale}
+        upd: dict = {"text": r.text[i:j], "bold": True, "emph": scale, "emph_wrap": wrap}
         if color:
             upd["color"] = color
         runs.append(r.model_copy(update=upd))
@@ -324,7 +324,9 @@ def _apply(slide: Slide, deck, theme) -> Slide:
             color = "accent"
         paras = list(el.paragraphs)
         for k, a, b in found:
-            paras[k] = _split(paras[k], a, b, scale, color)
+            paras[k] = _split(
+                paras[k], a, b, scale, color, getattr(theme, "number_emph_wrap", "flat") == "flat"
+            )
         new = el.model_copy(update={"paragraphs": paras})
         if box is None:
             elements[i] = new

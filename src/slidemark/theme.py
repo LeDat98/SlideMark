@@ -1081,6 +1081,9 @@ class Theme(Forms6Tokens):  # Forms2/3/4Tokens: DL3b part 2, DL3d part 2, wave 2
     number_emph_scale: float = 1.3  # ... the number is this x the text size (bold)
     number_emph_color: str | None = "primary"  # ... in this colour (None = the text's; accent in a focal box)
     number_emph_max_chars: int = 44  # ... only in an item whose own text is at most this long (one sentence)
+    number_emph_wrap: Literal["flat", "scale"] = (
+        "flat"  # ... in a paragraph that wraps the number keeps bold + colour, not the bigger size
+    )
     number_emph_max_items: int = 6  # ... and only on a slide with at most this many such items
     bullet: str | None = None  # glyph of bullet lists (None = the built-in "•" / "–")
     bullet_color: str | None = None  # ... its color (None = the text color)

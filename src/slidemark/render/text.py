@@ -256,6 +256,9 @@ def fill_text(
         para.space_before = Pt(size * gap) if (i > 0 and para_gap) else Pt(0)
         para.space_after = Pt(0)
         _set_bullet(para, p, size, rc)
+        if box_w is not None and not field and any(r.emph and r.emph_wrap for r in p.runs):
+            wp = (box_w - pl - pr - (measure.list_indent(size, p.level)[0] if p.marker else 0)) / EMU_PER_PT
+            p = measure.flat_emph(p, pst, wp, size)  # a wrapped paragraph keeps the number at the text size
         sq = 0.0
         cuts: dict[int, list[int]] = {}
         if box_w is not None and not field and not measure.has_exact(p):  # exact spans: no uniform-size model
