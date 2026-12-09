@@ -61,6 +61,7 @@ step does not apply (no visual risk to lint, or no syntax).
 | `waterfall` chart (bridge, `=` totals, native stacked columns) | x | x | x | x | x | x | x | - |
 | Chart defaults (design wave 2): accent-free preset palettes, pie `labels=on` = share on the wedge, larger legend / labels (`render.chart_legend_scale`, `chart_pie_label_*`), line label collision (`chart_collide_em`), `chart-scale` info line (`chart_scale_ratio`; info, not a warning, so a brief that wants both series on one chart still builds with 0 warnings) | x | x | x | x | x | x | x | - |
 | Chart takeaway: `hl=` emphasised points + `note=` callout with pointer (pinned plot area) | x | x | x | x | x | x | x | x |
+| Chart series non-text contrast on by default (`render.chart_series_contrast=3`, WCAG 1.4.11): series, each bar of a one-series chart with `colors=`, each pie / doughnut slice (on the page); one warning per chart whose hint is the whole repaired `{colors=...}` list; built-in preset `chart_series` pass 3:1 on `bg` and `surface`; a deck `palette=` replaces the preset `chart_series` (`tests/test_chart_series_contrast.py`) | x | x | x | x | x | x | x | - |
 | Table cell badges as native rounded pills (`layout.table_pills`, `pill` class, importer folds `Pill` back) | x | - | x | x | x | x | x | - |
 | `{.gantt}` tables (native bars over period cells, `gantt` class) | x | x | x | x | x | x | x | - |
 | Composed covers (`cover.band_h/pad/gap/rule/footer` tokens) | x | - | x | x | x | x | x | - |

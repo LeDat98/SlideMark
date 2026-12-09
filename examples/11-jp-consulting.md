@@ -6,7 +6,7 @@ density: dense
 colors: primary=#1E3A5F danger=#C00000 success=#2E7D32
 fonts: heading="Yu Gothic" body="Yu Gothic"
 sizes: title=24 body=11
-style: palette=primary,#7FA3C7,danger,#BFC7D1
+style: palette=primary,#5E8BB8,danger,#8896A9
 
 # 物流DX推進計画
 2027–2029年度　取締役会資料

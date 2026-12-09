@@ -733,7 +733,7 @@ class RenderTokens(BaseModel):
     ink_auto: bool = True  # derive readable text colors the deck did not set (`style: ink.auto=off` disables)
     contrast_min: float = 4.5  # contrast ratio auto ink aims for (normal text)
     chart_series_contrast: float = (
-        0.0  # > 0: lint a chart series fill under this ratio on its background (3 = WCAG 1.4.11)
+        3.0  # > 0: lint a chart series fill under this ratio on its background (3 = WCAG 1.4.11)
     )
     accent_mark_contrast: float = (
         3.0  # > 0: lint a text-less mark in the accent (dot, arrow, rule) under this ratio (WCAG 1.4.11)
@@ -1554,6 +1554,7 @@ def apply_tokens(theme: Theme, tokens: dict[str, str]) -> tuple[Theme, list[Diag
     diags: list[Diagnostic] = []
     data = theme.model_dump()
     names = set(theme.colors) | {p.split(".", 1)[1] for p in tokens if p.startswith("colors.")}
+    palette_set = False
     for path, raw in tokens.items():
         trial = copy.deepcopy(data)
         try:
@@ -1573,6 +1574,11 @@ def apply_tokens(theme: Theme, tokens: dict[str, str]) -> tuple[Theme, list[Diag
             diags.append(_bad_token(path, raw, why, _HINT_GENERIC))
             continue
         data = trial
+        palette_set = palette_set or path == "palette"
+    if palette_set and "chart_series" not in tokens:
+        data[
+            "chart_series"
+        ] = []  # a deck palette must clear the preset's chart colours, not hide behind them
     _derive_kpi_size(data, tokens)
     _derive_muted(data, tokens)
     _derive_surface(data, tokens)

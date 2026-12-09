@@ -31,3 +31,4 @@ table_hl_fill: accent
 table_hl_strength: 0.22
 # series colors: primary, secondary, grey, then light tints (the accent is reserved for `hl=` emphasis)
 palette: [primary, secondary, muted, "#99AFED", "#93C1BE", border]
+chart_series: [primary, secondary, muted, "#6989E5", "#589894", "#848E9F"]  # every fill >= 3:1 on bg and surface (WCAG 1.4.11)

@@ -220,15 +220,32 @@ def test_pale_series_lint_on_editorial(tmp_path):
     r = build(src, tmp_path / "d.pptx")
     hits = [d for d in r.diagnostics if d.rule == "contrast" and "series" in d.message]
     assert hits and "non-text contrast" in hits[0].message
-    new = hits[0].hint.split(" with ")[1].split(" ")[0]
-    assert ratio(new, "#F5F5F5") >= 3.0  # the hint names a passing colour
+    new = hits[0].hint.split("{colors=")[1].split("}")[0].split(",")
+    assert all(ratio(c, "#F5F5F5") >= 3.0 for c in new)  # the hint names passing colours
 
 
-def test_lint_is_off_where_the_token_is_not_set(tmp_path):
+def test_lint_is_off_where_the_token_is_zero(tmp_path):
     src = tmp_path / "d.md"
-    src.write_text(_chart_md("default", " colors=#8794AB;#C2C9D6"), encoding="utf-8")
+    src.write_text(
+        "style: render.chart_series_contrast=0\n\n" + _chart_md("default", " colors=#8794AB;#C2C9D6"),
+        encoding="utf-8",
+    )
     r = build(src, tmp_path / "d.pptx")
     assert not [d for d in r.diagnostics if d.rule == "contrast" and "series" in d.message]
+
+
+def test_pale_pie_slice_is_measured_against_the_page(tmp_path):
+    src = tmp_path / "d.md"
+    src.write_text(
+        "# Split\n\n```pie {labels=percent colors=#14304A,#1F7A74,#DDE3E7}\n"
+        ",Share\nA,50\nB,30\nその他,20\n```\n",
+        encoding="utf-8",
+    )
+    out = tmp_path / "d.pptx"
+    build(src, out)
+    res = M.measure_deck(out)
+    assert "chart slice 'その他'" in res["facts"]["1"]
+    assert res["slides"]["1"]["G-09"] < 3
 
 
 def test_an_icon_disc_is_a_container_not_a_mark(tmp_path):

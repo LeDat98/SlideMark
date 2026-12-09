@@ -202,7 +202,7 @@ Good signals: Normal text >= 4.5:1 against its actual background; large text >= 
 
 Bad signals: Light grey text, thin pale lines, mid-tone text on mid-tone fills; Text over a photo or gradient with changing background; Key series colour close to the background or to its neighbour; Footnotes and axis labels in the faintest grey
 
-Checks: Text contrast ratio computed from pptx colours: >= 4.5:1 normal, >= 3:1 large (>= 18 pt, or >= 14 pt bold); Graphical objects needed to understand the content >= 3:1 (WCAG 1.4.11); Gate fails when any content text is under 3:1, or any body text under 4.5:1 by measurement
+Checks: Text contrast ratio computed from pptx colours: >= 4.5:1 normal, >= 3:1 large (>= 18 pt, or >= 14 pt bold); Graphical objects needed to understand the content >= 3:1 (WCAG 1.4.11): chart series fills and strokes, each bar of a one-series chart with a colour per bar, and each pie / doughnut slice against the page (a pale slice has no visible edge), arrows, legend swatches; Gate fails when any content text is under 3:1, or any body text under 4.5:1 by measurement
 
 Sources: WCAG 2.2 SC 1.4.3 Contrast (Minimum): 4.5:1 normal text; 3:1 large text (18 pt, or 14 pt bold), https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html (verified); WCAG 2.2 SC 1.4.11 Non-text Contrast: 3:1 for graphical objects and UI components needed to understand the content, https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html (verified)
 

@@ -21,7 +21,7 @@ target 98%
 412 t
 per depot per year
 @end
-```bar {title="Cost per km ($)" labels=on hl=Electric}
+```bar {title="Cost per km ($)" labels=on hl=Electric colors=accent}
 ,Diesel,Electric
 Cost,0.34,0.21
 ```
@@ -39,7 +39,7 @@ Cost,0.34,0.21
 > Brand lime stays the fill; text on it and lime text get readable shades by themselves
 
 # Cost per km by month
-```line {labels=on legend=bottom hl=Electric}
+```line {labels=on legend=bottom hl=Electric colors=#4B5563,accent}
 ,Jan,Feb,Mar,Apr,May,Jun
 Diesel,0.34,0.34,0.35,0.35,0.34,0.34
 Electric,0.26,0.24,0.23,0.22,0.21,0.21

@@ -59,6 +59,7 @@ cover_rule_h: 0.06in
 # series colors: navy, light steel blue, slate grey, mid blue, pale grey, green. The accent (red) is reserved
 # for emphasis (`hl=`, the cover rule), never a series: a red series reads as a warning that means nothing.
 palette: [primary, "#7FA3C7", "#6B7684", secondary, "#BFC7D1", success]
+chart_series: [primary, "#6691BC", "#6B7684", secondary, "#7E8EA3", success]  # every fill >= 3:1 on bg and surface (WCAG 1.4.11)
 render: {connector_width: 2}
 table_hl_fill: accent
 table_hl_strength: 0.16

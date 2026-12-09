@@ -392,7 +392,20 @@ def _chart_facts(
     for plot in cs.find(f".//{{{C}}}plotArea"):
         tag = plot.tag.split("}")[1]
         if tag in ("pieChart", "doughnutChart", "pie3DChart"):
-            continue  # slices are told apart by their neighbours and labels, not by the page
+            # a slice's outer edge meets the page and the border between slices is the page colour: a pale
+            # slice has no visible edge, whatever its label says (WCAG 1.4.11), so each is judged on the page
+            for ser in plot.iter(f"{{{C}}}ser"):
+                cats = ser.xpath("c:cat//c:pt/c:v/text()")
+                for d in ser.findall(f"{{{C}}}dPt"):
+                    f = _solid(d.find(f"{{{C}}}spPr"), theme)
+                    if f is None:
+                        continue
+                    i = int(d.xpath("string(c:idx/@val)") or 0)
+                    label = cats[i] if i < len(cats) else f"slice {i + 1}"
+                    nontext.append(
+                        (_ratio(_hex(_blend(f[0], f[1], back)), _hex(back)), f"chart slice '{label}'")
+                    )
+            continue
         for ser in plot.iter(f"{{{C}}}ser"):
             name = "".join(ser.xpath("string(c:tx//c:v)")) or "series"
             for sp in [

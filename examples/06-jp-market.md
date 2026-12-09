@@ -5,7 +5,7 @@ num: on
 colors: primary=#1E3A5F
 fonts: heading="Yu Gothic" body="Yu Gothic"
 sizes: title=24 body=11
-style: palette=#9FB3C8,primary,#D5DDE6
+style: palette=#5C7DA1,primary,#7F97B3
 
 # 国内クラウド会計市場の動向
 > 市場は年率12%で拡大、中堅企業セグメントが成長を牽引
