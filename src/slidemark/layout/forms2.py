@@ -721,6 +721,18 @@ def _iconlist_item(ctx, group: list[Paragraph], n: int) -> dict[str, Any]:
     }
 
 
+def _line_em(items: list[dict[str, Any]], ratio: float) -> float:
+    """Width (em of the title size) of the longest single line of the items: a title, or a text line at
+    ``iconlist.text.ratio`` of it; nested text lines count too."""
+    best = 0.0
+    for it in items:
+        if it["title"]:
+            best = max(best, measure.text_em("".join(r.text for r in it["title"]), bold=True))
+        for p in it["text"]:
+            best = max(best, measure.text_em(_plain(p)) * (ratio if it["title"] else 1.0))
+    return best
+
+
 def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
     E, th = _E(), ctx.theme
     texts = _flat_texts(slide)
@@ -743,17 +755,8 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
         except ValueError:
             _bad(ctx, "cols", raw_cols)
     cols = max(min(cols, 3), 1)
-    rows = math.ceil(n / cols)
     gutter = E._gap(ctx, slide.attrs.get("gap"), body.w)
-    cw = (body.w - gutter * (cols - 1)) // cols
     base = _base(ctx)
-    fill = _paint(ctx, slide.attrs.get("fill"), None, "fill")
-    card = _card(ctx)
-    stack = th.iconlist_icon_pos == "top" or (th.iconlist_icon_pos == "auto" and rows == 1 and cols >= 3)
-    pad = _pt(base.font_size * (0.9 if stack else 0.6)) if fill else 0  # (a stacked card breathes more)
-    radius = card.radius if fill else None
-    icon_col = _paint(ctx, th.iconlist_icon_color, "primary", "iconlist.icon.color")
-    discs = [icondisc.disc_color(th, {"disc": it["disc"]} if it["disc"] else None, ctx.diag) for it in items]
     pinned = _attr_size(ctx, slide)
     cap = pinned or min(  # `iconlist.title.max` / `iconlist.text.max` under `layout.grow_max`
         _grow_cap(ctx, base.font_size or 18),
@@ -761,6 +764,33 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
         th.iconlist_text_max / max(th.iconlist_text_ratio, 0.1),
     )
     cap = max(cap, base.font_size or 18)  # (a cap under the role size never shrinks the text)
+    col_major = th.iconlist_order == "column"
+    one_wide = _line_em(items, th.iconlist_text_ratio) * cap * EMU_PER_PT
+    slot_w = round(th.iconlist_icon_ratio * (1 + th.iconlist_gap_ratio) * 1.2 * cap * EMU_PER_PT)
+    if (
+        cols == 1
+        and n >= 4
+        and th.iconlist_cols_short == "auto"
+        and not slide.attrs.get("fill")
+        and one_wide + slot_w <= ctx.lt.iconlist_short_share * body.w
+    ):  # a short one-column list leaves half the slide empty: two columns, read down
+        cols = 2
+        col_major = th.iconlist_order != "row"
+    rows = math.ceil(n / cols)
+    cw = (body.w - gutter * (cols - 1)) // cols
+    x_off = 0
+    if cols == 1 and not slide.attrs.get("fill") and th.iconlist_cols_short == "auto":
+        used = one_wide + slot_w  # (the icon slot, its gap and the longest line)
+        if used < ctx.lt.iconlist_centre_under * body.w:  # a narrow list sits in the middle of the width
+            cw = max(round(used), 1)
+            x_off = (body.w - cw) // 2
+    fill = _paint(ctx, slide.attrs.get("fill"), None, "fill")
+    card = _card(ctx)
+    stack = th.iconlist_icon_pos == "top" or (th.iconlist_icon_pos == "auto" and rows == 1 and cols >= 3)
+    pad = _pt(base.font_size * (0.9 if stack else 0.6)) if fill else 0  # (a stacked card breathes more)
+    radius = card.radius if fill else None
+    icon_col = _paint(ctx, th.iconlist_icon_color, "primary", "iconlist.icon.color")
+    discs = [icondisc.disc_color(th, {"disc": it["disc"]} if it["disc"] else None, ctx.diag) for it in items]
     rg = sg
 
     def paras_of(it, S: float) -> list[Paragraph]:
@@ -831,8 +861,8 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
     used = rows * slot - rg
     y0 = body.y if top and even else body.y + max((body.h - used) // 2, 0)
     for i, it in enumerate(items):
-        r, c = divmod(i, cols)
-        x = body.x + c * (cw + gutter)
+        r, c = (i % rows, i // rows) if col_major else divmod(i, cols)
+        x = body.x + x_off + c * (cw + gutter)
         y = y0 + r * slot
         h = slot - rg
         st = base.merged(
