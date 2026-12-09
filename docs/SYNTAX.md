@@ -862,7 +862,7 @@ Attributes on a table (`{...}` on the line before a GFM table, or on a `table` f
 
 | Key | Meaning | Example |
 |---|---|---|
-| `widths` | column width ratios | `widths=3:1:1:1` |
+| `widths` | column width ratios | `widths=3:1:1:1` | (a cell that would wrap and leave one character alone takes width from roomier columns: `layout.table_orphan_margin`)
 | `align` | per-column alignment letters `l` `c` `r` | `align=lcrr` |
 | `rowh` | exact row height: one value pins every row, a list pins row by row (the last repeats, `auto` frees a row). Pinned rows are never stretched, shrunk or regrown (text size included); text that outgrows a row warns `overflow` | `rowh=0.8in` or `rowh=0.8in,1.05in` |
 | `header` | number of header rows (0 = none) | `header=2` |

@@ -87,3 +87,50 @@ def test_flat_emph_unit():
     wide = measure.flat_emph(p, st, 900.0, 16.0)
     assert [r.emph for r in narrow.runs] == [None, 1.0, None]  # wraps: bold + colour kept, size flat
     assert wide is p  # one line: the scaled number stays
+
+
+TABLE = """theme: jp-business
+lang: ja
+
+# 競合との比較
+```table {widths=6:1:1:1.4}
+,月額,導入日数,サポート満足度
+北斗クラウド,"9,800円",3日,92%
+A社,"12,000円",10日,85%
+```
+"""
+
+
+def test_table_header_never_leaves_one_character():
+    from slidemark.layout import measure
+    from slidemark.layout.tables import _orphan_need, column_widths, table_grid
+    from slidemark.parser import parse
+    from slidemark.units import EMU_PER_PT
+
+    deck = parse(TABLE)
+    (tbl,) = [e for e in deck.slides[0].elements if type(e).__name__ == "Table"]
+    _n, ncols, anchors = table_grid(tbl)
+    total = round(5.2 * 914400)
+    widths = column_widths(tbl, ncols, anchors, total, 12.0)
+    assert sum(widths) == total
+    px = measure.cell_pad()[0]
+    for r, c, cell in anchors:
+        wpt = (widths[c] - 2 * px) / EMU_PER_PT
+        assert _orphan_need(cell, r == 0, wpt, 12.0, None) == 0, (r, c, wpt)
+    # the explicit 6:1:1:1.4 would have wrapped サポート満足度 and left 度 alone: the first column gave way
+    from slidemark.layout.tables import _column_widths
+
+    raw = _column_widths(tbl, ncols, anchors, total, 12.0)
+    assert widths[0] < raw[0] and widths[3] > raw[3]
+
+
+def test_table_header_odd_input_no_crash():
+    from slidemark.layout.tables import column_widths, table_grid
+    from slidemark.parser import parse
+
+    for src in ("# t\n```table\n,\n```\n", "# t\n```table\na\n```\n"):
+        deck = parse(src)
+        for e in deck.slides[0].elements:
+            if type(e).__name__ == "Table":
+                _n, ncols, anchors = table_grid(e)
+                column_widths(e, ncols, anchors, 914400, 12.0)

@@ -609,6 +609,9 @@ class LayoutTokens(BaseModel):
         0.72  # ... cards this share of the body height (the numbers stay within kpi_lone_*)
     )
     # --- `layout.kpi_fill`: a KPI row / grid that is the main block uses the body (off = the passes above)
+    table_orphan_margin: float = (
+        0.06  # a table cell that would leave one character alone widens to its text + this share (< 0 = off)
+    )
     kpi_fill: Literal["off", "grow", "open"] = (
         "off"  # grow: cards + type grow to the body; open: no card box, huge numbers, rules between columns
     )
