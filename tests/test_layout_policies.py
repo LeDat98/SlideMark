@@ -514,6 +514,7 @@ def test_unknown_font_heading_wraps_before_the_body_is_placed():
         theme.fonts.body = font
         theme.layout.balance_air = 0.0  # no lone-row growth: headings would wrap in both fonts
         theme.layout.sparse_left_max = 0.0  # ... nor sparse completion
+        theme.layout.card_tiles = False
         theme.heading_wrap = True  # (`heading.wrap=off` would shrink the heading to one line instead)
         s = Slide(
             title=T("t", "title"),
@@ -538,6 +539,7 @@ def test_normal_density_lone_row_gets_taller_cards():
     placed, _ = lay(s, "default")
     th = get_theme("default").model_copy(deep=True)
     th.layout.card_balance = False  # (the final balance pass hugs the cards: it has its own tests)
+    th.layout.card_tiles = False
     placed = layout_slide(s, Deck(slides=[s]), th, 0)
     th.layout.balance_air = 0.0
     off = layout_slide(s, Deck(slides=[s]), th, 0)

@@ -89,12 +89,14 @@ LONE = Path(__file__).resolve().parent / "data" / "lone" / "21-jp-dark-pitch.md"
 
 def test_sparse_cards_are_top_anchored_under_the_lead():
     lone = LONE.read_text(encoding="utf-8")
-    placed, _, _ = lay("21-jp-dark-pitch.md", 2, lone, band_shift=0.0)  # the band balance is tested apart
+    placed, _, _ = lay(
+        "21-jp-dark-pitch.md", 2, lone, band_shift=0.0, card_tiles=False
+    )  # the band balance is tested apart
     lead = role(placed, "lead")[0]
     cs = cards(placed)
     assert min(c.y for c in cs) - (lead.y + lead.h) <= 30 * PT
     assert len({c.y for c in cs}) == 1 and len({c.h for c in cs}) == 1
-    off, _, _ = lay("21-jp-dark-pitch.md", 2, lone, sparse_cards_top=False, band_shift=0.0)
+    off, _, _ = lay("21-jp-dark-pitch.md", 2, lone, sparse_cards_top=False, band_shift=0.0, card_tiles=False)
     assert min(c.y for c in cards(off)) > min(c.y for c in cs) + 20 * PT
 
 

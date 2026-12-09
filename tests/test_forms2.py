@@ -156,7 +156,7 @@ def test_iconlist_draws_icon_title_and_text_in_columns(tmp_path):
 
 
 def test_iconlist_cols_gap_fill_and_bad_values(tmp_path):
-    _, one_col = make(tmp_path, ICONS.replace("cols=2", "cols=1"), "c1")
+    _, one_col = make(tmp_path, "style: iconlist.cols.short=keep\n" + ICONS.replace("cols=2", "cols=1"), "c1")
     texts = [s for s in by_name(one_col, 0, "Iconlist ") if s.name.count(" ") == 1]
     assert len({t.left for t in texts}) == 1
     _, carded = make(tmp_path, ICONS.replace("cols=2", "cols=2 fill=surface"), "fill")

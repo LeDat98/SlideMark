@@ -53,7 +53,8 @@ BOXES = """{style}
 
 
 def _boxes(tmp_path: Path, style: str) -> dict:
-    return _shapes(tmp_path, BOXES.format(style=f"style: {style}" if style else ""))
+    style = f"{style} layout.card_tiles=off".strip()  # (the pinned boxes are compared with the plain layout)
+    return _shapes(tmp_path, BOXES.format(style=f"style: {style}"))
 
 
 # --------------------------------------------------------------------------- tokens (parser)

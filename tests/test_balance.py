@@ -34,8 +34,8 @@ def card_geometry(prs):
 
 
 def test_cards_hug_their_content_and_the_group_is_centred(tmp_path):
-    _d, off = make(tmp_path, CARDS_2X2, "layout.card_balance=off", "off")
-    _d, on = make(tmp_path, CARDS_2X2, name="on")
+    _d, off = make(tmp_path, CARDS_2X2, "layout.card_balance=off layout.card_tiles=off", "off")
+    _d, on = make(tmp_path, CARDS_2X2, "layout.card_tiles=off", "on")
     top0, bottom0, c0 = card_geometry(off)
     top1, bottom1, c1 = card_geometry(on)
     assert len(c1) == 4
