@@ -5,6 +5,7 @@ style: cover.band=none cover.pad=0.44in cover.band_h=61% cover.rule=orange cover
 lang: ja
 footer: 青葉フーズ株式会社
 num: on
+style: number.emph=off
 sizes: kpi=34
 
 # 2027年度 事業計画

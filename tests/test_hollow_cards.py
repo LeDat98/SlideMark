@@ -120,9 +120,17 @@ def test_the_pptx_measure_skips_number_cards_and_framing_slides(tmp_path):
 
 # calibration (2026-12-09, judges' lines on t4 slides 3, 8, 14): cards as a viewer sees them
 
-ICONS = "# Market\n@iconlist cols=2 fill=surface\n" + "".join(f"- icon={i} **{h}** {t}\n" for h, i, t in BODY)
-STRIP = "# Pricing\n@2x2\n" + "".join(f"## {h} {{icon={i}}}\n- {t}\n" for h, i, t in BODY)
-STEPS = "# Plan\n@steps\n" + "".join(f"## {h}\n- {t}\n" for h, _i, t in BODY[:3])
+WORDS = [  # no figures: the key-number emphasis would change the text size and with it the fill
+    ("Market size", "chart", "The software market keeps growing"),
+    ("Accounting", "yen", "Cloud accounting reaches small firms"),
+    ("Labour", "user", "Staff shortage drives IT adoption"),
+    ("Rivals", "flag", "A few players hold the share"),
+]
+ICONS = "# Market\n@iconlist cols=2 fill=surface\n" + "".join(
+    f"- icon={i} **{h}** {t}\n" for h, i, t in WORDS
+)
+STRIP = "theme: jp-business\n\n# Pricing\n@2x2\n" + "".join(f"## {h} {{icon={i}}}\n- {t}\n" for h, i, t in WORDS)
+STEPS = "# Plan\n@steps\n" + "".join(f"## {h}\n- {t}\n" for h, _i, t in WORDS[:3])
 
 
 def test_filled_iconlist_cards_are_judged_by_their_drawn_lines(tmp_path):
