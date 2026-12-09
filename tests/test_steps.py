@@ -154,6 +154,7 @@ def test_fuzz_never_raises(md, tmp_path):
 
 SPARSE = """theme: jp-business
 lang: ja
+style: layout.light_cards=tiles
 
 # 年間スケジュール
 @4 steps head=arrow
@@ -195,7 +196,7 @@ def test_sparse_steps_use_the_body(tmp_path):
 
 def test_sparse_composition_is_a_token(tmp_path):
     out = tmp_path / "a.pptx"
-    build("style: layout.steps_sparse=off\n" + SPARSE, out)
+    build(SPARSE.replace("tiles", "tiles layout.steps_sparse=off"), out)
     sh = {s.name: s for s in Presentation(str(out)).slides[0].shapes}
     assert _max_pt(sh["Text 1"]) <= 14
 
@@ -303,8 +304,8 @@ def test_text_never_shrinks_below_the_body_size_and_may_grow(tmp_path):
 
 
 def test_disc_sits_in_the_card_only_with_icon_disc_else_the_glyph_stays_in_the_arrow(tmp_path):
-    _d, _p, with_disc = _card_deck(tmp_path, "icon.disc=secondary", name="a.pptx")
-    _d, _p, bare = _card_deck(tmp_path, name="b.pptx")
+    _d, _p, with_disc = _card_deck(tmp_path, "layout.light_cards=tiles icon.disc=secondary", name="a.pptx")
+    _d, _p, bare = _card_deck(tmp_path, "layout.light_cards=tiles", name="b.pptx")
     card, disc = with_disc["Step 1 card"], with_disc["Icon disc"]
     assert card.top <= disc.top and disc.top + disc.height <= card.top + card.height
     arrow = bare["Step 1 arrow"]
@@ -317,23 +318,29 @@ def test_disc_sits_in_the_card_only_with_icon_disc_else_the_glyph_stays_in_the_a
 
 
 def test_head_arrow_is_the_old_look_by_token_and_by_slide(tmp_path):
-    _d, _p, tok = _card_deck(tmp_path, "steps.head=arrow", name="t.pptx")
+    _d, _p, tok = _card_deck(tmp_path, "layout.light_cards=tiles steps.head=arrow", name="t.pptx")
     _d, _p, one = _card_deck(
-        tmp_path, "", CARDS.replace("@4 steps num", "@4 steps head=arrow"), name="s.pptx"
+        tmp_path,
+        "layout.light_cards=tiles",
+        CARDS.replace("@4 steps num", "@4 steps head=arrow"),
+        name="s.pptx",
     )
     for sh in (tok, one):
         assert sh["Step 1 arrow"].text_frame.text == "Token hóa"
         assert "Step 4 card" not in sh  # a step without bullets shows only its arrow
         assert "Heading 1" not in sh
     _d, _p, mixed = _card_deck(
-        tmp_path, "steps.head=arrow", CARDS.replace("@4 steps num", "@4 steps head=card"), name="m.pptx"
+        tmp_path,
+        "layout.light_cards=tiles steps.head=arrow",
+        CARDS.replace("@4 steps num", "@4 steps head=card"),
+        name="m.pptx",
     )
     assert mixed["Step 1 arrow"].text_frame.text == "1"  # the slide wins over the deck token
 
 
 def test_chevron_row_turned_into_steps_keeps_its_headings_in_the_arrows(tmp_path):
     text = "\n# Lộ trình\n@4 chevron\n" + "".join(f"## Giai đoạn {i}\n- việc số {i}\n" for i in range(1, 5))
-    _d, _p, sh = _card_deck(tmp_path, text=text)
+    _d, _p, sh = _card_deck(tmp_path, "layout.light_cards=tiles", text=text)
     assert "Heading 1" not in sh  # no card heading: the author wrote the heading in the arrow
     heads = [s for s in sh.values() if s.has_text_frame and s.text_frame.text.startswith("Giai đoạn")]
     assert len(heads) == 4 and all(
