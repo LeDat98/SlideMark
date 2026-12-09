@@ -112,6 +112,26 @@ def boxes(slide: Slide) -> list[Container] | None:
     return None
 
 
+# forms that take text after their boxes
+AFTER_FORMS = ("vs", "timeline", "stairs", "funnel", "pyramid", "matrix", "cycle")
+
+
+def boxes_and_after(slide: Slide) -> tuple[list[Container], list[Text]] | None:
+    """``(boxes, texts after them)`` of a form slide: its ``##`` boxes, then (after ``@end``) only plain
+    body text (a list, a paragraph) that the form draws under itself. ``None`` when anything else is there."""
+    els = slide.elements
+    k = 0
+    while k < len(els) and isinstance(els[k], Container) and els[k].title is not None and els[k].grid is None:
+        k += 1
+    after = els[k:]
+    if not k or not all(
+        isinstance(e, Text) and e.role == "body" and e.box is None and e.paragraphs and not e.classes
+        for e in after
+    ):
+        return None
+    return list(els[:k]), list(after)  # type: ignore[arg-type]
+
+
 def agenda_items(slide: Slide) -> list[tuple[str, list[Any], bool]] | None:
     """``(text, sub paragraphs, current)`` of an ``@agenda`` list (one ordered list alone), else ``None``."""
     els = slide.elements
@@ -153,6 +173,8 @@ def fits(form: str, slide: Slide) -> str | None:
     if form in COUNTS:
         lo, hi = COUNTS[form]
         bx = boxes(slide)
+        if bx is None and form in AFTER_FORMS and (got := boxes_and_after(slide)):
+            bx = got[0]  # text after the boxes sits under the form (layout: `vocab.compose`)
         n = len(bx or [])
         word = WORD.get(form, form)
         if bx is None:

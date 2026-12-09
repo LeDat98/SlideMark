@@ -264,7 +264,14 @@ def fill_text(
         if box_w is not None and not field and not measure.has_exact(p):  # exact spans: no uniform-size model
             wpt = (box_w - pl - pr - (measure.list_indent(size, p.level)[0] if p.marker else 0)) / EMU_PER_PT
             sq = measure.paragraph_squeeze(p, pst, wpt, size) if squeeze else 0.0
-            if plan := jbreak.plan_breaks(p, pst, wpt, size, sq):
+            plan = jbreak.plan_breaks(p, pst, wpt, size, sq)
+            if plan and any(r.emph and r.emph != 1.0 and r.emph_wrap for r in p.runs):
+                # the bigger number is what makes this paragraph need a break: it stays at the text size
+                flat = [r.model_copy(update={"emph": 1.0}) if r.emph and r.emph_wrap else r for r in p.runs]
+                p = p.model_copy(update={"runs": flat})
+                sq = measure.paragraph_squeeze(p, pst, wpt, size) if squeeze else 0.0
+                plan = jbreak.plan_breaks(p, pst, wpt, size, sq)
+            if plan:
                 cuts, sq = plan
         first_text = ""
         prev = ""

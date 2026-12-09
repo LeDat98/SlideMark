@@ -80,6 +80,15 @@ def _can_cut(flat: _Flat, e: int, kana_cut: bool = False) -> bool:
     return measure.is_cjk(a) or measure.is_cjk(b) or b == VIEWER_GAP
 
 
+def _joined(flat: _Flat, texts: list[str], i: int) -> bool:
+    """Does the source keep flat[i - 1] and flat[i] together with a joiner the viewer drops (U+2060 between
+    two CJK characters: a number glued to its unit, 12か月間)? A phrase cut never goes there."""
+    if i <= 0 or i >= len(flat):
+        return False
+    (_a, ra, oa), (_b, rb, ob) = flat[i - 1], flat[i]
+    return ra == rb and 0 <= oa < ob - 1 and WJ in texts[ra][oa + 1 : ob]
+
+
 class _Measure:
     def __init__(self, flat: _Flat, segs: list, size: float, font: str | None):
         self.flat, self.size, self.font = flat, size, font
@@ -159,7 +168,7 @@ def _prepare(p: Paragraph, style: Style, width_pt: float, size_pt: float, sq: fl
     bounds = set()
     for c in phrase_cuts(plain):
         i = pos_of.get(c)
-        if i is None:
+        if i is None or _joined(flat, texts, i):
             continue
         while i > 0 and flat[i - 1][2] < 0:
             i -= 1

@@ -3,8 +3,11 @@ centred in the box) and ``open`` (the same stack, no box, rules between columns)
 
 from __future__ import annotations
 
+import re
+
 import pytest
 from pptx import Presentation
+from pptx.enum.dml import MSO_FILL
 from pptx.util import Emu
 
 from slidemark import build, parse
@@ -280,7 +283,8 @@ def test_fit_line_names_the_anatomy_and_hollow_goes_away():
     line, _ = fit_line(ROW3, "tiles")
     assert "icon-top" not in line and "open" not in line.split("(")[-1]
     # the hollow info: tiles reports it, the anatomies do not (the stack fills the card / no box is drawn)
-    deck = parse(HEAD.format(style=theme_line("layout.light_cards=tiles")) + ROW3)
+    # (`card_tiles_min=0`: the cards run down the whole body, the geometry the hollow info is about)
+    deck = parse(HEAD.format(style=theme_line("layout.light_cards=tiles layout.card_tiles_min=0")) + ROW3)
     theme, _ = deck_theme(deck, ".")
     placed = [layout_slide(s, deck, theme, i) for i, s in enumerate(deck.slides)]
     _, diags = fit_report(deck, placed, theme)
@@ -317,22 +321,30 @@ def test_iconlist_open_has_rules():
     assert {r.h == 0 for r in rs} == {True, False}
 
 
-def test_open_pptx_has_no_card_shape(tmp_path):
+def _boxes(prs):
+    """The card shapes that are DRAWN (a fill or a line) and the invisible frames named like cards."""
+    cards = [s for s in prs.slides[0].shapes if re.fullmatch(r"Card \d+", s.name)]
+    drawn = [s for s in cards if MSO_FILL.SOLID in (s.fill.type, s.line.fill.type)]
+    return cards, drawn
+
+
+def test_open_pptx_has_no_visible_card(tmp_path):
     src = HEAD.format(style=theme_line("layout.light_cards=open")) + ROW3
     out = tmp_path / "o.pptx"
     build(src, out)
     prs = Presentation(str(out))
     names = [s.name for s in prs.slides[0].shapes]
-    assert not [n for n in names if n.startswith("Card")]
+    cards, drawn = _boxes(prs)
+    assert len(cards) == 3 and not drawn  # invisible frames: the importer finds the cards by them
     assert names.count("Column rule") == 2
-    assert names.count("Icon disc") == 3
+    assert names.count("Card disc") == 3  # (the layout's own discs, not an author's `Icon disc`)
     for s in prs.slides[0].shapes:
-        if s.name == "Icon disc":
+        if s.name == "Card disc":
             assert Emu(s.width) <= Emu(to_emu("1.8in") + 10)
     src2 = HEAD.format(style=theme_line("layout.light_cards=icon-top")) + ROW3
     build(src2, tmp_path / "i.pptx")
-    names = [s.name for s in Presentation(str(tmp_path / "i.pptx")).slides[0].shapes]
-    assert len([n for n in names if n.startswith("Card")]) == 3
+    cards, drawn = _boxes(Presentation(str(tmp_path / "i.pptx")))
+    assert len(cards) == len(drawn) == 3
 
 
 def test_bad_token_value_is_a_diagnostic_not_a_crash():
@@ -352,3 +364,24 @@ def test_open_steps_join_their_discs_with_arrows_and_raise_no_connector_warning(
 
     names = [s.name for s in Presentation(tmp_path / "s.pptx").slides[0].shapes]
     assert sum(n == "Step arrow" for n in names) == 2 and not any(n == "Column rule" for n in names)
+
+
+def test_a_box_look_the_deck_asked_for_keeps_the_box():
+    """`{fill=}` on a card, a `card.*` token, a class with a box look or any CSS fence: the author designed
+    the box, so the open anatomy does not drop it."""
+    for extra, body in (
+        ("", ROW3.replace("## Plan {icon=list}", "## Plan {icon=list fill=#EEF2FF}")),
+        (" card.fill=#EEF2FF", ROW3),
+        (' card.border="1pt #223344"', ROW3),
+    ):
+        deck = parse(HEAD.format(style=theme_line("layout.light_cards=open" + extra)) + body)
+        theme, _ = deck_theme(deck, ".")
+        out = layout_slide(deck.slides[0], deck, theme, 0)
+        cs = [p for p in out if isinstance(p.element, Container)]
+        assert cs and not any(p.element.attrs.get("_anatomy") for p in cs), extra or "fill="
+        assert any(p.style.fill not in (None, "transparent") or p.style.line for p in cs)
+    css = "```css\\n.box {border-left: 4px solid #CC0000}\\n```\\n"
+    deck = parse(HEAD.format(style=theme_line("layout.light_cards=open")) + css + ROW3)
+    theme, _ = deck_theme(deck, ".")
+    out = layout_slide(deck.slides[0], deck, theme, 0)
+    assert not any(p.element.attrs.get("_anatomy") for p in out if isinstance(p.element, Container))

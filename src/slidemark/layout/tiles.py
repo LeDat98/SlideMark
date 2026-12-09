@@ -33,10 +33,15 @@ from .vfill import _contains
 _SKIP_CLASSES = {"kpi", "diagram", "flow", "chevron", "tree"}
 
 
-def tiles(out: list[Placed], body: Rect, lt: LayoutTokens, explicit=None, grow: bool = True) -> list[Placed]:
-    """``explicit(text)`` says the author sized that text (pinned token, CSS, ``{size=}``): it never grows."""
+def tiles(
+    out: list[Placed], body: Rect, lt: LayoutTokens, explicit=None, grow: bool = True, cap: bool = False
+) -> list[Placed]:
+    """``explicit(text)`` says the author sized that text (pinned token, CSS, ``{size=}``): it never grows.
+
+    ``cap``: the second call, for the groups that stay boxed tiles (``layout.light_cards`` took the light
+    ones): a card stops stretching where its content would fill less than ``layout.card_tiles_min``."""
     try:
-        return _tiles(out, body, lt, explicit, grow)
+        return _tiles(out, body, lt, explicit, grow, cap)
     except Exception:
         return out
 
@@ -82,7 +87,9 @@ def _strip_bottom(c: Placed, inner: list[Placed], tol: int) -> int:
     return bottom
 
 
-def _tiles(out: list[Placed], body: Rect, lt: LayoutTokens, explicit, grow: bool) -> list[Placed]:
+def _tiles(
+    out: list[Placed], body: Rect, lt: LayoutTokens, explicit, grow: bool, cap: bool = False
+) -> list[Placed]:
     mode = lt.card_content_valign
     if not lt.card_tiles or lt.vcentre or mode == "top" or body.h <= 0:
         return out
@@ -156,6 +163,29 @@ def _tiles(out: list[Placed], body: Rect, lt: LayoutTokens, explicit, grow: bool
         grown = _grow(out, lt, explicit, cards, rows, inner, between, gap, h, new_top, span0)
         if grown is not None:  # the group at its final rows with bigger text: centre it as it now is
             return _tiles(grown, body, lt, explicit, False)
+    if (
+        cap
+        and 0 < lt.card_tiles_min <= 1
+        and max(hs) - min(hs) <= tol
+        and not any("steps-card" in c.element.classes for c in cards)  # (their arrows fix the top)
+    ):
+        # a card stops stretching when its content would fill less than `card_tiles_min` of the area under
+        # its strip: the rows keep one height, the group is centred in the body and never gets shorter than
+        # `card_group_min` of it (a small block floating in the body is no better than hollow cards)
+        want = (round(room_h * min(max(lt.card_group_min, 0.0), 1.0)) + nrows - 1) // nrows
+        for c in cards:
+            sb = _strip_bottom(c, inner[id(c)], to_emu("0.05in"))
+            rest = [p for p in inner[id(c)] if p.y + p.h / 2 > sb]
+            if not rest:
+                want = hs[0]
+                break
+            need = max(p.y + _ink(p) for p in rest) - min(p.y for p in rest)
+            want = max(want, sb - c.y + round(need / lt.card_tiles_min))
+        if want < hs[0] - tol:
+            freed = (hs[0] - want) * nrows
+            hs = [want] * nrows
+            if not above:
+                new_top += round(freed * lt.card_balance_top)
     res: dict[int, Placed] = {}
     for r, row in enumerate(rows):
         h = hs[r]

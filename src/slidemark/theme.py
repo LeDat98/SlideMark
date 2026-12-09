@@ -292,6 +292,9 @@ class LayoutTokens(BaseModel):
     card_tiles_fill: float = (
         0.6  # ... the text of such a card grows (under grow_max) until its content fills this share (0 = off)
     )
+    card_tiles_min: float = (
+        0.72  # ... a boxed card stops stretching when its content would fill less of it (0 = fill the body)
+    )
     card_content_centre_under: float = (
         0.8  # ... auto centres when the content fills less of the card's inner height
     )
@@ -646,6 +649,8 @@ class LayoutTokens(BaseModel):
         "open"  # open: no card box, huge numbers, rules between columns (with another block: grow);
         # grow: cards + type grow to the body; off: the lone-row passes above
     )
+    form_after_max: float = 0.45  # text after a form's boxes (`@end`, a list) takes at most this of the body
+    form_after_grow: float = 1.25  # ... drawn at this x the body size (within the form's growth range)
     kpi_fill_wrap: int = 4  # grow / open: this many lone KPI cards or more take two rows (0 = one row)
     kpi_fill_min: float = 0.6  # grow: a card stops growing when its content would fill less than this share
     kpi_fill_value_max_pt: float = 60.0  # grow: cap of the (one) number size

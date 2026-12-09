@@ -81,7 +81,8 @@ def test_dark_class_without_theme_class_and_content_slide(tmp_path):
 
 
 def test_cards_keep_their_own_ink_on_a_dark_slide(tmp_path):
-    md = HEAD + "# Night\n@bg=#101820\n@2\n## A\n- one\n## B\n- two\n"
+    boxed = HEAD.replace("\n\n", "\nstyle: layout.light_cards=tiles\n\n")  # (the boxed card is the subject)
+    md = boxed + "# Night\n@bg=#101820\n@2\n## A\n- one\n## B\n- two\n"
     prs, deck = built(md, tmp_path)
     cols = run_colors(prs)
     assert cols["Night"] == "FFFFFF"

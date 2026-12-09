@@ -801,6 +801,7 @@ def parse_slide(
         slide.layout = slide.layout or "blank"
         slide.html = html_src
     _check_form(slide, ctx)
+    _focal_items(slide)
     _infer_cover(slide, index, ctx)
     if "grid" in slide.classes and slide.layout != "free":
         slide.classes.remove("grid")
@@ -1036,6 +1037,35 @@ def _cover_lines(els: list[Any]) -> tuple[list[Text], list[Container]] | None:
         else:
             return None
     return out, boxes
+
+
+_FOCAL_ITEM = re.compile(r"\s*\{\.focal\}\s*$")
+_ITEM_FORMS = {"arch", "venn", "swimlane", "sequence", "agenda"}  # forms that read their own item marks
+
+
+def _focal_items(slide: Slide) -> None:
+    """``- item {.focal}`` in an ordinary list: the one item the slide is about, drawn bold in the accent
+    (what ``{.accent bold=true}`` gives). Without this the mark would be printed on the slide."""
+    if _ITEM_FORMS & set(slide.classes):
+        return
+
+    def walk(els: list) -> None:
+        for e in els:
+            if isinstance(e, Container):
+                walk(e.children)
+            elif isinstance(e, Text) and e.role == "body":
+                for p in e.paragraphs:
+                    if p.marker is None or not p.runs or p.runs[-1].code:
+                        continue
+                    last = p.runs[-1]
+                    if not (m := _FOCAL_ITEM.search(last.text)):
+                        continue
+                    last.text = last.text[: m.start()].rstrip()
+                    if not last.text and len(p.runs) > 1:
+                        p.runs.pop()
+                    p.style = (p.style or Style()).merged(Style(color="accent", bold=True))
+
+    walk(slide.elements)
 
 
 def _check_form(slide: Slide, ctx: Ctx) -> None:

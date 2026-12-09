@@ -12,8 +12,9 @@ from slidemark.template import deck_theme
 HEAD = "---\ntitle: t\nsizes: title=34 heading=20 body=16\n{style}footer: org\nnum: on\n---\n"
 HEAD_JP = (
     "theme: jp-business\nlang: ja\nsizes: title=32 heading=18 body=16\n"
-    "style: title.band=none\nfooter: 会社\nnum: on\n\n"
+    "style: title.band=none layout.card_tiles_min=0\nfooter: 会社\nnum: on\n\n"
 )
+FILL = "layout.card_tiles_min=0"  # the tile geometry itself: cards reach the end of the body
 GRID = (
     "\n# Many modes\n@2x2\n"
     "## Text {icon=list}\nWrite.\n## Image {icon=eye}\nDraw.\n"
@@ -36,7 +37,8 @@ LIST5 = (
 
 
 def lay(body: str, style: str = "", head: str | None = None):
-    text = (head or HEAD.format(style=f"style: {style}\n" if style else "")) + body
+    style = f"{FILL} {style}".strip() if "card_tiles_min" not in style else style
+    text = (head or HEAD.format(style=f"style: {style}\n")) + body
     deck = parse(text)
     theme, _ = deck_theme(deck, ".")
     return layout_slide(deck.slides[0], deck, theme, 0), theme
@@ -218,3 +220,47 @@ def test_three_short_items_are_centred_in_the_width():
     left = min(p.x for p in items)
     right = max(p.x + p.w for p in items)
     assert left > 2_000_000 and abs(left - (12192000 - right)) < 100_000  # centred, margins equal
+
+
+def test_a_boxed_card_stops_stretching_around_little_content():
+    """`layout.card_tiles_min`: header-strip cards (`@vs`) with two short lines do not run down the whole
+    body; the group is centred and keeps at least `card_group_min` of the body."""
+    full, _ = lay(VS.replace("> Bar.\n", ""))
+    capped, _ = lay(VS.replace("> Bar.\n", ""), style="layout.card_tiles_min=0.72")
+    cf, cc = cards(full), cards(capped)
+    assert len(cc) == 2 and cc[0].h == cc[1].h
+    assert cc[0].h < cf[0].h  # shorter than the stretched tiles
+    assert cc[0].h >= 0.7 * cf[0].h - 12700  # never under `card_group_min` (0.7) of the body
+    assert cc[0].y > cf[0].y and cc[0].y + cc[0].h < cf[0].y + cf[0].h  # centred: air above and below
+    for c in cc:  # the content is still inside its card
+        lo, hi = span(capped, c)
+        assert c.y <= lo and hi <= c.y + c.h
+
+
+def test_the_stretch_cap_is_a_token_and_the_floor_follows_card_group_min():
+    low, _ = lay(VS.replace("> Bar.\n", ""), style="layout.card_tiles_min=0.72 layout.card_group_min=0.5")
+    high, _ = lay(VS.replace("> Bar.\n", ""), style="layout.card_tiles_min=0.72 layout.card_group_min=0.9")
+    assert cards(low)[0].h < cards(high)[0].h
+
+
+def test_cards_full_of_content_are_not_capped():
+    body = (
+        "\n# Two eras\n@vs\n## Before\n"
+        + "".join(f"- point number {i} of the old way\n" for i in range(7))
+        + "## After\n"
+        + "".join(f"- point number {i} of the new way\n" for i in range(7))
+    )
+    full, _ = lay(body)
+    capped, _ = lay(body, style="layout.card_tiles_min=0.72")
+    assert [c.h for c in cards(full)] == [c.h for c in cards(capped)]
+
+
+def test_stretch_cap_japanese_strip_cards():
+    body = "\n# 価格改定\n@vs\n## 価格\n- 10,800円へ改定\n## 割引\n- 15%へ拡大\n"
+    head_full = HEAD_JP
+    head_cap = HEAD_JP.replace("layout.card_tiles_min=0", "layout.card_tiles_min=0.72")
+    full, _ = lay(body, head=head_full)
+    capped, _ = lay(body, head=head_cap)
+    assert cards(capped)[0].h < cards(full)[0].h
+    for c in cards(capped):
+        assert strip_bottom(capped, c) > c.y  # the strip stays on the card's top edge

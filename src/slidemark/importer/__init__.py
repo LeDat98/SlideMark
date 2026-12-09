@@ -288,6 +288,7 @@ def _import_with(
         margin_y=to_emu(theme.margin_y),
         gap=to_emu(theme.gap),
         foreign=not design and not is_slidemark_deck(datas),
+        kpi_fill=str(({**(design.get("tokens") or {}), **own_tokens}).get("layout.kpi_fill") or "off"),
         palette=_default_palette(theme, {**(design.get("tokens") or {}), **own_tokens}),
     )
     if info is not None:

@@ -225,8 +225,32 @@ def compose(ctx, slide: Slide, body: Rect, sg: int) -> tuple[Any, dict] | None:
         return None
     c = _new_ctx(ctx, slide)
     info: dict[str, Any] = {"form": form}
+    after: list = []
     try:
+        if forms.boxes(slide) is None and form in forms.AFTER_FORMS and (got := forms.boxes_and_after(slide)):
+            # `## ` boxes, `@end`, then a list / paragraph: the form takes the body above that text
+            bx, after = got
+            base, _ratio, hi, _lo, pinned = _sizes(c, slide)
+            st = _text_style(c, base if pinned else min(base * max(c.lt.form_after_grow, 1.0), hi))
+            hs = [round(_need(c, t.paragraphs, body.w, st)) for t in after]
+            need = sum(hs) + sg * len(hs)
+            if need > body.h * c.lt.form_after_max:  # the text is the main block: ordinary layout
+                ctx.diag(
+                    f"{form}-skipped",
+                    f"the text after the @{forms.WORD.get(form, form)} boxes needs more than "
+                    f"{round(c.lt.form_after_max * 100)}% of the body",
+                    "shorten it or move it to its own slide; the slide is laid out as ordinary blocks",
+                )
+                return None
+            slide = slide.model_copy(update={"elements": bx})
+            info["after"] = sum(len(t.paragraphs) for t in after)
+            y = body.bottom - sum(hs) - sg * (len(hs) - 1)
+            body = Rect(body.x, body.y, body.w, body.h - need)
         ok = _FORMS[form](c, slide, body, sg, info)
+        if ok and after:
+            for t, h in zip(after, hs, strict=True):
+                c.emit(t, Rect(body.x, y, body.w, h), st)
+                y += h + sg
     except Exception as e:  # never raise on user input: the slide is laid out as ordinary blocks
         ctx.diag(
             "form-error",
@@ -646,6 +670,8 @@ def _vs(c, slide: Slide, body: Rect, sg: int, info: dict) -> bool:
     top = _block_top(body, used, lt.vocab_top)
     rects = [Rect(r.x, top, r.w, card_h) for r in rects]
     final = _fit_boxes(c, slide, list(zip(prepared, rects, strict=True)), inherit, info, lt.vocab_grow_box)
+    if info.get("after"):  # text follows under the cards: no later pass centres their content
+        _center_content(final)
     c.out += final.out
     c.over += final.over
     c.diags += final.diags

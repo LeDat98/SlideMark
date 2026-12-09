@@ -15,7 +15,8 @@ from slidemark.layout.css import CssIndex, compile_selector
 from slidemark.parser import parse
 from slidemark.theme import get_theme
 
-HEAD = "theme: none\ncolors: bg=#FFFFFF fg=#222222 primary=#2255CC\n\n"
+# (`light_cards=tiles`: the decks without a CSS fence that these tests compare with keep their boxes too)
+HEAD = "theme: none\ncolors: bg=#FFFFFF fg=#222222 primary=#2255CC\nstyle: layout.light_cards=tiles\n\n"
 EMU_PT = 12700
 
 
@@ -673,6 +674,8 @@ tr:nth-child(even) td { background: #F6F7FB }"""
     assert rpr(one(prs, "Title")).get("spc") == "100"
     for card in shapes(prs, "Card"):
         sp = card._element.spPr
+        if not sp.xpath("./a:solidFill|./a:gradFill|./a:ln/a:solidFill"):
+            continue  # (an open card is an invisible frame)
         assert sp.xpath("./a:gradFill") and sp.xpath("./a:effectLst/a:outerShdw")
         assert sp.xpath("./a:prstGeom")[0].get("prst") == "roundRect"
     assert (
