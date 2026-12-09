@@ -1,0 +1,3215 @@
+{
+ "deck": "deck Q",
+ "judge": "claude-opus-5-5",
+ "date": "2026-12-09",
+ "slides": [
+  {
+   "slide": 11,
+   "topic": "data-chart",
+   "message": "Product development takes the largest share (70 oku-yen) of the 150 oku-yen investment.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "total 150 in title matches 70+40+25+15; orange bar shows the leader"
+      },
+      {
+       "sign": "-",
+       "text": "title is a topic label"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "sorted columns suit an allocation ranking"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange bar is the single focal point"
+      },
+      {
+       "sign": "+",
+       "text": "value labels bold, categories below"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "equal column widths and gaps, shared baseline"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "chart fills the body with even margins"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "three clear sizes; JA labels fit on one line"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "values once with unit, no legend"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange = focus, navy = rest; meaning clear"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "navy and orange strong on white"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "emphasis spent once on the largest item"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "product first is clear in one look"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "no clipping"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "navy/orange system consistent with header band"
+      }
+     ]
+    },
+    {
+     "id": "T-CHART-01",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "sorted columns, simplest form"
+      }
+     ]
+    },
+    {
+     "id": "T-CHART-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "columns from zero baseline"
+      },
+      {
+       "sign": "-",
+       "text": "no axis, but direct labels"
+      }
+     ]
+    },
+    {
+     "id": "T-CHART-03",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "direct value labels with unit, no legend"
+      }
+     ]
+    },
+    {
+     "id": "T-CHART-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one accent bar, rest muted navy"
+      }
+     ]
+    },
+    {
+     "id": "T-CHART-05",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "no gridlines, minimal ink"
+      }
+     ]
+    },
+    {
+     "id": "T-CHART-06",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "subject, period, total"
+      },
+      {
+       "sign": "-",
+       "text": "finding not stated as a claim"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 15,
+   "topic": "framing",
+   "message": "The board is asked to approve four items: the plan, a 150 oku-yen budget, the price change and the reorganisation.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "four named approvals with figures"
+      },
+      {
+       "sign": "-",
+       "text": "label title, acceptable on a closing"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "numbered rows fit a decision list"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "number blocks lead"
+      },
+      {
+       "sign": "-",
+       "text": "four equal rows, all bold"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one left edge, equal gaps"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "rows fill the body evenly"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear sizes; JA clean"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short phrases"
+      },
+      {
+       "sign": "-",
+       "text": "'の承認' repeated"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "teal number blocks"
+      },
+      {
+       "sign": "-",
+       "text": "teal here, navy/orange on slide 8 for the same element"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "all text bold, so bold carries no emphasis"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "four approvals understood quickly"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "shadowed cards consistent with deck"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one idea"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "each ask with figure or date"
+      },
+      {
+       "sign": "-",
+       "text": "no decision deadline"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "4 parallel items in deck order"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "number blocks as one anchor"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "topic": "comparison",
+   "message": "Hokuto Cloud beats A and B on onboarding days, support satisfaction and API count.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "own row highlighted"
+      },
+      {
+       "sign": "-",
+       "text": "label title, no verdict"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "table with aligned criteria suits the comparison"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "highlighted own row"
+      },
+      {
+       "sign": "-",
+       "text": "header and bold first column compete"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "columns aligned"
+      },
+      {
+       "sign": "-",
+       "text": "B row lacks fill so zebra looks inconsistent"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "empty band under the table (about 18% height)"
+      },
+      {
+       "sign": "-",
+       "text": "first header cell blank"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "sizes consistent, no bad breaks"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 1,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "every cell repeats its column header ('月額 9,800 円', 'API 連携数 120'); half the words are redundant"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange tint = own company"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "good contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "bold and fill only on own row"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "repeated labels make numbers hard to scan at a glance"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "no clipping"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "matches navy/orange system"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-01",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "same criteria, aligned rows"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-02",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "own row highlighted"
+      },
+      {
+       "sign": "-",
+       "text": "no bottom line"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "equal columns"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "numbers with units"
+      },
+      {
+       "sign": "-",
+       "text": "buried after repeated labels, centred"
+      }
+     ]
+    },
+    {
+     "id": "T-CMP-05",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "three companies"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "topic": "timeline-roadmap",
+   "message": "Product releases: reconciliation 2027, AI cash forecast 2028, 30 industry templates 2029.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "three outcomes by year"
+      },
+      {
+       "sign": "-",
+       "text": "label title"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "timeline with cards fits yearly sequence"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "bottom navy banner (a release-cadence footnote) is the strongest element and is not the message"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "years, dots and cards share column centres"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "body filled evenly"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear sizes; JA breaks at phrases"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short outcomes"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange dots"
+      },
+      {
+       "sign": "-",
+       "text": "orange carries no meaning here"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "all text bold; banner emphasises a detail"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "three-year roadmap clear"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent shadows and band"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "years ordered, even"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-02",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "items at their year"
+      },
+      {
+       "sign": "-",
+       "text": "start/end implied"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one stream"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "years clear"
+      },
+      {
+       "sign": "-",
+       "text": "no milestone emphasis"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-05",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "no status"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 12,
+   "topic": "data-table",
+   "message": "Hiring grows 120 to 180 by 2029; women in management to 25%.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "label title; table and banner carry two unrelated messages"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "a growth trend shown only as a small table; no chart of the rise"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "banner is focal"
+      },
+      {
+       "sign": "-",
+       "text": "banner is the secondary message"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "table and banner share edges"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "body balanced"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent sizes"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "'うちエンジニア' repeated in header and every cell"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "navy base"
+      },
+      {
+       "sign": "-",
+       "text": "no colour meaning"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "emphasis on the side message"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "topic clear"
+      },
+      {
+       "sign": "-",
+       "text": "growth must be read"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "no clipping"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "small readable table"
+      },
+      {
+       "sign": "-",
+       "text": "a chart would show the rise better"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-02",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "numbers centred and prefixed with repeated text"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "distinct header, light zebra"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "no key row marked"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "headers and units (名)"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 13,
+   "topic": "text-message",
+   "message": "A customer says month-end closing fell from 3 days to half a day.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one quote with a measurable result"
+      },
+      {
+       "sign": "-",
+       "text": "label title"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "pull quote form suits a testimonial"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "large bold quote, quieter attribution"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "quote aligned to the bar"
+      },
+      {
+       "sign": "-",
+       "text": "attribution right-aligned far from the quote; bar extends past text"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "space around quote"
+      },
+      {
+       "sign": "-",
+       "text": "empty area under quote inside the bar"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear sizes; breaks fine"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "no filler"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange bar only accent"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "good contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "single accent"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "point lands quickly"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent system"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "quote carries the claim"
+      },
+      {
+       "sign": "-",
+       "text": "label title"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-02",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one statement"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "single coherent statement"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "number present"
+      },
+      {
+       "sign": "-",
+       "text": "not emphasised"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "text is the right form"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 10,
+   "topic": "data-table",
+   "message": "Four main risks each have a countermeasure.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "risk/response pairs clear"
+      },
+      {
+       "sign": "-",
+       "text": "label title"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "two-column table suits pairs"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "bold risks lead each row"
+      },
+      {
+       "sign": "-",
+       "text": "no row stands out"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "columns aligned"
+      },
+      {
+       "sign": "-",
+       "text": "left column left-aligned, right column centred: mixed alignment"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "table fills width"
+      },
+      {
+       "sign": "-",
+       "text": "band below"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "countermeasure breaks with '定' alone on line two"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short phrases with numbers"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "navy header, zebra"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "whole first column bold"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "point needs reading"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "orphan character from the '改定' split"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "4 x 2 readable"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-02",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "text cells centred"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "distinct header, zebra"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "no key row"
+      }
+     ]
+    },
+    {
+     "id": "T-TABLE-05",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "headers present"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "topic": "text-message",
+   "message": "Four organisational changes: independent CS dept, AI lab, branch upgrades, CS executive.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "four changes listed"
+      },
+      {
+       "sign": "-",
+       "text": "label title"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "four cards of bold prose without headings; structure not visible"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "all four cards same bold weight; no entry point"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "2x2 grid, equal gaps"
+      },
+      {
+       "sign": "-",
+       "text": "text sits flush against accent bars"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "cards hollow: two lines in tall boxes"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "mid-word breaks ('か/ら', '20名/体制')"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "facts with dates"
+      },
+      {
+       "sign": "-",
+       "text": "full sentences"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "teal bars"
+      },
+      {
+       "sign": "-",
+       "text": "teal encodes nothing"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "everything bold"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "must read each card"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "text touches the accent bar with no padding"
+      },
+      {
+       "sign": "-",
+       "text": "awkward mid-word breaks"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent with deck"
+      },
+      {
+       "sign": "-",
+       "text": "card style differs from slide 3 cards"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-01",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "label title; message by reading"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one item per card"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "parallel items"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "dates, counts"
+      },
+      {
+       "sign": "-",
+       "text": "not emphasised"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-05",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "headings missing, structure hidden in prose"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "topic": "framing",
+   "message": "Cover: Hokuto Cloud mid-term plan 2027-2029, board material, April 2027.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "title, owner, purpose, date"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "classic cover"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "white title dominates, orange rule, subtitle"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "shared left edge"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "intentional space"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear scale"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "minimal"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "navy with one orange accent"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "white on navy; subtitle light blue still readable"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one accent"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "topic in one look"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "distinct navy cover consistent with header bands"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "three levels"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "company, purpose, date"
+      },
+      {
+       "sign": "-",
+       "text": "no presenter"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "not an agenda"
+      },
+      {
+       "sign": "-",
+       "text": "no agenda follows"
+      }
+     ]
+    },
+    {
+     "id": "T-FRAME-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange rule anchor"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "topic": "text-message",
+   "message": "The standard plan rises from 9,800 to 10,800 yen in October 2027; existing customers are frozen for 12 months.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "price change highlighted first as the main point"
+      },
+      {
+       "sign": "-",
+       "text": "label title"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "numbered rows for policy points"
+      },
+      {
+       "sign": "-",
+       "text": "numbers imply order that does not exist"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange first row is focal; others quieter"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "single left edge, equal gaps"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "body filled evenly"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent sizes; no bad breaks"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "concise with figures"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange = key point"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "emphasis once on the price change"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "price change readable at a glance"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "same list system as slide 15"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "first item carries the claim"
+      },
+      {
+       "sign": "-",
+       "text": "label title"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-02",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "four one-line items"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "parallel, ordered by importance"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "numbers present and the key one emphasised"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "text fits policy"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 14,
+   "topic": "timeline-roadmap",
+   "message": "Regional expansion year by year, with referrals targeted at 30% of contracts.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "phases plus orange bottom line with target"
+      },
+      {
+       "sign": "-",
+       "text": "label title"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "chevrons for yearly phases plus takeaway band"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange banner is the focal point, chevrons second"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "three equal columns aligned"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "body filled"
+      },
+      {
+       "sign": "-",
+       "text": "cards half empty"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "'名古屋・広島に拠点を追/加' leaves an orphan character"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "short phrases"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange = takeaway"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "all card text bold"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "point clear quickly"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "orphan '加' from a mid-word break"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "years ordered, even"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-02",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "items at year"
+      },
+      {
+       "sign": "-",
+       "text": "no dates"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-03",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "single stream"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "years clear"
+      },
+      {
+       "sign": "-",
+       "text": "no milestone emphasis"
+      }
+     ]
+    },
+    {
+     "id": "T-TIME-05",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "no status"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "topic": "data-chart",
+   "message": "Manufacturing is the largest revenue segment at 31% in FY2026.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange bar shows the leader; period in title"
+      },
+      {
+       "sign": "-",
+       "text": "label title"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "sorted bars make shares comparable"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange top bar focal"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "bars equal height and gap"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "chart fills body"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clear sizes"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "values once, no legend"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange focus, navy rest"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "strong marks"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one accent"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "leader visible at once"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "matches slide 11 chart"
+      }
+     ]
+    },
+    {
+     "id": "T-CHART-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "sorted bars for shares"
+      },
+      {
+       "sign": "-",
+       "text": "part-of-whole not explicit (no 100% cue)"
+      }
+     ]
+    },
+    {
+     "id": "T-CHART-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "bars from zero"
+      }
+     ]
+    },
+    {
+     "id": "T-CHART-03",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "direct labels with %"
+      }
+     ]
+    },
+    {
+     "id": "T-CHART-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one accent bar"
+      }
+     ]
+    },
+    {
+     "id": "T-CHART-05",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "no gridlines"
+      }
+     ]
+    },
+    {
+     "id": "T-CHART-06",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "subject and period"
+      },
+      {
+       "sign": "-",
+       "text": "finding not stated"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "topic": "key-numbers",
+   "message": "The SME SaaS market grows from 1.2 to 2.1 trillion yen by 2029; adoption is 38%.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "label title; four facts with equal weight"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "key numbers inside bold sentences, not shown big"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "four equal bold cards; orange top bar weakly marks one"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "2x2 grid"
+      },
+      {
+       "sign": "-",
+       "text": "text close to card left edge"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "cards hollow with text floating mid-card"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "'2.1/兆円' splits number from unit"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "sentences instead of figures"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange marks market size"
+      },
+      {
+       "sign": "-",
+       "text": "teal bars meaningless"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "all text bold"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "numbers need reading"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "number split from its unit across lines"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "top-bar cards differ from left-bar cards elsewhere"
+      }
+     ]
+    },
+    {
+     "id": "T-KPI-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "values with units"
+      },
+      {
+       "sign": "-",
+       "text": "periods missing for some"
+      }
+     ]
+    },
+    {
+     "id": "T-KPI-02",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "some bases"
+      },
+      {
+       "sign": "-",
+       "text": "38%, 41% bare"
+      }
+     ]
+    },
+    {
+     "id": "T-KPI-03",
+     "level": 1,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "numbers same size as surrounding text"
+      }
+     ]
+    },
+    {
+     "id": "T-KPI-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "four uniform cards"
+      }
+     ]
+    },
+    {
+     "id": "T-KPI-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent formats"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "topic": "key-numbers",
+   "message": "FY2029 targets: sales 420 oku-yen (from 210), 20% margin, 48,000 customers.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "targets with baselines; sales in orange"
+      },
+      {
+       "sign": "-",
+       "text": "label title"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "big-number cards suit headline targets"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange 420 is focal, then other numbers"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "cards equal, gaps equal"
+      },
+      {
+       "sign": "-",
+       "text": "2-card second row centred, ragged"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "body filled"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "number, label, baseline sizes distinct"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "minimal words"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "orange = key figure"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "good contrast; grey baselines readable"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "one accent"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "targets read in one look"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "clean"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent card system"
+      }
+     ]
+    },
+    {
+     "id": "T-KPI-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "value, unit, label; period in title"
+      }
+     ]
+    },
+    {
+     "id": "T-KPI-02",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "baseline per card"
+      },
+      {
+       "sign": "-",
+       "text": "ARR has no comparison; '同' base implicit"
+      }
+     ]
+    },
+    {
+     "id": "T-KPI-03",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "numbers about 2.5x label size"
+      }
+     ]
+    },
+    {
+     "id": "T-KPI-04",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "5 cards ordered sales to customers"
+      },
+      {
+       "sign": "-",
+       "text": "ragged second row"
+      }
+     ]
+    },
+    {
+     "id": "T-KPI-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent scales"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "topic": "text-message",
+   "message": "The president's goal: double sales and reach 20% margin in 3 years.",
+   "kpis": [
+    {
+     "id": "G-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "lead goal in a banner, supporting goals below"
+      },
+      {
+       "sign": "-",
+       "text": "label title"
+      }
+     ]
+    },
+    {
+     "id": "G-02",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "hero banner plus two support cards shows hierarchy"
+      }
+     ]
+    },
+    {
+     "id": "G-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "banner is focal"
+      }
+     ]
+    },
+    {
+     "id": "G-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "cards share edges"
+      },
+      {
+       "sign": "-",
+       "text": "text flush to box edges"
+      }
+     ]
+    },
+    {
+     "id": "G-05",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "body filled"
+      },
+      {
+       "sign": "-",
+       "text": "cards hollow"
+      }
+     ]
+    },
+    {
+     "id": "G-06",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "mid-word breaks ('時/間', 'つく/る')"
+      }
+     ]
+    },
+    {
+     "id": "G-07",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "minimal words"
+      }
+     ]
+    },
+    {
+     "id": "G-08",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "navy banner = main goal"
+      }
+     ]
+    },
+    {
+     "id": "G-09",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "high contrast"
+      }
+     ]
+    },
+    {
+     "id": "G-10",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "all text bold"
+      }
+     ]
+    },
+    {
+     "id": "G-11",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "main goal clear at once"
+      }
+     ]
+    },
+    {
+     "id": "G-12",
+     "level": 2,
+     "evidence": [
+      {
+       "sign": "-",
+       "text": "orphan 'る' and split word; text touches box edges"
+      }
+     ]
+    },
+    {
+     "id": "G-13",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "consistent"
+      },
+      {
+       "sign": "-",
+       "text": "left-bar cards differ from other cards"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-01",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "lead claim then supports"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-02",
+     "level": 5,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "three items"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-03",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "goal then supports"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-04",
+     "level": 3,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "numbers"
+      },
+      {
+       "sign": "-",
+       "text": "not emphasised separately"
+      }
+     ]
+    },
+    {
+     "id": "T-TEXT-05",
+     "level": 4,
+     "evidence": [
+      {
+       "sign": "+",
+       "text": "text form deliberate"
+      }
+     ]
+    },
+    {
+     "id": "G-14",
+     "na": true,
+     "evidence": []
+    }
+   ]
+  }
+ ],
+ "deck_kpis": [
+  {
+   "id": "D-01",
+   "level": 2,
+   "evidence": [
+    {
+     "sign": "-",
+     "text": "titles are topic labels throughout"
+    },
+    {
+     "sign": "+",
+     "text": "answer early on slide 2, asks on slide 15"
+    }
+   ]
+  },
+  {
+   "id": "D-02",
+   "level": 3,
+   "evidence": [
+    {
+     "sign": "+",
+     "text": "title band, footer, page n/15 identical"
+    },
+    {
+     "sign": "-",
+     "text": "card styles vary (top bar, left bar, header) and number-block colours vary"
+    }
+   ]
+  },
+  {
+   "id": "D-03",
+   "level": 4,
+   "evidence": [
+    {
+     "sign": "+",
+     "text": "bars, KPI cards, tables, timeline, chevrons, quote, numbered lists"
+    },
+    {
+     "sign": "-",
+     "text": "tables used for hiring trend"
+    }
+   ]
+  },
+  {
+   "id": "D-04",
+   "level": 3,
+   "evidence": [
+    {
+     "sign": "+",
+     "text": "cover and closing asks"
+    },
+    {
+     "sign": "-",
+     "text": "no agenda in 15 slides"
+    }
+   ]
+  },
+  {
+   "id": "D-05",
+   "level": 3,
+   "evidence": [
+    {
+     "sign": "+",
+     "text": "board register"
+    },
+    {
+     "sign": "-",
+     "text": "few sources or notes for a reading deck"
+    }
+   ]
+  }
+ ]
+}
