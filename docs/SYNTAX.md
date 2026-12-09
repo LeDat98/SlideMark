@@ -125,6 +125,8 @@ sizes: heading=26! body=24!
 
 **KPI row.** `@kpi` on the slide (not inside a box) makes every `##` box a KPI card, the same as `{.kpi}` on each; `style: kpi.h=4.4in` sets the height of a lone KPI row's cards (without it the cards take a share of the body, `layout.kpi_lone_h`).
 
+`style: layout.kpi_fill=grow` makes a KPI row / grid that is the main block of the body (a `>` bar, a footnote or a list under it may be present) fill the body: cards grow in height, number / label / note grow with them (caps `layout.kpi_fill_value_max_pt` 60, `kpi_fill_min` 0.6 = a card stops growing when its content would fill less), content is centred in the card; `open` = no card box, numbers up to `layout.kpi_open_value_max_pt` 76, thin rules between columns (`kpi_open_rule`), block centred; `off` (default) = the lone-row passes. In grow / open every non-hero number has ONE size (a `.hero` is `kpi_hero_boost` 1.25 x), a label is at most `kpi_label_ratio` 0.6 x its number, a long label wraps (floor `kpi_label_min_pt` 10, `kpi_label_lines` 3) before the number shrinks, and a row's columns share the width by their number's width.
+
 A declared color name beats the CSS color of the same name (`colors: teal=#2A9D8F` makes `teal` yours everywhere).
 `slide { border-top }` in CSS is not drawn (`css-unsupported` names `top.bar`). `layout.html_footer=on` draws the deck `footer:` and
 `num:` on `@html` slides too.

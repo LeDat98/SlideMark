@@ -608,6 +608,20 @@ class LayoutTokens(BaseModel):
     kpi_to_body_h: float = (
         0.72  # ... cards this share of the body height (the numbers stay within kpi_lone_*)
     )
+    # --- `layout.kpi_fill`: a KPI row / grid that is the main block uses the body (off = the passes above)
+    kpi_fill: Literal["off", "grow", "open"] = (
+        "off"  # grow: cards + type grow to the body; open: no card box, huge numbers, rules between columns
+    )
+    kpi_fill_min: float = 0.6  # grow: a card stops growing when its content would fill less than this share
+    kpi_fill_value_max_pt: float = 60.0  # grow: cap of the (one) number size
+    kpi_open_value_max_pt: float = 76.0  # open: cap of the (one) number size
+    kpi_open_rule: str | None = "border"  # open: color of the thin rules between columns (None = none)
+    kpi_open_rule_w: Length = "0.75pt"
+    kpi_hero_boost: float = 1.25  # a `.hero` number is this x the common size where it fits its card
+    kpi_label_ratio: float = 0.6  # a label is at most this x its number (never larger than the number)
+    kpi_label_min_pt: float = 10.0  # a long label wraps at this floor before the number shrinks
+    kpi_label_lines: int = 3  # ... up to this many lines
+    kpi_note_ratio: float = 0.8  # the note under the number is this x the label size
     kpi_lone_bar_center: float = 0.6  # ... with a conclusion bar under the row: nearer to the bar
     # --- band balance: a block of cards / columns that still leaves a band under it after the growth passes
     band_shift: float = (
