@@ -29,6 +29,7 @@ from .forms2 import WORDS as COMPOSED
 from .forms2 import word_of
 from .honour import audit
 from .ir import Chart, Code, Container, Deck, Diagnostic, Image, Media, Placed, Raw, Shape, Table, Text
+from .layout import css, measure
 from .layout.forms2 import fit_part
 from .theme import DEFAULT_SIZES, Theme
 from .units import EMU_PER_INCH, EMU_PER_PT
@@ -136,6 +137,35 @@ def _free_share(body: list[int] | None, items: list[Placed]) -> float | None:
     return 1.0 - max(right - left, 0) * max(bottom - top, 0) / (bw * bh)
 
 
+_BORDERS = ("border_top", "border_right", "border_bottom", "border_left")
+
+
+def text_extent(p: Placed) -> Placed:
+    """A free text block (list, paragraphs, lead) with a top-anchored frame counts with the height of its
+    text, not of its frame (the frame width stays: a timeline or an icon list is as wide as it is drawn).
+
+    A text that is centred in its cell, and anything with a fill or a border, keeps its box."""
+    el, st = p.element, p.style
+    if (
+        not isinstance(el, Text)
+        or el.role not in ("body", "lead")
+        or p.h <= 0
+        or st.valign not in (None, "top")
+        or st.fill
+        or st.line
+        or any(getattr(st, b, None) for b in _BORDERS)
+        or not any(q.plain.strip() for q in el.paragraphs)
+    ):
+        return p
+    ph, pv = css.inset_hv(st)
+    need = (
+        measure.paragraphs_height(el.paragraphs, p.w - ph, st, p.font_scale, gap=measure.element_gap(el)) + pv
+    )
+    if need >= p.h:
+        return p
+    return p.model_copy(update={"h": max(round(need), 1)})
+
+
 def _bands(spans: list[tuple[int, int]], lo: int, hi: int, band: float) -> float:
     """Share of ``[lo, hi]`` in gaps between ``spans`` (and the ends) at least ``band`` of it wide."""
     gaps, end = [], lo
@@ -161,6 +191,7 @@ def dead_share(body: list[int] | None, items: list[Placed], theme: Theme) -> flo
     if len(items) <= 3 and any((_pt(p) or 0) >= theme.layout.statement_pt for p in items):
         return None
     bx, by, bw, bh = body
+    items = [text_extent(p) for p in items]
     band = theme.layout.dead_band
     rows = _bands([(p.y, p.y + max(p.h, 1)) for p in items], by, by + bh, band)
     cols = _bands([(p.x, p.x + max(p.w, 1)) for p in items], bx, bx + bw, band)
@@ -245,6 +276,7 @@ def dead_rect(body: list[int] | None, items: list[Placed], theme: Theme) -> tupl
     if len(items) <= 3 and any((_pt(p) or 0) >= theme.layout.statement_pt for p in items):
         return None
     bx, by, bw, bh = body
+    items = [text_extent(p) for p in items]
     side = theme.layout.dead_rect_side
     got = empty_rect(
         [(p.x, p.y, p.x + max(p.w, 1), p.y + max(p.h, 1)) for p in items],
@@ -275,6 +307,63 @@ DEAD = (
 )
 
 DEAD_RECT_MSG = "{pct}% of the body is an empty block beside the content ({where})"
+
+# the `hollow-cards` warning: (rule, message, hint)
+HOLLOW = (
+    "hollow-cards",
+    "the cards are {pct}% full on average",
+    "too little for cards: use a denser form (`@iconlist`, a table, `@kpi` / `{{.num}}` for a number) "
+    "or merge with a neighbour slide; bigger sizes do not fix it",
+)
+
+
+def _run_pt(p: Placed) -> float:
+    """The biggest size (pt) drawn in a placed text: its runs, else its paragraph or frame size."""
+    el = p.element
+    best = 0.0
+    for para in getattr(el, "paragraphs", None) or []:
+        base = (para.style.font_size if para.style and para.style.font_size else None) or p.style.font_size
+        sizes = [r.size for r in para.runs if r.size and r.text.strip()] or ([base] if base else [])
+        best = max(best, *(float(x) for x in sizes)) if sizes else best
+    return best * p.font_scale
+
+
+def hollow_fill(inner: list[Placed], cards: list[Placed], theme: Theme) -> tuple[float, int] | None:
+    """The `hollow-cards` measure: (mean fill, cards judged) of the text ``cards`` of a slide, else ``None``.
+
+    A card's fill is the height of its content block (icon disc, heading, text: from the top edge of the
+    first to the bottom edge of the last, a text counted with the height of its lines) over the card's height.
+    A group with a card holding a chart, table, picture or code is not judged (that card sets the height),
+    nor are number cards (a run of ``layout.hollow_number_pt`` or more) and text shrunk to fit (a dense
+    slide); fewer than two judged cards give ``None``."""
+    fills: list[float] = []
+    for c in cards:
+        if c.h <= 0:
+            continue
+        kids = [
+            p
+            for p in inner
+            if p is not c and not isinstance(p.element, Container) and _inside(p, c) and not _chrome(p)
+        ]
+        if any(isinstance(k.element, (Chart, Table, Image, Media, Code, Raw)) for k in kids):
+            return (
+                None  # a card with a figure sets the group's height: its neighbours are stretched, not hollow
+            )
+        if not kids:
+            continue
+        texts = [k for k in kids if isinstance(k.element, Text)]
+        if not texts or any(k.font_scale < 0.99 for k in texts):
+            continue  # a card without text, or text shrunk to fit: dense, not hollow
+        if any(_run_pt(k) >= theme.layout.hollow_number_pt for k in texts):
+            continue
+        top = min(k.y for k in kids)
+        ext = [text_extent(k) if isinstance(k.element, Text) else k for k in kids]
+        bottom = max(k.y + k.h for k in ext)
+        fills.append(min(max((bottom - top) / c.h, 0.0), 1.0))
+    if len(fills) < 2:
+        return None
+    return sum(fills) / len(fills), len(fills)
+
 
 # the `sparse` info: (rule, message, hint); the fit-line suffix and the diagnostic read one share
 SPARSE = (
@@ -479,18 +568,23 @@ def _set_ignored(slide, theme: Theme, index: int) -> list[str]:
 
 def _slide_line(
     deck: Deck, slide, items: list[Placed], theme: Theme, i: int
-) -> tuple[str, int | None, str | None]:
+) -> tuple[str, int | None, str | None, str | None]:
     """(the fit line, the percent of the body left free when the slide counts as sparse, else ``None``, the
-    dead-space share, else ``None``)."""
+    dead-space message, else ``None``, the hollow-cards message, else ``None``)."""
     n = i + 1
     if slide.html is not None:
         shapes = sum(1 for p in items if not _chrome(p))
-        return f"slide {n}: html, {_n(shapes, 'shape')}", None, None
+        return f"slide {n}: html, {_n(shapes, 'shape')}", None, None, None
     fit: dict[str, Any] = deck.attrs.get("_fit", {}).get(i) or {}
     kind, body = fit.get("kind"), fit.get("body")
     asked, dense_k = fit.get("asked") or {}, float(fit.get("dense_k") or 1.0)
     if kind in ("cover", "section"):
-        return _cover_line(slide, items, theme, n, kind, extra=_set_ignored(slide, theme, i)), None, None
+        return (
+            _cover_line(slide, items, theme, n, kind, extra=_set_ignored(slide, theme, i)),
+            None,
+            None,
+            None,
+        )
 
     inner = [p for p in items if not _chrome(p)]
     cards = [p for p in inner if isinstance(p.element, Container)]
@@ -610,7 +704,20 @@ def _slide_line(
             dead = DEAD[1].format(pct=round(share * 100))
         elif (rect := dead_rect(body, content, theme)) is not None:
             dead = DEAD_RECT_MSG.format(pct=round(rect[0] * 100), where=rect[1])
-    return f"slide {n}: " + ", ".join([names, *facts]), sparse, dead
+    hollow: str | None = None
+    if (
+        theme.layout.hollow_cards > 0
+        and boxes
+        and not arrows
+        and form is None
+        and kind not in ("free", "rows", "vocab")
+        and dense_k >= 1.0
+        and word_of(slide.classes) != "quote"
+    ):
+        got = hollow_fill(inner, boxes, theme)
+        if got is not None and got[0] < theme.layout.hollow_cards - 1e-9:
+            hollow = HOLLOW[1].format(pct=round(got[0] * 100))
+    return f"slide {n}: " + ", ".join([names, *facts]), sparse, dead, hollow
 
 
 def _cover_line(slide, items: list[Placed], theme: Theme, n: int, kind: str, extra: list[str]) -> str:
@@ -642,11 +749,16 @@ def fit_report(deck: Deck, placed: list[list[Placed]], theme: Theme) -> tuple[li
     rule, msg, hint = SPARSE
     for i, (slide, items) in enumerate(zip(deck.slides, placed, strict=False)):
         try:
-            line, sparse, dead = _slide_line(deck, slide, items, theme, i)
+            line, sparse, dead, hollow = _slide_line(deck, slide, items, theme, i)
         except Exception:
             out.append(f"slide {i + 1}: (no fit data)")
             continue
         out.append(line)
+        if hollow is not None:
+            h_rule, _, h_hint = HOLLOW
+            diags.append(
+                Diagnostic(level="warning", message=hollow, slide=i + 1, rule=h_rule, hint=h_hint.format())
+            )
         if dead is not None:
             d_rule, _, d_hint = DEAD
             diags.append(
