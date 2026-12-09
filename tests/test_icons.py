@@ -158,7 +158,7 @@ BOXES = """# Boxes
 
 
 def test_icon_left_of_heading():
-    deck, th, placed = lay(BOXES)
+    deck, th, placed = lay("style: layout.light_cards=tiles\n\n" + BOXES)
     assert not [d for d in deck.diagnostics if d.level != "info"]
     ics = icon_items(placed)
     assert [p.element.attrs["icon"] for p in ics] == ["shield", "truck"]

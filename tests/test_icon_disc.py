@@ -169,7 +169,7 @@ def test_heading_icon_sits_on_a_disc(tmp_path):
 
 
 def test_text_shift_follows_the_disc_not_the_glyph(tmp_path):
-    _deck, prs = make(tmp_path, HEAD + "style: icon.disc=secondary\n" + CARDS)
+    _deck, prs = make(tmp_path, HEAD + "style: icon.disc=secondary layout.light_cards=tiles\n" + CARDS)
     d = named(prs, "Icon disc")[0]
     head = next(s for s in shapes(prs) if s.has_text_frame and s.text_frame.text == "One")
     assert head.left >= d.left + d.width  # the heading text starts after the whole disc
@@ -188,7 +188,7 @@ def test_disc_none_and_override_per_heading(tmp_path):
 
 
 def test_no_disc_token_leaves_bare_glyphs(tmp_path):
-    _deck, prs = make(tmp_path, HEAD + CARDS)
+    _deck, prs = make(tmp_path, HEAD + "style: layout.light_cards=tiles\n" + CARDS)
     discs = named(prs, "Icon disc")
     assert [fill_of(d) for d in discs] == ["F2A33A"]  # only the heading that says `disc=accent` has one
     glyphs = [s for s in shapes(prs) if s.name.startswith("icon ")]
@@ -200,7 +200,9 @@ def test_disc_shapes_and_size(tmp_path):
     for shape, prst in (("rounded", "roundRect"), ("square", "rect"), ("circle", "ellipse")):
         _d, prs = make(
             tmp_path,
-            HEAD + f"style: icon.disc=primary icon.disc.shape={shape} icon.disc.size=0.6in\n" + CARDS,
+            HEAD
+            + f"style: icon.disc=primary icon.disc.shape={shape} icon.disc.size=0.6in layout.light_cards=tiles\n"
+            + CARDS,
         )
         for d in named(prs, "Icon disc"):
             assert prst_of(d) == prst
@@ -276,7 +278,7 @@ def test_iconlist_items_get_discs(tmp_path):
 def test_steps_arrow_and_chevron_icons_with_discs(tmp_path):
     md = (
         HEAD
-        + "style: icon.disc=secondary\n\n# T\n@steps head=arrow\n## One {icon=database}\nA\n## Two {icon=cpu}\nB\n## Three {icon=rocket}\nC\n\n# C\n@chevron\n## P {icon=bolt}\n## Q {icon=star}\n## R {icon=heart}\n"
+        + "style: icon.disc=secondary layout.light_cards=tiles\n\n# T\n@steps head=arrow\n## One {icon=database}\nA\n## Two {icon=cpu}\nB\n## Three {icon=rocket}\nC\n\n# C\n@chevron\n## P {icon=bolt}\n## Q {icon=star}\n## R {icon=heart}\n"
     )
     _d, prs = make(tmp_path, md)
     for n in (0, 1):
@@ -331,7 +333,7 @@ def test_shadowed_card_has_no_border_unless_asked(tmp_path):
     )
     a, b = named(prs, "Card")
     assert outline_off(a) and not outline_off(b)  # an explicit `{line=}` keeps that card's border
-    _d, prs = make(tmp_path, base)
+    _d, prs = make(tmp_path, base.replace("\n# T", "style: layout.light_cards=tiles\n\n# T", 1))
     assert all(
         not outline_off(c) and shadow_of(c) is None for c in named(prs, "Card")
     )  # no shadow: as before

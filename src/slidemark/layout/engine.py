@@ -1384,6 +1384,8 @@ def _card_look_stated(ctx: _Ctx, deck: Deck) -> bool:
         return True  # a deck with CSS lays out and styles its boxes itself
     if ctx.theme.card_line_set or any(k.startswith("classes.card.") for k in deck.tokens):
         return True
+    if "card_elevation" in deck.tokens:  # `card.elevation=2` is a shadow: a box look too
+        return True
     for p in ctx.out:
         c = p.element
         if not isinstance(c, Container):
@@ -1401,7 +1403,7 @@ def _kpi_look_stated(ctx: _Ctx, deck: Deck) -> bool:
     ``{line=}`` on a card, another class with a box look, any CSS)? Then ``layout.kpi_fill=open`` keeps it."""
     if any(r.line != -1 for r in (*deck.css, *ctx.slide.css)):  # (-1: the engine's own ink rules)
         return True
-    if ctx.theme.card_line_set:
+    if ctx.theme.card_line_set or "card_elevation" in deck.tokens:
         return True
     for k in deck.tokens:
         head, _, leaf = k.rpartition(".")
