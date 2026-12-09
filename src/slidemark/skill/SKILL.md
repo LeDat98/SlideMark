@@ -5,7 +5,7 @@ description: Make slides, a slide deck or a presentation as a native, editable P
 
 # SlideMark
 
-This page is complete: do not look for other docs.
+This page is complete: do not look for other docs. Read it and the brief in ONE call.
 If `slidemark` is missing: `pip install -U "slidemark[preview]"` (Python 3.10+). `--png` also needs LibreOffice;
 `@html` also needs `pip install "slidemark[html]"` and `playwright install chromium`.
 
@@ -19,97 +19,64 @@ EOF
 ```
 
 `build` checks, fixes simple mistakes, builds and prints: warnings (slide, line, fix), one **fit line per
-slide**, `design:`, `look:` and the counts. The fit line answers "did my choice take effect, how does the slide
-sit": `slide 2: lead + 4 kpi cards 46% of body, value 48->40pt (shrunk to fit), free 31% below, took size=44` =
+slide**, `design:`, `look:` and the counts. A fit line says whether your choice took effect and how the slide
+sits: `slide 2: lead + 4 kpi cards 46% of body, value 48->40pt (shrunk to fit), free 31% below, took size=44` =
 the form used, text size asked->reached (grown or shrunk to fill unless pinned: `size=`, `sizes: body=14!`),
-free space, attributes `took` / `ignored` (`attr-ignored` names what works).
+free space, attributes `took` / `ignored`.
 
-**0 warnings, the counts your brief asks for, fit lines that match what you decided, and one look at
-`sheet.png` that finds none of the defects in "Check before handing back" = done: reply.** The takeaway bar is the
-slide's message: keep `sizes: conclusion=` at or above `body` (default: it follows the body text).
-Else edit `deck.md` once and run `slidemark build deck.md -o deck.pptx --png sheet.png`. The only look is
-`sheet.png` (written by that same build) with ONE Read per build; never render, re-open the .pptx or run
-another command. Usual path: read, build + look, hand back = 3 calls; one fix round = 4. (No heredoc? Write
-`deck.md`, build in the same turn.)
+**Done = 0 warnings, the counts your brief asks for, fit lines that match what you decided, and one look at
+`sheet.png` (ONE Read, in the same turn as the build): reply.** Else edit `deck.md` once and run
+`slidemark build deck.md -o deck.pptx --png sheet.png`; never render, re-open the .pptx or run another
+command. Usual path: read the brief and this page in one call, build + look, reply = 3 calls; one fix round
+= 4. (No heredoc? Write `deck.md`, build in the same turn.)
 
-## Decide first (the choices are yours, none is the right one)
+## Decide first (the choices are yours)
 
 Settle these in your reasoning, then write them into the deck (`build` echoes them in `design:`):
 
-1. **Deck frame:** colours, fonts, type scale, chrome (title band, cards, rules), `footer:` / `num:`, a `css`
-   fence for what tokens cannot say. A `theme:` preset alone does not count.
-2. **Each slide:** its form (list, cards, `@steps`, grid, table, chart kind, KPI row, `@html`), its one
-   emphasis (`{.focal}` `hl=` `==x==` `.hero`), an override where the default fails its message
-   (`size=` `fill=` `color=` `align=` `x y w h`).
-3. **Each chart and table:** series colours, labels, legend, the takeaway (`hl=` + `note=`), `widths=` `align=`
-   `.zebra`.
-4. **Expected fit:** per slide, what its fit line should say (form, size, how full); a line that differs is
-   the cue to change one thing. A slide that stays empty (`sparse`, `dead-space`) needs a second block from its
-   content (chart of the table, KPI strip, `>` takeaway) or another form, never a bigger `size=`.
+1. **Deck frame:** `colors:` `fonts:` `sizes:` `style:` `footer:` / `num:` (a `theme:` preset alone does not
+   count); a `css` fence for what tokens cannot say.
+2. **Each slide:** its form, its one emphasis, an override where the default fails its message (`size=`
+   `fill=` `color=` `align=` `x y w h`); charts and tables: series colours, labels, `hl=` + `note=`, `widths=`.
+3. **Expected fit:** what each fit line should say; a line that differs is the cue to change one thing.
 
-`design-none` names the missing header lines (a built-in `theme:` counts for colours, fonts, style; `sizes:` is
-yours); `design-slide` the slides
-short of a form, one emphasis (or `@noemph`), values (or `@defaults`). Advisory.
+`design-none` / `design-slide` name what is not stated (`@noemph` / `@defaults` = decided "none"). Advisory.
 
-## Design guide (what separates a deck people keep from one they close)
+## Design guide (what a design reviewer scores)
 
-**Before the first slide: palette and motif, chosen for THIS topic.**
-- A palette that would fit any other deck is not specific enough. One colour carries 60–70% of the visual
-  weight (`primary`), one or two support it (`secondary`, `surface`), one accent is rare and means something
-  (`accent`, ≥ 3:1 on the background: the key number, the current step, the verdict). Never split evenly.
-- Dark cover and closing, light content between (`@cover bg=primary dark` first and last), or dark throughout
-  (`theme: midnight`). A cover needs one visual: `style: cover.art=network` (`dots`, `rings`), a picture or large type.
-- One repeating visual motif, carried by every content slide: an icon disc on each card heading (`icon=` +
-  `style: icon.disc=secondary`), numbered discs (`@rows`, `num`), one chart style, one card style.
-- Starting points (write your own hexes for the brand or topic; do not default to blue):
-  `theme: editorial` (paper, ink, slate, one rust accent, serif titles, hairline cards) ·
-  navy + teal + amber `colors: primary=#0B2A3C secondary=#1B8A8F accent=#CA790D surface=#EEF4F6`.
+- **One message per slide.** The title states the takeaway as a sentence (`Refunds fell to 6.5%`, not
+  `Refunds`) wherever the brief lets you word it; dense Japanese slides add a `>` conclusion line; the cover
+  names who and when.
+- **The form shows the structure** (see "Composition forms"). Numbers are shown big (`@kpi`, `## 38% {.num}`,
+  `@statement`), never buried in a sentence. A sequence is `@timeline` `@steps` `@flow disc` or `@cycle`,
+  never plain cards; before/after and pros/cons `@vs` / `@proscons`; levels `@stairs`; layers `@nested`; two
+  axes `@matrix`. Text beside a chart, table or image says why or so what, never the figure's numbers again.
+  Cards need 2+ lines each: one-line facts go in `@iconlist cols=2`, a table or `@kpi`.
+- **One focal point.** Mark the ONE item the title names: card, step or node `{.focal}`, row or bar `hl=`,
+  figure `==x==`; the title names none: `@noemph`. The accent (≥ 3:1 on the background) appears only there.
+  The rest stays quiet: an icon only where it names its item (not one on every card), no rule under titles
+  (`title.rule`, `heading.rule`), no decorative bars or stripes (`top.bar`, `box.stripe`, `kpi.stripe`), a
+  hairline border or tinted `fill` instead of a shadow.
+- **Fill the body with content, not size.** A slide that stays empty (`sparse`, `dead-space`, `hollow-cards`)
+  takes a second block from its own content (chart of the table, KPI strip, `>` takeaway) or a denser form,
+  never a bigger `size=`. No slide is only text; neighbours differ in form.
+- **A palette for THIS topic.** One colour carries 60–70% of the weight (`primary`), one or two support it
+  (`secondary`, `surface`), one accent is rare. Write your own hexes (not blue or beige by default), e.g.
+  `colors: primary=#0B2A3C secondary=#1B8A8F accent=#CA790D surface=#EEF4F6`, or `theme: editorial` (paper,
+  ink, one rust accent, serif titles). Dark cover and closing (`@cover bg=primary dark`) with light content
+  between, or `theme: midnight`; the cover carries one visual (`style: cover.art=network`, `dots`, `rings`).
+- **Type.** Title 36–44pt bold · box headings 20–24pt · body 14–16pt · captions 10–12pt `muted` · margin
+  ≥ 0.5in. Pin floors (`sizes: title=36! body=14!`) and cut text or split the slide instead of shrinking.
+  Fonts: Arial, Calibri, Cambria, Georgia; Japanese Meiryo or Yu Gothic. Paragraphs left-aligned, no full
+  stop after a title, titles keep one place and size.
 
-**Every slide carries a visual element**: a chart, a table, icons, a diagram or shaped blocks. A slide of only
-text is a defect, not a style. Forms that give a slide its shape (see "Composition forms"):
-- Two columns, text beside a figure: a box + chart/table/image, or `@split`; the text says why or so what,
-  never the figure's numbers again.
-- Icon rows: `@iconlist cols=2` (icon, bold title, text), or `## Title {icon=bolt}` cards (2+ lines each;
-  one-line facts: `@iconlist`, a table, `@kpi`).
-- Grids: `@2x2` / `@3` cards with icons; `@kpi` for numbers; `@matrix` for two axes.
-- A picture bleeding over half the slide with content on top: `@split bleed=on`.
-- Numbers: `@statement` (one 60–72pt figure + a small label) or `{.kpi .hero}`; before/after and pros/cons
-  as `@vs` / `@proscons`; a sequence as `@timeline`, `@steps`, `@flow disc` or `@cycle` with arrows (never plain cards); levels
-  as `@stairs`; layers as `@nested`.
-- Finish: an icon beside each heading; mark the ONE item the title names: card, step or node `{.focal}`, row
-  or bar `hl=`, figure `==x==`. The title names none: `@noemph`.
+**Check before handing back:** every fact of the brief is on a slide; `build` reports 0 warnings; one read of
+`sheet.png`, slide by slide: text cut or overlapping, uneven gaps, a number split from its unit, a slide of
+only text. Fix in `deck.md` and rebuild once.
 
-**Type and spacing** (set once in `sizes:` and `style:`, then leave them):
-slide title 36–44pt bold · box headings 20–24pt bold · body 14–16pt · captions 10–12pt in `muted` · slide
-margin ≥ 0.5in (`margin=0.6in`) · one gap between blocks, kept throughout. Safe fonts: Arial, Calibri,
-Cambria, Georgia, Courier New; a serif heading over a sans body gives contrast.
-Japanese: Meiryo or Yu Gothic.
-
-**Never**: a rule under the slide title (`title.rule`, `heading.rule`) and decorative bars or stripes
-(`top.bar`, `bottom.bar`, `box.stripe`, `kpi.stripe`, `item.border-left`, a vertical band beside the content).
-Both read as machine-made. Borders, not shadows: lift a card with a hairline line (`border=border`), a tinted
-`fill` or an icon disc.
-**Titles** state the takeaway as a sentence (`Refunds fell to 6.5%`, not `Refunds`); dense Japanese slides add a
-`>` conclusion line; the cover names who and when.
-**Avoid**: the same form on consecutive slides; a full stop at the end of a title; titles that move, change
-font or size between slides of one kind; centred paragraphs (centre titles only); titles under 36pt or body
-under 14pt (pin floors: `sizes: title=36! body=14!`, then cut text, widen the block or split the slide
-instead of letting text shrink); blue or cream/beige by default when nothing asks for them (white or the
-brand colour); one decorated slide and the rest plain.
-
-**Check before handing back** (the visual pass catches the most):
-1. Content: every fact of the brief is on a slide, no typos, the order follows the argument.
-2. File: `build` reports 0 warnings (its lint covers overflow, overlap, contrast, missing alt text).
-3. Visual: read `sheet.png` once, slide by slide, with fresh eyes. Look for text cut at a block or slide
-   edge, overlapping blocks, uneven gaps or margins under 0.5in, a title that sits elsewhere than on its
-   siblings, low contrast, a number split from its unit, template text left over, a slide that is only text.
-   Fix what you find in `deck.md` and rebuild once.
-
-**Structure of the deck file** (so one change applies everywhere and the .pptx stays editable): declare the
-palette and the two fonts in the header, never a hex on a slide; group slides with `@section` dividers;
-footer and page number in the header (`footer:` `num: on`), not on slides; one form per slide kind (cover,
-section, agenda, content, chart + takeaway, table, closing) reused with the same `sizes:`; each slide's own
-cards, icons, numbers and pictures sit on that frame.
+**Deck file:** palette and fonts in the header, never a hex on a slide; `footer:` / `num: on` in the header;
+`@section` dividers; one form per slide kind reused with the same `sizes:`; the `>` takeaway bar at or above
+the body size (`sizes: conclusion=`).
 
 ## Pattern 1: English deck, every slide decided
 
@@ -119,7 +86,7 @@ lang: en
 colors: bg=#FAF7F2 fg=#1F2933 primary=#0F4C5C accent=#E36414 surface=#FFFFFF border=#D9D2C5
 fonts: heading="Georgia" body="Calibri"
 sizes: title=34 heading=18 body=16 lead=20
-style: radius=6 title.band=none border=border table.header.fill=primary palette=primary,#5F9EA0,#B8B8AA
+style: radius=6 title.band=none border=border table.header.fill=primary palette=primary,#5F9EA0,#91917C
 footer: Q3 review
 num: on
 
@@ -141,7 +108,7 @@ $4.2M
 - 14 enterprise logos signed, 3 in the last week
 
 # Enterprise drove the growth
-```column {title="Revenue by segment ($M)" colors=#B8B8AA,primary labels=on legend=bottom hl=Enterprise note="Enterprise: 62% of growth"}
+```column {title="Revenue by segment ($M)" colors=#91917C,primary labels=on legend=bottom hl=Enterprise note="Enterprise: 62% of growth"}
 ,SMB,Mid,Enterprise
 Q2,0.8,1.1,1.6
 Q3,0.9,1.2,2.1
@@ -156,29 +123,21 @@ Enterprise,1.1%,0.8%
 ```
 > Keep the success team on enterprise accounts
 
-# Q4 plan
+# Q4 starts with hiring
 @steps defaults
-## Oct {.accent}
+## Oct {.focal}
 - Hire 4 AEs
+- Ramp plan by week 6
 ## Nov
 - Launch partner tier
+- Sign the first 10 partners
 ## Dec
 - Renewal push
+- 95% of ARR renewed
 
-# Two asks
-@free noemph
-{x=6% y=25% w=40% h=45% size=28 fill=primary color=#FFFFFF align=center valign=middle}
-+$300k for partner marketing
-{x=54% y=25% w=40% h=45% size=28 fill=accent color=#FFFFFF align=center valign=middle}
-4 account executives
-
-# Thank you
-@html noemph defaults
-```html
-<div style="height:100%;background:var(--primary);color:#fff;padding:96px">
-  <h1 style="font-size:72px;margin:0">Next review: January</h1>
-</div>
-```
+# Next review: January {size=60 align=left}
+@cover bg=primary dark
+## Two asks: $300k for partner marketing, 4 account executives
 ````
 
 ## Pattern 2: dense Japanese business deck, every slide decided
@@ -189,20 +148,19 @@ lang: ja
 colors: primary=#0B3D91 accent=#C8102E
 fonts: ea="Yu Gothic"
 sizes: body=11 table=10 footnote=9
-style: title.band=primary heading.band=primary table.header.fill=primary top.bar=accent kpi.stripe=primary
+style: title.band=primary table.header.fill=primary
 footer: ACME株式会社
 num: on
 
 # 営業DXの進捗報告
 ## 営業企画部
 
-# 主要指標
-> 商談化率が目標を上回った
+# 商談化率は31%、目標を上回った
 @defaults
 ## 商談数 {.kpi}
 420件
 前月比 +12%
-## 商談化率 {.kpi}
+## 商談化率 {.kpi .hero}
 31%
 目標 28%
 ## 受注額 {.kpi}
@@ -210,27 +168,23 @@ num: on
 前月比 +5%
 @end
 - インサイドセールスの架電数が倍増
-- 失注理由の記録率は ==60%== に留まる
+- 失注理由の記録率は60%に留まる
 
-# 課題と対策
-> 入力負荷を下げ、記録率を90%に高める
-@2x2
-## 入力負荷
-- 1件あたり8分
-## 項目過多
-- 必須項目が24個
-## 定着 {.danger}
-- 研修は年1回のみ
-## 対策 {fill=#EAF1FB}
-- 音声入力で自動記録
+# 入力負荷を下げ、記録率を90%に高める
+```table {widths=2:2:3 hl=入力負荷 .zebra}
+課題,現状,対策
+入力負荷,1件あたり8分,音声入力で自動記録
+項目過多,必須項目が24個,必須を8個に絞る
+定着,研修は年1回のみ,四半期ごとに実施
+失注理由,記録率は60%,入力を必須にする
+```
 ※ 出所: 営業部アンケート（2026年9月）
 
-# 部門別の受注額
-```table {widths=3:1:1:1 align=lrrr hl=西日本 .zebra}
-部門,前期,今期,増減
-東日本,1.9,2.1,+0.2
-西日本,1.2,1.7,+0.5
-海外,0.4,0.3,▲0.1
+# 西日本が受注額の伸びを牽引した
+@defaults
+```bar {title="部門別の受注額の増減（億円）" labels=on hl=西日本}
+,東日本,西日本,海外
+増減,0.2,0.5,-0.1
 ```
 ````
 
@@ -314,11 +268,10 @@ styles one list line; a chart frame takes `{fill= radius= pad=}`.
 - **Callout:** `> [!note] text` (`tip` `warn` `caution`), at slide level or inside a box.
 - **Icons:** `icon=` on a box heading: `check warning info user chart money yen target rocket gear clock
   globe shield flag refresh tag eye brain layers microphone list video database search code` or `icon=logo.svg` (an
-  unknown name warns with the closest names; the source is never rewritten to a far guess). **Icon discs** (the icon inside a coloured circle, the
-  usual card motif): `style: icon.disc=secondary` deck-wide (`icon.disc.shape=circle|rounded|square`,
-  `icon.disc.size=0.8in`, `icon.color=` for the glyph; default a readable ink on the disc), `{icon=gear disc=accent}`
-  on one heading or `- icon=bolt disc=accent **T** text` in `@iconlist`, `disc=none` removes it.
-  `conclusion.icon=refresh` puts an icon at the left of the conclusion bar.
+  unknown name warns with the closest names). On a disc: `style: icon.disc=secondary` deck-wide
+  (`icon.disc.shape=circle|rounded|square`, `icon.disc.size=0.8in`, `icon.color=` for the glyph),
+  `{icon=gear disc=accent}` on one heading or `- icon=bolt disc=accent **T** text` in `@iconlist`, `disc=none`;
+  the focal box's disc takes the accent. `conclusion.icon=refresh` = an icon on the conclusion bar.
 - **Flowchart, org chart:** ` ```mermaid ` with `graph TD` / `graph LR`, `A[申請] --> B{承認?}`, `B -->|yes| C`.
   Node roles (boxes `{.store}` or mermaid `A[DB]:::store`): `.focal` (the one highlighted node) `.store`
   `.external` `.input` `.optional` (dashed) `.security`. At most 9 nodes, 12 arrows, labels of 14 characters.
@@ -371,7 +324,7 @@ category or a series). Numbers may be
 ## Rules
 
 - One message per slide (the `>` lead); at most 4 boxes × 6 bullets and 8 table rows, else split the slide.
-- Set a position or size only where you decided the default would not serve the slide; otherwise the layout fits text itself.
+- Set a position or size only where the default would not serve the slide: the layout fits text itself.
 - Every image has alt text.
-- Warnings: `overflow` (shorten or split), `contrast` (paste the hint's colour), `missing-end` (add `@end`),
-  `unknown-*` (did-you-mean), `design-*` (state a choice), `attr-ignored` (use the hint's form). Fix only the named line.
+- A warning carries its fix after `->`: apply it to the named line only (`contrast`: paste the hint's colour;
+  `overflow`: shorten or split).
