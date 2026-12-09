@@ -134,3 +134,46 @@ def test_table_header_odd_input_no_crash():
             if type(e).__name__ == "Table":
                 _n, ncols, anchors = table_grid(e)
                 column_widths(e, ncols, anchors, 914400, 12.0)
+
+
+STAIRS = """theme: jp-business
+lang: ja
+
+# 四つの導入方法
+@stairs dir=up
+## プロンプト / API
+複雑さ: 低。素早い試行と汎用的なタスクに向く。
+## RAG
+複雑さ: 中。社内文書に基づいて回答する。
+## ファインチューニング
+複雑さ: 高。特定の文体やタスクに合わせる。
+## ゼロから学習
+複雑さ: 非常に高い。大量のデータと予算がある場合のみ。
+"""
+
+
+def test_stairs_lowest_step_keeps_bottom_padding():
+    from slidemark.layout import layout_slide, measure
+    from slidemark.parser import parse
+    from slidemark.units import EMU_PER_PT
+
+    from .test_layout_l3_fill import EX, resolve_theme
+
+    deck = parse(STAIRS)
+    theme, _ = resolve_theme(deck.theme, EX)
+    placed = layout_slide(deck.slides[0], deck, theme, 0)
+    steps = sorted(
+        (
+            p
+            for p in placed
+            if str(getattr(p.element, "attrs", {}).get("shape_name", "")).startswith("Stairs")
+        ),
+        key=lambda p: p.h,
+    )
+    assert len(steps) == 4
+    low = steps[0]
+    pst = low.element.paragraphs[-1].style
+    size = ((pst.font_size if pst else None) or low.style.font_size or 16) * low.font_scale
+    pad = (float(str(low.style.padding).replace("pt", "")) if low.style.padding else 0) * EMU_PER_PT
+    need = measure.paragraphs_height(low.element.paragraphs, low.w - 2 * pad, low.style, low.font_scale)
+    assert need + 2 * pad + 0.5 * size * EMU_PER_PT <= low.h  # a line's worth of air under the text

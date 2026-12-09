@@ -48,16 +48,22 @@ def _stairs(c, slide: Slide, body: Rect, sg: int, info: dict) -> bool:
     gap = V._emu(th.stairs_gap) if th.stairs_gap else sg
     ws = V._weights(c, slide, n, "stairs") or [1.0] * n
     cols = V._split(body.w, ws, gap)
-    if th.stairs_step:  # the step is stated: the highest card still reaches the body top
+    stated = bool(th.stairs_step)
+    if stated:  # the step is stated: the highest card still reaches the body top
         step = V._emu(th.stairs_step)
-        low = max(body.h - (n - 1) * step, round(0.2 * body.h))
+        low0 = max(body.h - (n - 1) * step, round(0.2 * body.h))
     else:
-        low = round(th.stairs_low * body.h)
-    step = (body.h - low) / max(n - 1, 1)
-    levels = [round(low + k * step) for k in range(n)]  # lowest first
-    heights = levels if up else levels[::-1]
+        low0 = round(th.stairs_low * body.h)
     pad_pt = th.stairs_pad_ratio * max(base, lo)
     pad = round(pad_pt * EMU_PER_PT)
+
+    def levels_for(low: int) -> list[int]:
+        st_ = (body.h - low) / max(n - 1, 1)
+        lv = [round(low + k * st_) for k in range(n)]  # lowest first
+        return lv if up else lv[::-1]
+
+    heights = levels_for(low0)
+    step = (body.h - low0) / max(n - 1, 1)
     parts = [V._split_box(b) for b in bx]
     fills = V._colors(slide, th.stairs_fill)
     default = _tints(c, "primary", n, th.stairs_tint)
@@ -67,14 +73,26 @@ def _stairs(c, slide: Slide, body: Rect, sg: int, info: dict) -> bool:
         h, bd = parts[i]
         return V._paras(h, bd, s, 1.0, None)
 
-    def fits(s: float) -> bool:
+    def fits(s: float, hs: list[int]) -> bool:
         st = V._text_style(c, s)
+        keep = round(
+            th.stairs_bottom_em * s * EMU_PER_PT
+        )  # air under the last line, whatever the viewer adds
         return all(
-            V._need(c, paras_of(i, s), max(cols[i][1] - 2 * pad, 1), st) <= max(heights[i] - 2 * pad, 1)
+            V._need(c, paras_of(i, s), max(cols[i][1] - 2 * pad, 1), st) + keep <= max(hs[i] - 2 * pad, 1)
             for i in range(n)
         )
 
-    size, fit = V._largest(hi, lo, fits) if not pinned else (hi, fits(hi))
+    def best(hs: list[int]) -> tuple[float, bool]:
+        return V._largest(hi, lo, lambda s: fits(s, hs)) if not pinned else (hi, fits(hi, hs))
+
+    size, fit = best(heights)
+    low = low0
+    while not fit and not stated and low < round(th.stairs_low_max * body.h):  # raise the lowest step
+        low = min(low + round(0.05 * body.h), round(th.stairs_low_max * body.h))
+        heights = levels_for(low)
+        size, fit = best(heights)
+    step = (body.h - low) / max(n - 1, 1)
     for i, ((off, w), h_i) in enumerate(zip(cols, heights, strict=True)):
         fill = V._own(bx[i], "fill") or V._pick(fills, i) or default[i]
         ink = V._own(bx[i], "color") or th.stairs_color or th.ink_on(fill, "fg")
