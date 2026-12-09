@@ -4,14 +4,14 @@ Cards that hold one or two lines read as hollow however the box is cut (stretche
 judges score figure-like slides high: a big icon disc, a heading and a line under it, open on the page. This
 final pass gives light cards that anatomy, switched by ``layout.light_cards``:
 
-* ``tiles`` (default): nothing here; ``tiles.py`` keeps its geometry.
+* ``tiles``: nothing here; ``tiles.py`` keeps its geometry.
 * ``icon-top``: the card keeps its box. Its content becomes ONE vertical stack, centred in the card: the icon
   as a large filled disc (``layout.light_cards_disc``; a ``.focal`` card takes ``focal.color``), the heading
   (``light_cards_head`` x), the text, all centred. The disc diameter absorbs the free height so the stack
   fills ``light_cards_fill`` of the card, between ``light_cards_disc_min`` and ``light_cards_disc_max`` (and
   ``light_cards_disc_w`` of the card width). A card without an icon gets heading + text only. The headings
   of a row start on one line (a row shares the disc slot).
-* ``open``: the same stack, the box is not drawn (no fill, border or shadow). The rows hug their stack and the
+* ``open`` (default): the same stack, the box is not drawn (no fill, border or shadow). The rows hug their stack and the
   block is centred in the body; thin rules (``light_cards_rule_w``, colour ``border``) separate the columns,
   and the rows of a grid (``light_cards_hrule``; else a plain gap of at most ``light_cards_gap_max``).
 

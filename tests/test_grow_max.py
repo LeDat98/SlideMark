@@ -93,7 +93,8 @@ def test_card_text_stops_at_the_ceiling():
 
 
 def test_steps_card_text_and_arrow_label_stop_at_the_ceiling():
-    off, capped, free = (lay("", 1, src=STEPS, **kw)[0] for kw in (OFF, {}, HUGE))
+    tiles = {"light_cards": "tiles"}  # (arrow steps: the open look has no arrow label)
+    off, capped, free = (lay("", 1, src=STEPS, **kw, **tiles)[0] for kw in (OFF, {}, HUGE))
     assert max(_sizes(free)) > 1.5 * max(_sizes(off)) * (1 + EPS)  # steps_to_body_text_max_pt 28
     assert max(_sizes(off)) < max(_sizes(capped)) <= max(_sizes(off)) * 1.5 * (1 + EPS)
     assert _shape_pt(off) < _shape_pt(capped) <= _shape_pt(off) * 1.5 * (1 + EPS)

@@ -225,7 +225,7 @@ def test_chevron_shape_token_draws_pentagons_and_round_trips(tmp_path):
     assert len(arrows) == 4 and all("homePlate" in s._element.xml for s in arrows)
     text, _ = import_pptx(tmp_path / "d.pptx")
     assert "@4 steps" in text
-    _, plain = make(tmp_path, STEPS, "plain")
+    _, plain = make(tmp_path, "style: layout.light_cards=tiles\n" + STEPS, "plain")  # (arrow steps)
     assert all(
         'prst="chevron"' in s._element.xml for s in shapes(plain, 0, "Step ") if s.name.endswith("arrow")
     )

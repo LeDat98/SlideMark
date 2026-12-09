@@ -250,7 +250,7 @@ def test_heading_rule_skips_sub_boxes_and_kpi_cards(tmp_path):
 
 
 def test_heading_rule_makes_room_and_round_trips(tmp_path):
-    _, none = make(tmp_path, boxes("@3"), "none")
+    _, none = make(tmp_path, "style: layout.light_cards=tiles\n" + boxes("@3"), "none")  # (the boxed card)
     _, ruled = make(tmp_path, "style: heading.rule=teal heading.rule_h=6pt\n" + boxes("@3"), "ruled")
     first = lambda prs: min(  # noqa: E731
         (t for t in prs.slides[0].shapes if t.has_text_frame and t.text_frame.text.startswith("価格改定")),

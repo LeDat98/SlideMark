@@ -1376,14 +1376,24 @@ _BOX_LOOK = (
 ).split()
 
 
+# canonical token keys that design the card itself: its box, stripe, number heading, heading rule ...
+_BOX_TOKENS = ("classes.card.", "box_stripe", "box_num", "heading_rule")
+_ARROW_TOKENS = ("chevron_", "steps_arrow")  # ... and the arrows of a `@steps` row (leaf name prefixes)
+
+
 def _card_look_stated(ctx: _Ctx, deck: Deck) -> bool:
-    """Did the deck ask for the look of its card boxes (a ``card.*`` token, ``{fill=}`` / ``{line=}`` on a
-    box, a class with a box look such as ``.hero``, any CSS)? Then the box is what the author designed:
+    """Did the deck ask for the look of its card boxes (a ``card.*`` token, a stripe, number heading or
+    heading rule token, ``{fill=}`` / ``{line=}`` on a box, a class with a box look such as ``.hero``, any
+    CSS), or of the arrows of its steps? Then the card is what the author designed:
     ``layout.light_cards`` keeps it."""
     if any(r.line != -1 for r in (*deck.css, *ctx.slide.css)):  # (-1: the engine's own ink rules)
         return True  # a deck with CSS lays out and styles its boxes itself
-    if ctx.theme.card_line_set or any(k.startswith("classes.card.") for k in deck.tokens):
+    if ctx.theme.card_line_set or any(k.startswith(_BOX_TOKENS) for k in deck.tokens):
         return True
+    if any(k.rpartition(".")[2].startswith(_ARROW_TOKENS) for k in deck.tokens) and any(
+        isinstance(p.element, Container) and "steps-card" in p.element.classes for p in ctx.out
+    ):
+        return True  # the deck designed its step arrows: they are drawn, not replaced by discs
     for p in ctx.out:
         c = p.element
         if not isinstance(c, Container):

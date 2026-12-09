@@ -296,7 +296,7 @@ lang: ja
 def test_lone_chevron_row_is_top_anchored_and_cjk_lines_fit_one_line():
     from slidemark.layout import measure
 
-    placed, deck, theme = lay("", 1, CHEV)
+    placed, deck, theme = lay("", 1, CHEV, light_cards="tiles")  # (the chevron row itself)
     chevs = [p for p in placed if p.element.type == "shape" and getattr(p.element, "shape", "") == "chevron"]
     assert len(chevs) == 4
     lead_bottom = max(p.y + p.h for p in role(placed, "title"))

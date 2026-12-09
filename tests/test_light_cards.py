@@ -385,3 +385,25 @@ def test_a_box_look_the_deck_asked_for_keeps_the_box():
     theme, _ = deck_theme(deck, ".")
     out = layout_slide(deck.slides[0], deck, theme, 0)
     assert not any(p.element.attrs.get("_anatomy") for p in out if isinstance(p.element, Container))
+
+
+def _anatomies(style: str, body: str) -> list:
+    deck = parse(HEAD.format(style=theme_line(style)) + body)
+    theme, _ = deck_theme(deck, ".")
+    out = layout_slide(deck.slides[0], deck, theme, 0)
+    return [p for p in out if isinstance(p.element, Container) and p.element.attrs.get("_anatomy")]
+
+
+def test_a_card_part_the_deck_designed_keeps_the_boxed_card():
+    """A stripe, a number heading or a heading rule is a design of the card: the card is drawn as designed."""
+    assert _anatomies("layout.light_cards=open", ROW3)  # (the control: these cards are light)
+    for token in ("box.stripe=primary,accent", "box.num.size=40", "heading.rule=accent"):
+        assert not _anatomies("layout.light_cards=open " + token, ROW3), token
+
+
+def test_an_arrow_look_the_deck_stated_keeps_the_step_arrows():
+    assert _anatomies("layout.light_cards=open", STEPS)
+    for token in ("render.chevron_shape=pentagon", "layout.steps_arrow_aspect=0.4", "layout.chevron_adj=0.5"):
+        assert not _anatomies("layout.light_cards=open " + token, STEPS), token
+    # the same token does not box the cards of a slide without steps
+    assert _anatomies("layout.light_cards=open render.chevron_shape=pentagon", ROW3)
