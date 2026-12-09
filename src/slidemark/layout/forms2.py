@@ -844,13 +844,13 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
         got = geom(S) or (_pt(S * 2), _pt(S), max(cw // 2, 1), [_pt(S * 3)] * rows)
     icon, gi, tw, row_h = got
     if light:  # the icon is a large disc: from the room one row has, under the caps
-        dmax = min(to_emu(ctx.lt.light_cards_disc_max), round(ctx.lt.light_cards_disc_w * cw))
+        dmax = min(to_emu(ctx.lt.light_cards_list_disc), round(ctx.lt.light_cards_disc_w * cw))
         want = min(dmax, round(ctx.lt.light_cards_fill * (body.h // rows)))
         dmin = min(to_emu(ctx.lt.light_cards_disc_min), dmax)
         tw0 = tw  # the text keeps its width (a narrower column breaks the lines differently)
         while want > max(icon, dmin):
             big = geom(S, 1.0, want)
-            if big and sum(big[3]) <= body.h and big[2] >= 0.8 * tw0:
+            if big and sum(big[3]) <= body.h and big[2] >= ctx.lt.light_cards_list_text * tw0:
                 icon, gi, tw, row_h = big
                 break
             want -= to_emu("0.05in")

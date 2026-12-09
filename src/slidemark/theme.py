@@ -306,6 +306,10 @@ class LayoutTokens(BaseModel):
     light_cards_rule_w: float = 0.75  # `open`: the rules between columns / rows (pt; colour = border)
     light_cards_hrule: bool = True  # `open`: a thin rule between the rows of a grid (off = a plain gap)
     light_cards_gap_max: Length = "0.9in"  # `open`: the rows of a grid are at most this far apart
+    light_cards_list_disc: Length = (
+        "1in"  # an icon list's disc is at most this wide (it sits beside the text)
+    )
+    light_cards_list_text: float = 0.92  # ... and may take at most 1 - this of the text width (no new wraps)
     light_cards_list_gap: Length = (
         "1.6in"  # `@iconlist`: the rows are spread over the body, at most this far apart
     )
