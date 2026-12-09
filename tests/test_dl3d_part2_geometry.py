@@ -235,7 +235,8 @@ def test_steps_arrow_point_reaches_the_pinned_geometry_and_the_chevron_strip(tmp
 
 
 def test_default_point_is_unchanged(tmp_path):
-    sh = _shapes(tmp_path, "# Plan\n@3 steps\n## a\n- one\n## b\n- two\n## c\n- three\n")
+    md = "style: layout.light_cards=tiles\n\n# Plan\n@3 steps\n## a\n- one\n## b\n- two\n## c\n- three\n"
+    sh = _shapes(tmp_path, md)
     assert _adj(sh["Step 1 arrow"]) < 0.31
 
 

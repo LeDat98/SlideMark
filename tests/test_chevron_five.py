@@ -35,6 +35,7 @@ THREE = "\n".join(SRC.splitlines()[:14]) + "\n"  # the same deck with its first 
 
 JA = """theme: jp-business
 lang: ja
+style: layout.light_cards=tiles
 
 # 新規事業の進め方
 @chevron

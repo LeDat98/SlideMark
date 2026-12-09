@@ -1377,7 +1377,7 @@ _BOX_LOOK = (
 
 
 # canonical token keys that design the card itself: its box, stripe, number heading, heading rule ...
-_BOX_TOKENS = ("classes.card.", "box_stripe", "box_num", "heading_rule")
+_BOX_TOKENS = ("classes.card.", "card_elevation", "box_stripe", "box_num", "heading_rule")
 _ARROW_TOKENS = ("chevron_", "steps_arrow")  # ... and the arrows of a `@steps` row (leaf name prefixes)
 
 
@@ -1415,7 +1415,7 @@ def _kpi_look_stated(ctx: _Ctx, deck: Deck) -> bool:
         return True
     for k in deck.tokens:
         head, _, leaf = k.rpartition(".")
-        if head in ("classes.card", "classes.kpi") and leaf in _BOX_LOOK:
+        if (head in ("classes.card", "classes.kpi") and leaf in _BOX_LOOK) or k == "card_elevation":
             return True
     for p in ctx.out:
         c = p.element
@@ -2255,7 +2255,7 @@ def _kpi_two_rows(ctx: _Ctx, gs: GridSpec, flow: list, more: bool) -> bool:
         or gs.flags
         or len(ctx.slide.elements) != n
         or not all(isinstance(b, Container) and "kpi" in b.classes for _, b in flow)
-        or any(kpirow.pinned(b) for _, b in flow)
+        or any(kpirow.pinned(b) or "hero" in b.classes for _, b in flow)  # (a hero wants its wide column)
     ):
         return False
     cols = math.ceil(n / 2)

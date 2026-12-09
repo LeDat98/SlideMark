@@ -540,6 +540,7 @@ def test_normal_density_lone_row_gets_taller_cards():
     th = get_theme("default").model_copy(deep=True)
     th.layout.card_balance = False  # (the final balance pass hugs the cards: it has its own tests)
     th.layout.card_tiles = False
+    th.layout.light_cards = "tiles"  # the boxed card is the subject (the open one: test_light_cards.py)
     placed = layout_slide(s, Deck(slides=[s]), th, 0)
     th.layout.balance_air = 0.0
     off = layout_slide(s, Deck(slides=[s]), th, 0)

@@ -75,3 +75,18 @@ def test_kept_boxes_use_the_body_like_grow():
 def test_a_text_token_of_the_kpi_class_is_not_a_box_look():
     _, found = cards(HEAD + "style: classes.kpi.font_size=40\n" + KPIS)
     assert not any(drawn(p) for p in found)
+
+
+def test_a_hero_card_keeps_four_kpis_in_one_row():
+    four = KPIS + "## 拠点 {.kpi}\n12か所\n国内\n"
+    deck = parse(HEAD + four)
+    theme, _ = deck_theme(deck, ".")
+    out = layout_slide(deck.slides[0], deck, theme, 0)
+    ys = {p.y for p in out if isinstance(p.element, Container) and "kpi" in p.element.classes}
+    assert len(ys) == 2  # four equal cards: two rows
+    deck = parse(HEAD + four.replace("## 売上 {.kpi}", "## 売上 {.kpi .hero}"))
+    out = layout_slide(deck.slides[0], deck, theme, 0)
+    found = [p for p in out if isinstance(p.element, Container) and "kpi" in p.element.classes]
+    assert len({p.y for p in found}) == 1  # the hero takes its wide column in one row
+    hero = next(p for p in found if "hero" in p.element.classes)
+    assert hero.w > max(p.w for p in found if p is not hero)

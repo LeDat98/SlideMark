@@ -795,11 +795,21 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
     discs = [icondisc.disc_color(th, {"disc": it["disc"]} if it["disc"] else None, ctx.diag) for it in items]
     rg = sg
     mode = ctx.lt.light_cards  # `layout.light_cards=icon-top|open`: big discs, the rows spread over the body
-    light = mode in ("icon-top", "open") and not fill and not stack and any(it["icon"] for it in items)
+    stated = (
+        th.iconlist_icon_size is not None or th.iconlist_icon_color is not None
+    )  # the deck sized / coloured it
+    light = (
+        mode in ("icon-top", "open")
+        and not fill
+        and not stack
+        and not stated
+        and any(it["icon"] for it in items)
+    )
     if light:
         from .lightcards import disc_fill
 
         dflt = disc_fill(th, ctx.lt, False, slide.background if mode == "open" else None)
+        derived = [not d and bool(it["icon"]) for d, it in zip(discs, items, strict=True)]
         discs = [d or (dflt if it["icon"] else None) for d, it in zip(discs, items, strict=True)]
 
     def paras_of(it, S: float) -> list[Paragraph]:
@@ -927,6 +937,8 @@ def _iconlist(ctx, slide: Slide, body: Rect, sg: int) -> bool:
             )
             if light:
                 shape = shape.model_copy(update={"attrs": {**shape.attrs, "_anatomy": mode}})
+                if derived[i]:  # the anatomy's own disc: the importer reads it back as no `disc=`
+                    shape.attrs["disc_name"] = icondisc.DERIVED_NAME
             ink = icon_col if th.iconlist_icon_color else icondisc.ink(th, disc, "primary")
             iy = y + pad if (top and even) or stack else y + (h - icon) // 2
             ctx.emit(shape, Rect(x + pad, iy, icon, icon), fast_style(fill=ink, line=None))

@@ -210,8 +210,8 @@ def test_title_plus_bullets_grow_and_breathe(number):
 
 
 def test_three_boxes_grow_without_hollow_cards():
-    items, _band, _ = lay(VI, 4)
-    before, _, _ = lay(VI, 4, sparse_left_max=0.0)
+    items, _band, _ = lay(VI, 4, light_cards="tiles")  # the boxed cards: their tails are the subject
+    before, _, _ = lay(VI, 4, sparse_left_max=0.0, light_cards="tiles")
     assert body_pt(items) > body_pt(before)
     # cards stay within the card air token of their content: no empty interiors
     sys.path.insert(0, str(ROOT / "bench"))
