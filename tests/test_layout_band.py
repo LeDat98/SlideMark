@@ -84,8 +84,9 @@ def test_diagram_and_consulting_slides_are_untouched():
 
 
 def test_lone_kpi_row_stays_at_its_optical_center():  # 17-editorial-css slide 3
-    on = _slide("17-editorial-css", 3, folder=LONE)
-    off = _slide("17-editorial-css", 3, "layout.band_shift=0", folder=LONE)
+    lone = "layout.kpi_fill=off"  # (the content-sized lone row; `kpi_fill` places its own block)
+    on = _slide("17-editorial-css", 3, lone, folder=LONE)
+    off = _slide("17-editorial-css", 3, f"layout.band_shift=0 {lone}", folder=LONE)
     assert [p.y for p in on] == [p.y for p in off]  # fit_lone_kpi already centered it
     top, bottom = _above_below(on)
     assert 0.3 * SLIDE_H < top and bottom < 0.8 * SLIDE_H

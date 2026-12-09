@@ -90,3 +90,15 @@ def test_a_hero_card_keeps_four_kpis_in_one_row():
     assert len({p.y for p in found}) == 1  # the hero takes its wide column in one row
     hero = next(p for p in found if "hero" in p.element.classes)
     assert hero.w > max(p.w for p in found if p is not hero)
+
+
+def test_a_box_token_inside_one_slide_keeps_the_box_on_that_slide_only():
+    first = KPIS.replace("\n# Three numbers carry the quarter\n", "\n# One\n\nstyle: kpi.fill=surface\n")
+    deck = parse(HEAD + first + KPIS)
+    theme, _ = deck_theme(deck, ".")
+    shown = []
+    for i, slide in enumerate(deck.slides):
+        out = layout_slide(slide, deck, theme, i)
+        kpis = [p for p in out if isinstance(p.element, Container) and "kpi" in p.element.classes]
+        shown.append(any(drawn(p) for p in kpis))
+    assert shown == [True, False]

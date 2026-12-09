@@ -1388,9 +1388,10 @@ def _card_look_stated(ctx: _Ctx, deck: Deck) -> bool:
     ``layout.light_cards`` keeps it."""
     if any(r.line != -1 for r in (*deck.css, *ctx.slide.css)):  # (-1: the engine's own ink rules)
         return True  # a deck with CSS lays out and styles its boxes itself
-    if ctx.theme.card_line_set or any(k.startswith(_BOX_TOKENS) for k in deck.tokens):
+    stated = (*deck.tokens, *ctx.slide.tokens)  # (a `style:` line inside the slide counts for that slide)
+    if ctx.theme.card_line_set or any(k.startswith(_BOX_TOKENS) for k in stated):
         return True
-    if any(k.rpartition(".")[2].startswith(_ARROW_TOKENS) for k in deck.tokens) and any(
+    if any(k.rpartition(".")[2].startswith(_ARROW_TOKENS) for k in stated) and any(
         isinstance(p.element, Container) and "steps-card" in p.element.classes for p in ctx.out
     ):
         return True  # the deck designed its step arrows: they are drawn, not replaced by discs
@@ -1413,7 +1414,7 @@ def _kpi_look_stated(ctx: _Ctx, deck: Deck) -> bool:
         return True
     if ctx.theme.card_line_set:
         return True
-    for k in deck.tokens:
+    for k in (*deck.tokens, *ctx.slide.tokens):
         head, _, leaf = k.rpartition(".")
         if (head in ("classes.card", "classes.kpi") and leaf in _BOX_LOOK) or k == "card_elevation":
             return True
@@ -5728,6 +5729,7 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
             body, _edges(final_ctx.out, tail), edge0
         )  # the body after the lead / footnote growth
         fit_body = body_now
+        kpi_placed = False
         if kind == "content" and not final_ctx.over and final_ctx.out:  # a lone KPI row: content-sized cards
             fixed = any(
                 isinstance(e, Container) and "kpi" in e.classes and _kpi_explicit(final_ctx, e)
@@ -5746,7 +5748,9 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
             )
             if not fixed and not pinned_kpi and ctx.lt.kpi_fill != "off":
                 boxed = _kpi_look_stated(final_ctx, deck)  # a box the deck designed stays a box
+                before_fill = final_ctx.out
                 final_ctx.out = fill_kpi(final_ctx.out, body_now, ctx.lt, boxed)  # `layout.kpi_fill`
+                kpi_placed = final_ctx.out is not before_fill  # (the fill centred its block itself)
         if kind == "content" and not final_ctx.over and final_ctx.out and not slide.links:
             final_ctx.out = fill_beside_text(final_ctx.out, body_now, ctx.lt)  # `layout.beside_text`
         if (
@@ -5784,7 +5788,8 @@ def _layout(slide: Slide, deck: Deck, theme: Theme, index: int) -> list[Placed]:
                 final_ctx.out = balance(
                     final_ctx.out, body_now, ctx.lt, lambda e: _explicit_size(final_ctx, e)
                 )  # hollow / small card groups
-            final_ctx.out = center_band(final_ctx.out, body_now, ctx.lt)
+            if not kpi_placed:
+                final_ctx.out = center_band(final_ctx.out, body_now, ctx.lt)
         if (
             kind == "content"
             and ctx.lt.vcentre

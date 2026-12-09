@@ -180,6 +180,9 @@ def _bind_cached(texts: tuple[str, ...], skip: tuple[bool, ...]) -> tuple[str, .
     return _bind_units(_bind_orphans(texts, skip), skip)
 
 
+_ORDINAL = re.compile(r"\d{1,2}[.:)]?")
+
+
 def _bind_orphans(texts: tuple[str, ...], skip: tuple[bool, ...]) -> tuple[str, ...]:
     full = "".join(texts)
     cut = max(full.rfind("\n"), full.rfind("\v"), full.rfind("\r")) + 1  # only the last line can orphan
@@ -195,6 +198,15 @@ def _bind_orphans(texts: tuple[str, ...], skip: tuple[bool, ...]) -> tuple[str, 
     gap = cut + end - len(w2) - 1  # index of the single space between the last two words
     first = gap - len(w1)
     stop = gap + 1 + len(w2)
+    named = [w for w in words if w]
+    if len(named) == 3 and _ORDINAL.fullmatch(w1) and _bindable(named[0]) and not named[0][-1:].isdigit():
+        # "Step 3 Design", "Bước 3 Attention": the number belongs to its label, so the pair that stays
+        # together is label + number (the break falls after the number, as in the sibling headings)
+        if words[-3] != named[0]:
+            return texts  # (a double space: leave it alone)
+        stop = first
+        gap = first - 1
+        first = gap - len(named[0])
     out, pos, hit = [], 0, False
     for t, sk in zip(texts, skip, strict=True):
         a, b = pos, pos + len(t)

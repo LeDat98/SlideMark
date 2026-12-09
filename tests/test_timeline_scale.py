@@ -79,7 +79,10 @@ def test_t5_history_keeps_a_minimum_gap_and_flags_the_stretched_gaps(tmp_path):
     gaps = [b - a for a, b in zip(x, x[1:], strict=False)]
     assert gaps[0] > gaps[1] > gaps[2]  # 41 > 15 > 5 years keep their order
     assert min(gaps) >= 0.6 * (x[-1] - x[0]) / 4 * 0.98  # layout.timeline_min_gap x the equal gap
-    assert len(breaks(prs)) == 4  # two cuts, two slanted strokes each: 2012-2017 and 2017-2022
+    cuts = sorted(s.left + s.width // 2 for s in breaks(prs))
+    assert len(cuts) == 4  # two cuts, two slanted strokes each ...
+    # ... on the long spans that were shortened (1956-1997, 1997-2012), not on the 5-year gaps that got room
+    assert x[0] < cuts[0] and cuts[1] < x[1] < cuts[2] and cuts[3] < x[2]
     assert not [d for d in deck.diagnostics if d.rule == "form-scale"]
 
 
@@ -140,9 +143,11 @@ def test_japanese_and_quarter_headings_scale(tmp_path):
 def test_place_never_leaves_the_span():
     off, flags = timescale.place([0, 1, 100], 100.0, 30.0)
     assert off[0] == 0 and off[-1] == pytest.approx(100.0)
-    assert flags == [True, False]
-    off, flags = timescale.place([1, 2, 3, 4], 10.0, 6.0)  # no room for the minimum
-    assert off == pytest.approx([0, 10 / 3, 20 / 3, 10]) and all(flags)
+    assert flags == [False, True]  # the break belongs on the long span that was shortened
+    off, flags = timescale.place([1, 2, 3, 4], 10.0, 6.0)  # no room for the minimum: equal gaps ...
+    assert off == pytest.approx([0, 10 / 3, 20 / 3, 10]) and not any(flags)  # ... which is to scale here
+    off, flags = timescale.place([1, 2, 3, 40], 10.0, 6.0)
+    assert flags == [False, False, True]
 
 
 @settings(max_examples=40, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])

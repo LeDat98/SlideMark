@@ -83,7 +83,7 @@ lang: en
 colors: bg=#FAF7F2 fg=#1F2933 primary=#0F4C5C accent=#E36414 surface=#FFFFFF border=#D9D2C5
 fonts: heading="Georgia" body="Calibri"
 sizes: title=34 heading=18 body=16 lead=20
-style: radius=6 title.band=none border=border table.header.fill=primary palette=primary,#5F9EA0,#91917C
+style: title.band=none table.header.fill=primary palette=primary,#5F9EA0,#91917C
 footer: Q3 review
 num: on
 
@@ -300,7 +300,7 @@ category or a series). Numbers may be
 - `sizes:` pt per role: `title heading body lead conclusion caption footnote table code cover-title`; a trailing
   `!` (`heading=20!`) pins the size against automatic growth.
 - `style:` `radius=14` `gap=12pt` `padding=12pt` `shadow="0 6 18 #00000055"` `card.fill=#141A2E` (`none` =
-  no card; a `linear-gradient(...)` works) `title.band=primary|none`
+  no card; a `linear-gradient(...)` works) `border=border` `title.band=primary|none`
   `heading.band=primary` `table.header.fill=primary`
   `palette=primary,accent,#FF5A1F` (chart series) `h1.letter-spacing=2pt` (any `selector.css-property`)
   `hero.fill=#FF5A1F` (your own class, used as `## X {.hero}`). Chrome: `top.bar=primary` `title.rule=secondary` `kpi.stripe=secondary` `kpi.label.size=20` `bullet=■` `lead.bold=on`

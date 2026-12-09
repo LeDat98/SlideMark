@@ -3,7 +3,7 @@
 ``parse_when`` reads one heading (``1956``, ``2026-03``, ``Q3 2026``, ``FY2025``, ``2026年4月``, ``Mar 2026``;
 a range such as ``2024-2026`` reads as its start) into fractional years or ``None``. ``place`` turns values
 into offsets along an axis with a minimum gap between neighbours, and says which gaps were
-stretched beyond their true length (the caller draws an axis break there). Never raises.
+shortened against the others (the caller draws an axis break there). Never raises.
 """
 
 from __future__ import annotations
@@ -105,19 +105,30 @@ def parse_all(texts: list[str]) -> list[float] | None:
     return vs
 
 
+def _compressed(drawn: list[float], gaps: list[float]) -> list[bool]:
+    """Which gaps are drawn shorter than the scale of the most generous gap: an axis break ``//`` reads as
+    "time left out here", so it belongs on the long span that was shortened, not on the short gap that got
+    its minimum room."""
+    rates = [d / g for d, g in zip(drawn, gaps, strict=True) if g > 0]
+    if not rates:
+        return [False] * len(gaps)
+    top = max(rates)
+    return [g > 0 and d / g < top * 0.88 for d, g in zip(drawn, gaps, strict=True)]
+
+
 def place(vals: list[float], span: float, min_gap: float) -> tuple[list[float], list[bool]]:
     """Offsets (``0..span``) of marks at ``vals`` with each gap at least ``min_gap``.
 
     Gaps are true-to-scale at one common factor ``k``; a gap under ``min_gap`` is stretched to it and ``k``
-    shrinks until the whole fits; the flags say which gaps do not match the scale (stretched, or squeezed when
-    the minimum alone leaves no room and every gap is set to the equal share)."""
+    shrinks until the whole fits; the flags say which gaps are then drawn shorter than the scale of the
+    stretched ones (``_compressed``: the caller draws an axis break there)."""
     n = len(vals)
     gaps = [max(b - a, 0.0) for a, b in zip(vals, vals[1:], strict=False)]
     if n < 2:
         return [0.0] * n, []
-    if min_gap * (n - 1) >= span:  # no room for the minimum: equal spacing, all gaps off scale
+    if min_gap * (n - 1) >= span:  # no room for the minimum: equal spacing
         step = span / (n - 1)
-        return [step * i for i in range(n)], [True] * (n - 1)
+        return [step * i for i in range(n)], _compressed([step] * (n - 1), gaps)
     lo, hi = 0.0, span / max(min(g for g in gaps if g > 0) if any(g > 0 for g in gaps) else 1.0, 1e-9)
     for _ in range(60):  # the largest k whose gaps (floored at min_gap) still fit the span
         k = (lo + hi) / 2
@@ -132,5 +143,4 @@ def place(vals: list[float], span: float, min_gap: float) -> tuple[list[float], 
     off = [0.0]
     for d in drawn:
         off.append(off[-1] + d)
-    flags = [g > 0 and abs(d - lo * g) > 0.12 * d for d, g in zip(drawn, gaps, strict=True)]
-    return off, flags
+    return off, _compressed(drawn, gaps)
